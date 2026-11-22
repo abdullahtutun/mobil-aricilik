@@ -1278,6 +1278,12 @@ Kullanıcı kararı: Farsçada takvim Miladi. Uygulama kararı (önerildi): Fars
 - `tool/store_frames.py --target appstore`: aynı tasarım 1206x2622 (App Store 6,3"), ölçüler 1080 genişliğe göre oranlı, öne çıkan görsel yok; Play çıktısı değişmedi. Ham görüntüler 9 dilde `store_screenshots.py` ile yeniden çekildi (iPhone 15 Pro Max, 1290x2796; ham görüntüler repoda yok). Çıktı `docs/store/appstore/<dil>/` (9 dil × 8 görsel). Play görselleri eski çekimden (8 Kasım); App Store'dakiler 20 Kasım verisiyle, içerik aynı ekranlar. Pillow sistemde yok, geçici venv + `DYLD_LIBRARY_PATH=/opt/homebrew/lib` (libraqm) ile çalıştı. TR çekiminde test sonda bir kez "Some tests failed" dedi, görüntüler tamamdı; diğer 8 dil geçti.
 - `docs/store/appstore-listing.md`: 8 dilde ad, alt başlık, tanıtım metni, anahtar kelimeler, açıklama (Play'deki uzun açıklamalar; TR'de gizli destekler modülünün "destek takvimi" ifadesi çıkarıldı, Play metninde hâlâ duruyor) ve ortak alanlar (Version `1.0.0`, Copyright, Support URL olarak gizlilik sayfası). App Store'da Farsça mağaza dili yok. Ayrı bir destek sayfası yok (`/mobil-arici/support.html` 404, `/mobil-arici/` 403).
 
+### 2026-11-22 — App Store iPad ekran görüntüleri
+
+- App Store Connect iPad 13" görüntüsü istiyor (`TARGETED_DEVICE_FAMILY = 1,2`). Ham görüntüler iPad Pro 13-inch (M4) simülatöründe çekildi (2064x2752): `store_screenshots.py --device "iPad Pro 13-inch (M4)"`. `store_frames.py --target ipad` aynı tasarımı 2064x2752'de tablet çerçevesiyle (köşe oranı 0,04) kuruyor; üç ekran: Bugün, Muayene, Kovan (arılık ızgarası iPad'de boş kaldığı için alınmadı). Çıktı `docs/store/appstore-ipad/<dil>/`, App Store'daki 8 dil (Farsça yok).
+- Betik düzeltmeleri: adında parantez olan simülatör (`(M4)`) için UDID UUID deseniyle alınıyor; `simctl status_bar` ":00" dakikasını da reddettiği için o dakikada ":01" yazılıyor.
+- Bilinen: durum çubuğundaki tarih simülatörün diliyle Türkçe ("22 Kas Paz"), iPhone görsellerinde de öyle. Türkçe çekimde sondaki "Some tests failed" (semantics'te `%9` ilerleme değeri ataması) yine çıktı, görüntüler tamam.
+
 ### 2026-11-22 — Mağaza derlemeleri 1.0.0 (4)
 
 - Sürüm `1.0.0+4` (planlar dahil güncel kod). `flutter clean` sonrası README komutlarıyla, **Sentry'siz**: AAB `build/app/outputs/bundle/prodRelease/app-prod-release.aab` 108,4 MB (yükleme anahtarıyla imzalı, SHA-256 `67:C1:52:33:…:09:C6`), IPA `build/ios/ipa/mobil_arici.ipa` 36,1 MB (`com.tutunsoft.mobilarici`). Mağazalara yüklenmedi.
