@@ -1278,6 +1278,10 @@ Kullanıcı kararı: Farsçada takvim Miladi. Uygulama kararı (önerildi): Fars
 - `tool/store_frames.py --target appstore`: aynı tasarım 1206x2622 (App Store 6,3"), ölçüler 1080 genişliğe göre oranlı, öne çıkan görsel yok; Play çıktısı değişmedi. Ham görüntüler 9 dilde `store_screenshots.py` ile yeniden çekildi (iPhone 15 Pro Max, 1290x2796; ham görüntüler repoda yok). Çıktı `docs/store/appstore/<dil>/` (9 dil × 8 görsel). Play görselleri eski çekimden (8 Kasım); App Store'dakiler 20 Kasım verisiyle, içerik aynı ekranlar. Pillow sistemde yok, geçici venv + `DYLD_LIBRARY_PATH=/opt/homebrew/lib` (libraqm) ile çalıştı. TR çekiminde test sonda bir kez "Some tests failed" dedi, görüntüler tamamdı; diğer 8 dil geçti.
 - `docs/store/appstore-listing.md`: 8 dilde ad, alt başlık, tanıtım metni, anahtar kelimeler, açıklama (Play'deki uzun açıklamalar; TR'de gizli destekler modülünün "destek takvimi" ifadesi çıkarıldı, Play metninde hâlâ duruyor) ve ortak alanlar (Version `1.0.0`, Copyright, Support URL olarak gizlilik sayfası). App Store'da Farsça mağaza dili yok. Ayrı bir destek sayfası yok (`/mobil-arici/support.html` 404, `/mobil-arici/` 403).
 
+### 2026-11-22 — Mağaza derlemeleri 1.0.0 (4)
+
+- Sürüm `1.0.0+4` (planlar dahil güncel kod). `flutter clean` sonrası README komutlarıyla, **Sentry'siz**: AAB `build/app/outputs/bundle/prodRelease/app-prod-release.aab` 108,4 MB (yükleme anahtarıyla imzalı, SHA-256 `67:C1:52:33:…:09:C6`), IPA `build/ios/ipa/mobil_arici.ipa` 36,1 MB (`com.tutunsoft.mobilarici`). Mağazalara yüklenmedi.
+
 ### 2026-11-20 — Belge dosyaları telefonda kalır (sunucu maliyeti)
 
 - Sunucu: `1794300018_local_document_files.go` `document_files` kayıtlarını (dosyalarıyla) siliyor ve bütün API kurallarını null yapıyor; koleksiyon boş duruyor. `down` kuralları geri açar, dosyaları geri getirmez. `documents` satırları senkronlanmaya devam ediyor. **Prod'a uygulama yayımlanmadan önce gitmeli**: eski uygulama bundan sonra belge yüklerken kural reddi (kalıcı `failed`) alır.
