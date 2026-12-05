@@ -1357,3 +1357,12 @@ Kullanıcıyla kararlaştırıldı: bu işler en sona bırakıldı.
 - Testler: `patch_info_service_test.dart`, ayarlar ekranında yama metni.
 - Bilinen sorun: bileşen golden testleri (19) bu değişiklikten önce de yerel Flutter 3.47.7'de kırık.
 - Yayın: `shorebird release android --flavor prod -t lib/main_prod.dart`, yama: `shorebird patch android --flavor prod -t lib/main_prod.dart` (iOS için `ios`). Cihazda denenmedi.
+
+## 2026-12-05 · Yasal metinler: lot sayfası, Shorebird, yedekler, veri işleme, silme
+
+- `privacy-policy.html` (TR + EN, yürürlük 5 Aralık 2026): herkese açık lot sayfası veri tablosuna ve §5'e eklendi (bağlantıyı bilen herkes görür; telefon, adres, konum, AKS ve e-posta hiç gösterilmez; kapatınca yayından kalkar). Shorebird (ABD) §5 ve §6'ya eklendi. §7'de silme rolüne göre anlatılıyor (tek kişilik / sahip: işletmeyi sil ya da devret / üye: kayıt kalır, "silinmiş kullanıcı"). Yedekler: günlük, sunucuda 7 gün, Mac'te haftalık 8 hafta, silinen veri en geç 60 günde düşer.
+- `terms-of-service.html` (yürürlük 5 Aralık 2026): yeni §5 veri işleme sözleşmesi (KVKK m.12 / GDPR m.28; talimat, gizlilik, güvenlik, alt işleyenler = politika §5, 72 saatte ihlal bildirimi, ilgili kişi talepleri, sona erme). Sonraki maddeler bir kaydı (6–16). §4'te lot sayfası yayın izni. §12 silme metni politika §7'ye bağlandı.
+- `account-deletion.html`: yedek süresi ve "işletmeyi sil" seçeneğinde lot sayfaları.
+- `server/ops/backup.md`: geri yüklemeden sonra, yedekten sonra silinmiş hesapları `.old` içindeki `deletion_log.user_hash` ile bulup yeniden silme adımı (politikadaki taahhüt).
+- **Kullanıcı yapacak:** üç sayfayı tutunsoft.com/mobil-arici/'ye yükle; yayında kullanıcı varsa sözleşme §14 gereği önemli değişikliği uygulama içinde ya da e-postayla duyur. Mac'teki yedek klasörünün diski FileVault ile şifreli olmalı.
+- Açık kalan riskler (avukat incelemesi): KVKK m.9 yurt dışı aktarım için standart sözleşme ve Kurul bildirimi, GDPR AB temsilcisi, veri sorumlusu adresi ve Tutunsoft adının tutarlılığı, IP/log saklama, yaş sınırı 18.
