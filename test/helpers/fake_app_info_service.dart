@@ -1,4 +1,5 @@
 import 'package:mobil_arici/core/services/app_info_service.dart';
+import 'package:mobil_arici/core/services/patch_info_service.dart';
 
 /// Sabit sürüm ve cihaz; platform kanalına gitmez.
 class FakeAppInfoService implements AppInfoService {
@@ -11,4 +12,12 @@ class FakeAppInfoService implements AppInfoService {
 
   @override
   Future<AppInfo> read() async => info;
+}
+
+/// Shorebird motoru olmadan çalışan yama numarası; varsayılan yamasız.
+class FakePatchInfoService implements PatchInfoService {
+  int? patch;
+
+  @override
+  Future<int?> currentPatch() async => patch;
 }

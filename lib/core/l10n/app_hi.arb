@@ -220,6 +220,7 @@
   "settingsSignedInAs": "{email} से साइन इन",
   "settingsPrivacyPolicy": "गोपनीयता नीति",
   "settingsVersion": "संस्करण {version}",
+  "settingsVersionPatch": "संस्करण {version} · पैच {patch}",
   "settingsSignOut": "साइन आउट",
   "settingsSignOutConfirmTitle": "साइन आउट करें?",
   "settingsSignOutConfirmMessage": "इस फ़ोन से व्यवसाय के रिकॉर्ड, फ़ोटो और डाउनलोड किए गए नक्शे हटा दिए जाएँगे; आपके रिकॉर्ड सर्वर पर रहेंगे और दोबारा साइन इन करने पर वापस आ जाएँगे। फिर से साइन इन करने के लिए आपके ईमेल पर नया कोड चाहिए होगा, जिसके लिए इंटरनेट ज़रूरी है।",

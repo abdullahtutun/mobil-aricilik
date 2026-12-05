@@ -850,6 +850,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String settingsVersionPatch(String version, int patch) {
+    return 'Versión $version · parche $patch';
+  }
+
+  @override
   String get settingsSignOut => 'Cerrar sesión';
 
   @override

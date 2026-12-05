@@ -220,6 +220,7 @@
   "settingsSignedInAs": "Ви увійшли як {email}",
   "settingsPrivacyPolicy": "Політика конфіденційності",
   "settingsVersion": "Версія {version}",
+  "settingsVersionPatch": "Версія {version} · патч {patch}",
   "settingsSignOut": "Вийти",
   "settingsSignOutConfirmTitle": "Вийти?",
   "settingsSignOutConfirmMessage": "Записи господарства, фото й завантажені карти буде видалено з цього телефона; ваші записи залишаться на сервері й повернуться під час наступного входу. Щоб увійти знову, знадобиться новий код на пошту, а для цього потрібен інтернет.",

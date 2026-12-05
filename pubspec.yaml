@@ -76,6 +76,7 @@ dependencies:
   riverpod_annotation: ^4.0.7
   sentry_flutter: ^10.2.0
   share_plus: ^13.3.1
+  shorebird_code_push: ^2.0.7
   sqlite3: ^3.7.1
   timezone: ^0.11.2
   url_launcher: ^6.3.3
@@ -112,15 +113,12 @@ flutter:
     - assets/fonts/vazirmatn/LICENSE.txt
     - assets/fonts/noto_sans_devanagari/LICENSE.txt
     - assets/drugs/ilaclar.json
-    # Uygulama içi logo (AppLogo); kaynak docs/mobil_arici_logo.png.
     - assets/branding/app_logo.png
-    # Teşhis yardımcısının kural tablosu; şeması rules.schema.json.
     - assets/diagnosis/rules.json
-    # Bilgi bankası: her dil kendi klasöründe; yeni dil klasörü buraya da
-    # eklenir.
     - assets/knowledge/manifest.json
     - assets/knowledge/tr/
     - assets/knowledge/en/
+    - shorebird.yaml
 
   fonts:
     - family: Inter

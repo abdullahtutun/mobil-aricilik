@@ -220,6 +220,7 @@
   "settingsSignedInAs": "Conectado como {email}",
   "settingsPrivacyPolicy": "Política de privacidade",
   "settingsVersion": "Versão {version}",
+  "settingsVersionPatch": "Versão {version} · patch {patch}",
   "settingsSignOut": "Sair",
   "settingsSignOutConfirmTitle": "Sair?",
   "settingsSignOutConfirmMessage": "Os registros da empresa, as fotos e os mapas baixados são apagados deste celular; seus registros continuam no servidor e voltam quando você entrar de novo. Para entrar de novo, você vai precisar de um novo código enviado ao seu e-mail, o que exige internet.",

@@ -843,6 +843,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String settingsVersionPatch(String version, int patch) {
+    return 'संस्करण $version · पैच $patch';
+  }
+
+  @override
   String get settingsSignOut => 'साइन आउट';
 
   @override

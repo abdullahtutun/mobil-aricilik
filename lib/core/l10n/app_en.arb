@@ -676,6 +676,20 @@
       }
     }
   },
+  "settingsVersionPatch": "Version {version} · patch {patch}",
+  "@settingsVersionPatch": {
+    "description": "App version and the running over-the-air (Shorebird) patch number at the bottom of Settings.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.0.0"
+      },
+      "patch": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
   "settingsSignOut": "Sign out",
   "settingsSignOutConfirmTitle": "Sign out?",
   "settingsSignOutConfirmMessage": "This phone's business records, photos and downloaded maps are removed; your records stay on the server and come back when you sign in again. To sign back in you'll need a new code sent to your email, which needs internet.",

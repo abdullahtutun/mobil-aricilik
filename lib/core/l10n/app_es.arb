@@ -220,6 +220,7 @@
   "settingsSignedInAs": "Sesión iniciada como {email}",
   "settingsPrivacyPolicy": "Política de privacidad",
   "settingsVersion": "Versión {version}",
+  "settingsVersionPatch": "Versión {version} · parche {patch}",
   "settingsSignOut": "Cerrar sesión",
   "settingsSignOutConfirmTitle": "¿Cerrar sesión?",
   "settingsSignOutConfirmMessage": "Se borran de este teléfono los registros de la explotación, las fotos y los mapas descargados; tus registros siguen en el servidor y vuelven cuando entres de nuevo. Para volver a entrar necesitarás un código nuevo enviado a tu correo, lo que requiere internet.",

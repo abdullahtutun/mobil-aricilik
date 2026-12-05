@@ -188,10 +188,15 @@ class SettingsScreen extends ConsumerWidget {
             label: l10n.settingsDeleteAccount,
             onPressed: () => unawaited(_openAccountDeletion(context, ref)),
           ),
-          if (ref.watch(appVersionProvider).value case final version?) ...[
+          if (ref.watch(appVersionProvider).value case (
+            :final version,
+            :final patch,
+          )) ...[
             sectionGap,
             Text(
-              l10n.settingsVersion(version),
+              patch == null
+                  ? l10n.settingsVersion(version)
+                  : l10n.settingsVersionPatch(version, patch),
               textAlign: TextAlign.center,
               style: context.typography.bodySmall.copyWith(
                 color: context.colors.textSecondary,

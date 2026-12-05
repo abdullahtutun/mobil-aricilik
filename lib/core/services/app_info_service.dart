@@ -1,12 +1,14 @@
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:mobil_arici/core/services/patch_info_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 /// Uygulama sürümü ve cihaz; görüşe ("Cihaz ve sürüm bilgisini ekle") ve
 /// kullanım olaylarına (yalnız sürüm ve platform) eklenir.
 typedef AppInfo = ({
-  /// `1.0.0+1` biçiminde sürüm ve derleme numarası.
+  /// `1.0.0+1` biçiminde sürüm ve derleme numarası; Shorebird yaması
+  /// çalışıyorsa sonunda ` p3` gibi yama numarası ([versionWithPatch]).
   String appVersion,
 
   /// `android`, `ios` ya da `other`.
@@ -21,21 +23,25 @@ abstract interface class AppInfoService {
   Future<AppInfo> read();
 }
 
-/// package_info_plus ve device_info_plus ile; sonuç uygulama açık kaldıkça
-/// değişmediği için bir kez okunur.
+/// package_info_plus, device_info_plus ve [PatchInfoService] ile; sonuç
+/// uygulama açık kaldıkça değişmediği için bir kez okunur.
 class DeviceAppInfoService implements AppInfoService {
-  new();
+  new(this._patches);
 
+  final PatchInfoService _patches;
   Future<AppInfo>? _info;
 
   @override
   Future<AppInfo> read() => _info ??= _read();
 
-  static Future<AppInfo> _read() async {
+  Future<AppInfo> _read() async {
     final package = await PackageInfo.fromPlatform();
-    final version = package.buildNumber.isEmpty
-        ? package.version
-        : '${package.version}+${package.buildNumber}';
+    final version = versionWithPatch(
+      package.buildNumber.isEmpty
+          ? package.version
+          : '${package.version}+${package.buildNumber}',
+      await _patches.currentPatch(),
+    );
     final device = DeviceInfoPlugin();
     if (Platform.isAndroid) {
       final android = await device.androidInfo;

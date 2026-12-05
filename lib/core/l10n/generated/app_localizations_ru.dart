@@ -862,6 +862,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String settingsVersionPatch(String version, int patch) {
+    return 'Версия $version · патч $patch';
+  }
+
+  @override
   String get settingsSignOut => 'Выйти';
 
   @override
