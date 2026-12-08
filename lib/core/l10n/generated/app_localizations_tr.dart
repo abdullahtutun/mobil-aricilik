@@ -830,6 +830,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String settingsVersionPatch(String version, int patch) {
+    return 'Sürüm $version · yama $patch';
+  }
+
+  @override
   String get settingsSignOut => 'Çıkış yap';
 
   @override

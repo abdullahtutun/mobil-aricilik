@@ -156,4 +156,15 @@ Mac'teki bir zip için önce panelde "Upload backup" ile yükleyin, sonra aynı 
 ### Geri yüklemeden sonra
 
 - Yedekten sonra sunucuya gelen yazmalar kaybolur.
+- **Silinmiş hesaplar yeniden silinir (gizlilik politikası 7. bölüm taahhüdü).** Yedek alındığında bekleyen silme talepleri geri yüklenen DB'de durur ve saatlik purge cron'u bunları kendiliğinden yeniden siler. Yedekten sonra açılan talepler ve tamamlanan silmeler ise geri yüklenen DB'de yoktur. Onları `.old` silinmeden önce, eski DB'deki `deletion_log` ve `deletion_requests` tablolarından bulun. `user_hash` = `sha256(user_id)` hex, yani `deletion.Hash`:
+
+  ```sh
+  sqlite3 /data/.old/data.db "SELECT user_hash FROM deletion_log WHERE created > '<yedek zamanı>';" > hashes.txt
+  sqlite3 /data/data.db "SELECT id FROM users;" | while read id; do
+    h=$(printf %s "$id" | shasum -a 256 | cut -d' ' -f1)
+    grep -qx "$h" hashes.txt && echo "$id"
+  done
+  ```
+
+  Çıkan her kullanıcı için panelde ya da uygulamada aynı silme türüyle (hesap / hesap ve işletme) silme talebi açın, `scheduled_for`'u şimdiye çekin ve `PurgeDue`'yu bekleyin. Yedekten sonra açılmış ama henüz tamamlanmamış talepler için aynısını `.old`'daki `deletion_requests`'ten yapın. Bitmeden `.old`'u silmeyin.
 - Ortam değişkenlerindeki yedek ayarı açılışta yeniden yazılır. Yedekteki ayar ondan farklıysa env kazanır.

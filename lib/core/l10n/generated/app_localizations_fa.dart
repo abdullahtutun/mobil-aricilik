@@ -842,6 +842,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String settingsVersionPatch(String version, int patch) {
+    return 'نسخه $version · وصله $patch';
+  }
+
+  @override
   String get settingsSignOut => 'خروج';
 
   @override

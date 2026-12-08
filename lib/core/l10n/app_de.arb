@@ -220,6 +220,7 @@
   "settingsSignedInAs": "Angemeldet als {email}",
   "settingsPrivacyPolicy": "Datenschutzerklärung",
   "settingsVersion": "Version {version}",
+  "settingsVersionPatch": "Version {version} · Patch {patch}",
   "settingsSignOut": "Abmelden",
   "settingsSignOutConfirmTitle": "Abmelden?",
   "settingsSignOutConfirmMessage": "Die Betriebseinträge, Fotos und heruntergeladenen Karten auf diesem Telefon werden gelöscht; deine Einträge bleiben auf dem Server und kommen bei der nächsten Anmeldung zurück. Um dich wieder anzumelden, brauchst du einen neuen Code per E-Mail, und dafür Internet.",

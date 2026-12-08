@@ -228,6 +228,7 @@
   "settingsSignedInAs": "{email} ile giriş yapıldı",
   "settingsPrivacyPolicy": "Gizlilik politikası",
   "settingsVersion": "Sürüm {version}",
+  "settingsVersionPatch": "Sürüm {version} · yama {patch}",
   "settingsSignOut": "Çıkış yap",
   "settingsSignOutConfirmTitle": "Çıkış yapılsın mı?",
   "settingsSignOutConfirmMessage": "Bu telefondaki işletme kayıtları, fotoğraflar ve indirilen haritalar silinir; kayıtların sunucuda durur ve yeniden girince iner. Yeniden girmek için e-postana yeni bir kod gelmesi gerekir; bunun için internet lazım.",

@@ -16,10 +16,13 @@ Türkçe asıldan yeniden kurulur. Türkçe dışında `tool/store_demo/<dil>.sq
 prod'daki inceleme hesabı Türkçe kalır.
 
     python3 tool/store_screenshots.py --password 123456 --pb-dir /tmp/pb-shots --out /tmp/raw --lang tr
+
+App Store iPad görselleri için `--device "iPad Pro 13-inch (M4)"` (2064x2752).
 """
 
 import argparse
 import os
+import re
 import subprocess
 import sys
 import time
@@ -42,8 +45,10 @@ def sh(*args, **kw):
 def device_id(name):
     for line in sh("xcrun", "simctl", "list", "devices", "available").splitlines():
         line = line.strip()
-        if line.startswith(name + " ("):
-            return line.split("(")[1].split(")")[0]
+        # Adın kendisinde parantez olabilir: "iPad Pro 13-inch (M4) (<UDID>)".
+        match = re.match(re.escape(name) + r" \(([0-9A-F-]{36})\)", line)
+        if match:
+            return match.group(1)
     sys.exit(f"Simülatör yok: {name}")
 
 
@@ -81,6 +86,7 @@ def main():
     parser.add_argument("--pb-url", default="http://127.0.0.1:8090")
     parser.add_argument("--out", required=True)
     parser.add_argument("--lang", default="tr")
+    parser.add_argument("--device", default=DEVICE, help="simülatör adı")
     args = parser.parse_args()
     os.makedirs(args.out, exist_ok=True)
     pb_dir = os.path.abspath(args.pb_dir)
@@ -88,15 +94,19 @@ def main():
     if time.strftime("%H") == "00":
         # simctl status_bar 00:xx saatini kabul etmiyor.
         sys.exit("Gece 00:00-01:00 arasında çekilemez (simctl saat 00'ı reddeder).")
-    udid = device_id(DEVICE)
+    udid = device_id(args.device)
     subprocess.run(["xcrun", "simctl", "boot", udid], capture_output=True)
     sh("xcrun", "simctl", "bootstatus", udid, "-b")
     sh("xcrun", "simctl", "ui", udid, "appearance", "light")
     # Önceki çekimin yerel DB'si (başka dildeki demo verisi) kalmasın.
     subprocess.run(["xcrun", "simctl", "uninstall", udid, BUNDLE], capture_output=True)
     # Saat gerçek saatle aynı; Bugün ekranındaki selamlama buna göre.
+    # simctl ":00" dakikasını da reddediyor; o dakikada ":01" yazılır.
+    clock = time.strftime("%H:%M")
+    if clock.endswith(":00"):
+        clock = clock[:-2] + "01"
     sh("xcrun", "simctl", "status_bar", udid, "override",
-       "--time", time.strftime("%H:%M"),
+       "--time", clock,
        "--dataNetwork", "wifi", "--wifiMode", "active", "--wifiBars", "3",
        "--cellularMode", "active", "--cellularBars", "4",
        "--batteryState", "charged", "--batteryLevel", "100")

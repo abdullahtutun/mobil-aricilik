@@ -4,6 +4,8 @@
 - 1080x1920 (9:16) telefon ekran görüntüleri: başlık + telefon çerçevesi
 - 1024x500 öne çıkan görsel (feature graphic)
 - `--target appstore`: aynı tasarım 1206x2622 (App Store 6,3"), öne çıkan görsel yok
+- `--target ipad`: 2064x2752 (App Store iPad 13"), tablet çerçevesi, üç ekran;
+  ham görüntüler iPad simülatöründen (`store_screenshots.py --device`)
 
 Ham görüntüler `tool/store_screenshots.py` ile alınır. Pillow gerekir.
 
@@ -37,7 +39,11 @@ CREAM = (255, 246, 228)
 BEZEL = (28, 22, 18)
 
 # Ekran görüntüsü tuvali. App Store 6,3" (iPhone 16/17 Pro) 1206x2622 kabul eder.
-TARGETS = {"play": (1080, 1920), "appstore": (1206, 2622)}
+TARGETS = {"play": (1080, 1920), "appstore": (1206, 2622), "ipad": (2064, 2752)}
+# iPad'de üç ekran: geniş ekranda dolu görünenler (arılık ızgarası boş kalıyor).
+# Tablette köşeler daha az yuvarlak.
+SHOTS = {"ipad": ("today", "inspect", "hive")}
+CORNER = {"ipad": 0.04}
 
 # Sıra mağazadaki sıradır; ilk üçü en çok görülenler.
 CAPTIONS = {
@@ -278,13 +284,13 @@ def honeycomb(size, color, r, width, origin=(0, 0)):
     return layer
 
 
-def phone(shot, width):
-    """Ekran görüntüsünü yuvarlak köşeli, ince çerçeveli telefona koyar."""
+def phone(shot, width, corner=0.13):
+    """Ekran görüntüsünü yuvarlak köşeli, ince çerçeveli cihaza koyar."""
     bezel = max(10, width // 40)
     screen_w = width - 2 * bezel
     screen_h = round(shot.height * screen_w / shot.width)
     screen = shot.convert("RGB").resize((screen_w, screen_h), Image.LANCZOS)
-    radius = round(screen_w * 0.13)
+    radius = round(screen_w * corner)
     mask = Image.new("L", screen.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, *screen.size), radius, fill=255)
     body = Image.new("RGBA", (width, screen_h + 2 * bezel), (0, 0, 0, 0))
@@ -304,7 +310,7 @@ def with_shadow(img, blur=28, offset=(0, 18), alpha=90):
     return out, pad
 
 
-def screenshot_frame(shot, title, subtitle, size=(1080, 1920)):
+def screenshot_frame(shot, title, subtitle, size=(1080, 1920), corner=0.13):
     W, H = size
     # Ölçüler 1080 genişliğe göre; başka hedefte aynı oranla büyür.
     s = W / 1080
@@ -328,10 +334,10 @@ def screenshot_frame(shot, title, subtitle, size=(1080, 1920)):
         y += px(54)
 
     top = max(y + px(46), px(430))
-    body = phone(shot, 10_000)  # oranı bulmak için
+    body = phone(shot, 10_000, corner)  # oranı bulmak için
     height = H - top - px(40)
     width = round(height * body.width / body.height)
-    body = phone(shot, width)
+    body = phone(shot, width, corner)
     framed, pad = with_shadow(body, blur=px(28), offset=(0, px(18)))
     canvas.alpha_composite(framed, ((W - body.width) // 2 - pad, top - pad))
     return canvas.convert("RGB")
@@ -389,11 +395,13 @@ def main():
         sys.exit("Bu dil için Pillow libraqm ile çalışmalı (docstring'e bak).")
 
     size = TARGETS[args.target]
-    captions = CAPTIONS[args.lang]
-    for index, (shot_name, (title, subtitle)) in enumerate(captions.items(), 1):
+    captions = [(name, cap) for name, cap in CAPTIONS[args.lang].items()
+                if name in SHOTS.get(args.target, CAPTIONS[args.lang])]
+    corner = CORNER.get(args.target, 0.13)
+    for index, (shot_name, (title, subtitle)) in enumerate(captions, 1):
         shot = Image.open(os.path.join(args.raw, f"{shot_name}.png"))
         path = os.path.join(args.out, f"{index:02d}_{shot_name}.png")
-        screenshot_frame(shot, title, subtitle, size).save(path, optimize=True)
+        screenshot_frame(shot, title, subtitle, size, corner).save(path, optimize=True)
         print(path)
 
     if args.target != "play":

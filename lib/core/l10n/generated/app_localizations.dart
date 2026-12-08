@@ -1432,6 +1432,12 @@ abstract class AppLocalizations {
   /// **'Version {version}'**
   String settingsVersion(String version);
 
+  /// App version and the running over-the-air (Shorebird) patch number at the bottom of Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} · patch {patch}'**
+  String settingsVersionPatch(String version, int patch);
+
   /// No description provided for @settingsSignOut.
   ///
   /// In en, this message translates to:

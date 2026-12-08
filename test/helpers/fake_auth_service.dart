@@ -162,6 +162,7 @@ List<Override> signedIn({
   FakePlaceSearchService? placeSearch,
   FakeDirectionsService? directions,
   FakeAppInfoService? appInfo,
+  FakePatchInfoService? patchInfo,
   FakePushService? push,
   FakeDeviceTokenService? deviceTokens,
   FakeKnowledge? knowledge,
@@ -211,6 +212,9 @@ List<Override> signedIn({
       directions ?? FakeDirectionsService(),
     ),
     appInfoServiceProvider.overrideWithValue(appInfo ?? FakeAppInfoService()),
+    patchInfoServiceProvider.overrideWithValue(
+      patchInfo ?? FakePatchInfoService(),
+    ),
     pushServiceProvider.overrideWithValue(push ?? FakePushService()),
     deviceTokenServiceProvider.overrideWithValue(
       deviceTokens ?? FakeDeviceTokenService(),

@@ -220,6 +220,7 @@
   "settingsSignedInAs": "وارد شده با {email}",
   "settingsPrivacyPolicy": "سیاست حریم خصوصی",
   "settingsVersion": "نسخه {version}",
+  "settingsVersionPatch": "نسخه {version} · وصله {patch}",
   "settingsSignOut": "خروج",
   "settingsSignOutConfirmTitle": "خارج می‌شوید؟",
   "settingsSignOutConfirmMessage": "سوابق کسب‌وکار، عکس‌ها و نقشه‌های دانلودشده از این گوشی پاک می‌شوند؛ سوابق شما روی سرور می‌مانند و با ورود دوباره برمی‌گردند. برای ورود دوباره به کد جدیدی که به ایمیلتان فرستاده می‌شود نیاز دارید و این به اینترنت نیاز دارد.",

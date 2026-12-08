@@ -209,10 +209,15 @@ class SettingsScreen extends ConsumerWidget {
           ),
           sectionGap,
           const BetaNoticeCard(),
-          if (ref.watch(appVersionProvider).value case final version?) ...[
+          if (ref.watch(appVersionProvider).value case (
+            :final version,
+            :final patch,
+          )) ...[
             sectionGap,
             Text(
-              l10n.settingsVersion(version),
+              patch == null
+                  ? l10n.settingsVersion(version)
+                  : l10n.settingsVersionPatch(version, patch),
               textAlign: TextAlign.center,
               style: context.typography.bodySmall.copyWith(
                 color: context.colors.textSecondary,

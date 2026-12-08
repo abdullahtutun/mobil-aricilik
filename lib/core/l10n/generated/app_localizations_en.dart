@@ -844,6 +844,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String settingsVersionPatch(String version, int patch) {
+    return 'Version $version · patch $patch';
+  }
+
+  @override
   String get settingsSignOut => 'Sign out';
 
   @override

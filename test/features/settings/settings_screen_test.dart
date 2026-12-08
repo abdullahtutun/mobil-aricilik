@@ -15,6 +15,7 @@ import 'package:mobil_arici/features/auth/presentation/sign_in_email_screen.dart
 import 'package:mobil_arici/features/settings/presentation/settings_screen.dart';
 
 import '../../helpers/fake_account_deletion_service.dart';
+import '../../helpers/fake_app_info_service.dart';
 import '../../helpers/fake_auth_service.dart';
 import '../../helpers/fake_url_launcher.dart';
 import '../../helpers/test_database.dart';
@@ -24,12 +25,14 @@ Future<ProviderContainer> _pumpSettings(
   FakeAuthService? auth,
   AppDatabase? db,
   FakeSecureStorageWipe? secureStorageWipe,
+  FakePatchInfoService? patchInfo,
 }) async {
   final container = ProviderContainer.test(
     overrides: signedIn(
       auth: auth,
       db: db,
       secureStorageWipe: secureStorageWipe,
+      patchInfo: patchInfo,
     ),
   );
   await tester.pumpWidget(
@@ -320,6 +323,24 @@ void main() {
       container.read(languageProvider.notifier).language = AppLanguage.turkish;
       await tester.pumpAndSettle();
       final version = _inSettings(find.text('Sürüm 1.0.0'));
+      await tester.scrollUntilVisible(
+        version,
+        200,
+        scrollable: _inSettings(find.byType(Scrollable)).first,
+      );
+      expect(version, findsOneWidget);
+    });
+
+    testWidgets('Shorebird yaması çalışıyorsa yama numarasını da yazar', (
+      tester,
+    ) async {
+      final container = await _pumpSettings(
+        tester,
+        patchInfo: FakePatchInfoService()..patch = 3,
+      );
+      container.read(languageProvider.notifier).language = AppLanguage.turkish;
+      await tester.pumpAndSettle();
+      final version = _inSettings(find.text('Sürüm 1.0.0 · yama 3'));
       await tester.scrollUntilVisible(
         version,
         200,
