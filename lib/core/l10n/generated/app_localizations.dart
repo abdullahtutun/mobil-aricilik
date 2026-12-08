@@ -1282,12 +1282,6 @@ abstract class AppLocalizations {
   /// **'Expense'**
   String get quickRecordExpense;
 
-  /// No description provided for @quickRecordComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'This record type is coming soon.'**
-  String get quickRecordComingSoon;
-
   /// No description provided for @signInSendCode.
   ///
   /// In en, this message translates to:
@@ -1453,7 +1447,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsSignOutConfirmMessage.
   ///
   /// In en, this message translates to:
-  /// **'To sign back in you\'ll need a new code sent to your email, which needs internet.'**
+  /// **'This phone\'s business records, photos and downloaded maps are removed; your records stay on the server and come back when you sign in again. To sign back in you\'ll need a new code sent to your email, which needs internet.'**
   String get settingsSignOutConfirmMessage;
 
   /// No description provided for @actionCancel.
@@ -2938,11 +2932,17 @@ abstract class AppLocalizations {
   /// **'Open photo'**
   String get mediaOpenPhoto;
 
-  /// No description provided for @mediaDownloadPhoto.
+  /// No description provided for @mediaPhotoElsewhere.
   ///
   /// In en, this message translates to:
-  /// **'Photo not on this phone. Tap to download.'**
-  String get mediaDownloadPhoto;
+  /// **'Photo is on another phone'**
+  String get mediaPhotoElsewhere;
+
+  /// No description provided for @mediaElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'This was recorded on another phone. Photos and voice notes aren\'t uploaded to the server; they open on the phone that recorded them.'**
+  String get mediaElsewhere;
 
   /// No description provided for @mediaPlay.
   ///
@@ -2956,24 +2956,6 @@ abstract class AppLocalizations {
   /// **'Stop'**
   String get mediaStopPlaying;
 
-  /// No description provided for @mediaNotUploaded.
-  ///
-  /// In en, this message translates to:
-  /// **'Not uploaded yet. It arrives when the phone that took it is online.'**
-  String get mediaNotUploaded;
-
-  /// No description provided for @mediaDownloadOffline.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t download. Check your internet connection.'**
-  String get mediaDownloadOffline;
-
-  /// No description provided for @mediaDownloadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t download.'**
-  String get mediaDownloadFailed;
-
   /// No description provided for @mediaNotFound.
   ///
   /// In en, this message translates to:
@@ -2985,24 +2967,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Data'**
   String get settingsData;
-
-  /// No description provided for @settingsMediaWifiOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload photos on Wi‑Fi only'**
-  String get settingsMediaWifiOnly;
-
-  /// No description provided for @settingsMediaWifiOnlyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Photos and voice notes won\'t use mobile data.'**
-  String get settingsMediaWifiOnlyHint;
-
-  /// No description provided for @settingsPendingUploads.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 file waiting to upload} other{{count} files waiting to upload}}'**
-  String settingsPendingUploads(int count);
 
   /// On the hive card's queen strip when the hive has no queen record.
   ///
@@ -6431,23 +6395,17 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 document} other{{count} documents}} · all open offline'**
   String documentsSummaryOffline(int count);
 
-  /// Vault header when some files are not downloaded yet.
+  /// Vault header when some files are on another phone (document files are not uploaded).
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 document} other{{count} documents}} · {missing, plural, one{1 file} other{{missing} files}} not on this phone yet'**
+  /// **'{count, plural, one{1 document} other{{count} documents}} · {missing, plural, one{1 file} other{{missing} files}} on another phone'**
   String documentsSummaryMissing(int count, int missing);
 
-  /// Note under the vault list in the Türkiye profile.
+  /// Note under the vault list: how to add a document type that is not in the list.
   ///
   /// In en, this message translates to:
-  /// **'Document types depend on the country. Outside Türkiye you create your own document types.'**
-  String get documentsRegionNoteTr;
-
-  /// Note under the vault list outside Türkiye.
-  ///
-  /// In en, this message translates to:
-  /// **'You define the document types; the types you enter are suggested next time.'**
-  String get documentsRegionNoteOther;
+  /// **'For a document not in the list, choose Other and type its kind; the kinds you enter are suggested next time.'**
+  String get documentsTypesNote;
 
   /// Button that opens the full-screen road check mode.
   ///
@@ -6485,7 +6443,7 @@ abstract class AppLocalizations {
   /// **'PDF'**
   String get documentFileKindPdf;
 
-  /// Document type (Türkiye).
+  /// Document type (every region).
   ///
   /// In en, this message translates to:
   /// **'Health report'**
@@ -6503,23 +6461,35 @@ abstract class AppLocalizations {
   /// **'Migratory beekeeper certificate'**
   String get documentTypeMigratoryCertificate;
 
-  /// Document type (Türkiye).
+  /// Document type (every region).
   ///
   /// In en, this message translates to:
   /// **'Business registration certificate'**
   String get documentTypeBusinessRegistration;
 
-  /// Document type (Türkiye).
+  /// Document type (every region).
   ///
   /// In en, this message translates to:
   /// **'Land permit'**
   String get documentTypeLandPermit;
 
-  /// Document type (Türkiye).
+  /// Document type (every region).
   ///
   /// In en, this message translates to:
   /// **'Analysis report'**
   String get documentTypeAnalysisReport;
+
+  /// Document type (every region).
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance policy'**
+  String get documentTypeInsurance;
+
+  /// Last document type chip; opens a field to type an own type.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get documentTypeOther;
 
   /// Badge: the document has no expiry date.
   ///
@@ -6575,10 +6545,16 @@ abstract class AppLocalizations {
   /// **'Document type'**
   String get documentFormType;
 
+  /// Label of the field for an own document type, shown after Other is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Type name'**
+  String get documentFormCustomType;
+
   /// Hint for a user-defined document type.
   ///
   /// In en, this message translates to:
-  /// **'e.g. Insurance policy'**
+  /// **'e.g. Organic certificate'**
   String get documentFormCustomTypeHint;
 
   /// Form field label.
@@ -6749,10 +6725,10 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get documentEdit;
 
-  /// Shown instead of the file when it hasn't been downloaded.
+  /// Shown instead of the file when it is on another phone (document files stay on the phone that added them).
   ///
   /// In en, this message translates to:
-  /// **'The file isn\'t on this phone yet. It downloads when you\'re online.'**
+  /// **'This document\'s file is on another phone. Document files aren\'t uploaded to the server; open it on the phone that added it.'**
   String get documentFileMissing;
 
   /// PDF rendering failed.
@@ -9215,6 +9191,12 @@ abstract class AppLocalizations {
   /// **'receipt attached'**
   String get financeReceiptAttached;
 
+  /// No description provided for @financeReceiptElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt is on another phone; receipt photos aren\'t uploaded to the server.'**
+  String get financeReceiptElsewhere;
+
   /// Transport source and destination apiaries.
   ///
   /// In en, this message translates to:
@@ -9412,12 +9394,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Entry not found'**
   String get financeNotFound;
-
-  /// Receipt file not downloaded yet.
-  ///
-  /// In en, this message translates to:
-  /// **'The receipt hasn\'t reached this phone yet'**
-  String get financeReceiptPending;
 
   /// Delete button.
   ///
@@ -11192,7 +11168,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsSignOutPendingMessage.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 record hasn\'t been sent to the server yet and is only on this phone. If you sign out, it won\'t be sent. Connect to the internet and sync first.} other{{count} records haven\'t been sent to the server yet and are only on this phone. If you sign out, they won\'t be sent. Connect to the internet and sync first.}}'**
+  /// **'{count, plural, =1{1 record hasn\'t been sent to the server yet. If you sign out, it\'s deleted from this phone and lost. Connect to the internet and sync first.} other{{count} records haven\'t been sent to the server yet. If you sign out, they\'re deleted from this phone and lost. Connect to the internet and sync first.}}'**
   String settingsSignOutPendingMessage(int count);
 
   /// No description provided for @settingsSignOutAnyway.
@@ -11248,6 +11224,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No'**
   String get exportNo;
+
+  /// No description provided for @documentsLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Document files are kept only on this phone and aren\'t uploaded to the server. Before you change phones, back them up with \"Export document files\" in Settings.'**
+  String get documentsLocalNote;
+
+  /// No description provided for @documentFormLocalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is kept only on this phone.'**
+  String get documentFormLocalHint;
+
+  /// No description provided for @settingsExportDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Export document files'**
+  String get settingsExportDocuments;
+
+  /// No description provided for @settingsExportDocumentsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'ZIP'**
+  String get settingsExportDocumentsValue;
+
+  /// No description provided for @settingsExportDocumentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The photos and PDFs in the document vault in one ZIP file; back them up before you change phones.'**
+  String get settingsExportDocumentsHint;
+
+  /// No description provided for @exportDocumentsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no document files on this phone.'**
+  String get exportDocumentsNone;
+
+  /// No description provided for @exportDocumentsFileName.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobil Arıcı documents {date}'**
+  String exportDocumentsFileName(String date);
+
+  /// No description provided for @exportDocumentsIndexFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Document list'**
+  String get exportDocumentsIndexFile;
+
+  /// No description provided for @exportColFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get exportColFile;
+
+  /// No description provided for @exportColExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until'**
+  String get exportColExpires;
 
   /// No description provided for @exportSheetApiaries.
   ///
@@ -12538,6 +12574,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too many code attempts. Wait a minute and try again.'**
   String get teamErrorTooManyAttempts;
+
+  /// Rejected record card title: record type and its name or number.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · {name}'**
+  String syncRejectedRecordTitle(String type, String name);
+
+  /// No description provided for @syncRejectionHintForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role can\'t change this record. Ask the owner for access, or undo the change.'**
+  String get syncRejectionHintForbidden;
+
+  /// No description provided for @syncRejectionHintConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'The same value (e.g. a label) is used by another record. Fix the record and try again, or undo the change.'**
+  String get syncRejectionHintConflict;
+
+  /// No description provided for @syncRejectionHintMissingReference.
+  ///
+  /// In en, this message translates to:
+  /// **'The record it belongs to (e.g. an apiary) isn\'t on the server. If that record has been sent since, try again; if it was deleted, undo the change.'**
+  String get syncRejectionHintMissingReference;
+
+  /// No description provided for @syncRejectionHintUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This version of the app can\'t send this record. Update the app, or undo the change.'**
+  String get syncRejectionHintUnsupported;
+
+  /// No description provided for @syncRejectionHintInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Something in the record isn\'t valid. Fix the record and try again, or undo the change.'**
+  String get syncRejectionHintInvalid;
+
+  /// No description provided for @syncRejectionHintUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again; if it keeps failing, undo the change.'**
+  String get syncRejectionHintUnknown;
+
+  /// No description provided for @syncRejectedRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get syncRejectedRetry;
+
+  /// No description provided for @syncRejectedDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo change'**
+  String get syncRejectedDiscard;
+
+  /// No description provided for @syncRejectedDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo this change?'**
+  String get syncRejectedDiscardTitle;
+
+  /// No description provided for @syncRejectedDiscardMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The change on this phone is deleted and the record goes back to how it is on the server. If the record never reached the server, it\'s removed from this phone too.'**
+  String get syncRejectedDiscardMessage;
+
+  /// No description provided for @syncRejectedRetrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending the record again.'**
+  String get syncRejectedRetrying;
+
+  /// No description provided for @syncRejectedDiscarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Change undone.'**
+  String get syncRejectedDiscarded;
+
+  /// No description provided for @todaySyncRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some records couldn\'t be sent'**
+  String get todaySyncRejectedTitle;
+
+  /// No description provided for @todaySyncRejectedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The server didn\'t accept 1 record; it\'s only on this phone. Tap to see what to do.} other{The server didn\'t accept {count} records; they\'re only on this phone. Tap to see what to do.}}'**
+  String todaySyncRejectedMessage(int count);
+
+  /// No description provided for @hiveConflictsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hive status conflicts ({count})'**
+  String hiveConflictsTitle(int count);
+
+  /// No description provided for @hiveConflictsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Two people changed the same hive\'s status without seeing each other\'s change. Pick the right one; the other is deleted and your choice reaches the team too.'**
+  String get hiveConflictsMessage;
+
+  /// No description provided for @hiveConflictQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'The status was recorded two ways. Which one is right?'**
+  String get hiveConflictQuestion;
+
+  /// No description provided for @hiveConflictByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get hiveConflictByYou;
+
+  /// No description provided for @hiveConflictByOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Another member'**
+  String get hiveConflictByOther;
+
+  /// Who recorded the status and when.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} · {date}'**
+  String hiveConflictOptionHint(String who, String date);
+
+  /// Who recorded the loss, when, and the loss reason.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} · {date} · {reason}'**
+  String hiveConflictOptionHintReason(String who, String date, String reason);
+
+  /// No description provided for @hiveConflictKeepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hive {number}: keep “{status}”?'**
+  String hiveConflictKeepTitle(String number, String status);
+
+  /// No description provided for @hiveConflictKeepMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The other record is deleted and the hive takes this status. Your choice reaches the team\'s phones through sync.'**
+  String get hiveConflictKeepMessage;
+
+  /// No description provided for @hiveConflictKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this'**
+  String get hiveConflictKeep;
+
+  /// No description provided for @todayHiveConflictsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hive status conflict'**
+  String get todayHiveConflictsTitle;
+
+  /// No description provided for @todayHiveConflictsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hive\'s status was recorded differently by two people. Tap to pick the right one.} other{{count} hives\' statuses were recorded differently by two people. Tap to pick the right ones.}}'**
+  String todayHiveConflictsMessage(int count);
+
+  /// No description provided for @quickRecordNoApiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an apiary first to record.'**
+  String get quickRecordNoApiary;
+
+  /// Title of the beta notice on Today and in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobil Arıcı is in beta'**
+  String get planBetaTitle;
+
+  /// Beta notice: everything free now; later only unlimited hives, team use and the 7-day forecast become Pro with a very small yearly fee; promises (no deletion or lock, free export, beta users get a discount).
+  ///
+  /// In en, this message translates to:
+  /// **'Right now every feature is free for everyone. Later, only unlimited hives, team use and the 7-day forecast will move to a Pro plan with a very small yearly fee; the free version keeps almost every feature of the app. Our promise: your records are never deleted or locked, you can always export your data for free, and people who actively use the app during the beta get a discount on Pro.'**
+  String get planBetaBody;
+
+  /// Button that hides the beta notice on Today.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get planBetaDismiss;
+
+  /// Hive form when the free plan's active hive limit is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan hive limit reached'**
+  String get planLimitHivesTitle;
+
+  /// Hive limit card body.
+  ///
+  /// In en, this message translates to:
+  /// **'Active hive limit on the free plan: {limit}. Your hives stay as they are; to add new ones, you can switch to Pro.'**
+  String planLimitHivesMessage(int limit);
+
+  /// Bulk hive form: how many hives the free plan still allows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You can add 1 more hive on the free plan.} other{You can add {count} more hives on the free plan.}}'**
+  String planLimitHivesBulk(int count);
+
+  /// Team screen, instead of the invite card, on the free plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Team use is part of Pro'**
+  String get planLimitTeamTitle;
+
+  /// Team limit card body.
+  ///
+  /// In en, this message translates to:
+  /// **'On the free plan only the owner uses the operation. Current members stay on the team; to invite new ones, you can switch to Pro.'**
+  String get planLimitTeamMessage;
+
+  /// Button on a plan limit card that opens the Plan screen.
+  ///
+  /// In en, this message translates to:
+  /// **'See Pro'**
+  String get planSeePro;
+
+  /// Joining with a code failed: the operation is on the free plan.
+  ///
+  /// In en, this message translates to:
+  /// **'This operation\'s plan has no team use. You can join once the owner switches to Pro.'**
+  String get teamErrorPlanRequired;
+
+  /// Plan screen title and the Settings row.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get planTitle;
+
+  /// Current plan: free.
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan'**
+  String get planCurrentFree;
+
+  /// Current plan: Pro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro'**
+  String get planCurrentPro;
+
+  /// When the Pro period ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String planProUntil(String date);
+
+  /// Plan screen: heading of the Pro feature list.
+  ///
+  /// In en, this message translates to:
+  /// **'What Pro adds'**
+  String get planProFeaturesTitle;
+
+  /// Pro feature.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited hives'**
+  String get planFeatureHives;
+
+  /// Pro feature.
+  ///
+  /// In en, this message translates to:
+  /// **'Team use: partners, workers and viewers'**
+  String get planFeatureTeam;
+
+  /// Pro feature.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day weather forecast'**
+  String get planFeatureWeather;
+
+  /// Plan screen: everything else is free.
+  ///
+  /// In en, this message translates to:
+  /// **'Every other feature of the app is on the free plan too.'**
+  String get planFreeIncludes;
+
+  /// Buy button of the yearly package.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly {price}'**
+  String planBuyYearly(String price);
+
+  /// Buy button of another package.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy · {price}'**
+  String planBuyOther(String price);
+
+  /// Button that restores earlier store purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore my purchases'**
+  String get planRestore;
+
+  /// Plan screen for members who are not the owner.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner starts the subscription; everyone on the team uses Pro.'**
+  String get planOwnerOnly;
+
+  /// After a purchase; the server may take a moment.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! Pro turns on within a few minutes.'**
+  String get planPurchaseThanks;
+
+  /// After restoring purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchases were checked.'**
+  String get planRestoreDone;
+
+  /// Purchase error: no connection to the store.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the store. Check your internet connection.'**
+  String get planErrorOffline;
+
+  /// Purchase error: purchases disabled on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases are turned off on this device.'**
+  String get planErrorNotAllowed;
+
+  /// Purchase error: not set up or not available.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases are not available right now.'**
+  String get planErrorUnavailable;
+
+  /// Purchase error: anything else.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase did not go through. Try again in a moment.'**
+  String get planErrorUnknown;
+
+  /// Plan screen: the store has no packages.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is on sale right now.'**
+  String get planNoOffers;
 }
 
 class _AppLocalizationsDelegate

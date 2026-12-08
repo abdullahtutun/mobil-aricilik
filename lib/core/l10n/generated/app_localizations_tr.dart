@@ -744,9 +744,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get quickRecordExpense => 'Gider';
 
   @override
-  String get quickRecordComingSoon => 'Bu kayıt türü yakında gelecek.';
-
-  @override
   String get signInSendCode => 'Kod gönder';
 
   @override
@@ -840,7 +837,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsSignOutConfirmMessage =>
-      'Yeniden girmek için e-postana yeni bir kod gelmesi gerekir; bunun için internet lazım.';
+      'Bu telefondaki işletme kayıtları, fotoğraflar ve indirilen haritalar silinir; kayıtların sunucuda durur ve yeniden girince iner. Yeniden girmek için e-postana yeni bir kod gelmesi gerekir; bunun için internet lazım.';
 
   @override
   String get actionCancel => 'Vazgeç';
@@ -1708,8 +1705,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mediaOpenPhoto => 'Fotoğrafı aç';
 
   @override
-  String get mediaDownloadPhoto =>
-      'Fotoğraf bu telefonda yok. İndirmek için dokun.';
+  String get mediaPhotoElsewhere => 'Fotoğraf başka telefonda';
+
+  @override
+  String get mediaElsewhere =>
+      'Bu kayıt başka bir telefonda çekildi. Fotoğraf ve sesli notlar sunucuya yüklenmez; çeken telefonda açılır.';
 
   @override
   String mediaPlay(String duration) {
@@ -1720,38 +1720,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mediaStopPlaying => 'Durdur';
 
   @override
-  String get mediaNotUploaded =>
-      'Henüz yüklenmedi. Çeken telefon internete bağlanınca gelir.';
-
-  @override
-  String get mediaDownloadOffline =>
-      'İndirilemedi. İnternet bağlantını kontrol et.';
-
-  @override
-  String get mediaDownloadFailed => 'İndirilemedi.';
-
-  @override
   String get mediaNotFound => 'Fotoğraf bulunamadı';
 
   @override
   String get settingsData => 'Veri';
-
-  @override
-  String get settingsMediaWifiOnly => 'Fotoğrafları sadece Wi‑Fi\'da yükle';
-
-  @override
-  String get settingsMediaWifiOnlyHint =>
-      'Foto ve sesli notlar mobil veri harcamaz.';
-
-  @override
-  String settingsPendingUploads(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count dosya yüklenmeyi bekliyor',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get hiveQueenNone => 'Kayıt yok';
@@ -3982,16 +3954,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String documentsSummaryMissing(int count, int missing) {
-    return '$count belge · $missing dosya henüz bu telefonda değil';
+    return '$count belge · $missing dosya başka telefonda';
   }
 
   @override
-  String get documentsRegionNoteTr =>
-      'Belge türleri ülkeye göre gelir. Türkiye dışında kendi belge türlerini oluşturursun.';
-
-  @override
-  String get documentsRegionNoteOther =>
-      'Belge türlerini sen belirlersin; yazdığın türler sonraki belgelerde önerilir.';
+  String get documentsTypesNote =>
+      'Listede olmayan belge için Diğer\'i seçip türünü yaz; yazdığın türler sonraki belgelerde önerilir.';
 
   @override
   String get documentsRoadCheck => 'Yol kontrolü · belgeleri göster';
@@ -4031,6 +3999,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get documentTypeAnalysisReport => 'Analiz raporu';
 
   @override
+  String get documentTypeInsurance => 'Sigorta poliçesi';
+
+  @override
+  String get documentTypeOther => 'Diğer';
+
+  @override
   String get documentExpiryNone => 'Süresiz';
 
   @override
@@ -4064,7 +4038,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get documentFormType => 'Belge türü';
 
   @override
-  String get documentFormCustomTypeHint => 'Örn. Sigorta poliçesi';
+  String get documentFormCustomType => 'Türün adı';
+
+  @override
+  String get documentFormCustomTypeHint => 'Örn. Organik sertifika';
 
   @override
   String get documentFormName => 'Ad';
@@ -4162,7 +4139,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get documentFileMissing =>
-      'Dosya bu telefonda henüz yok. İnternet gelince indirilir.';
+      'Bu belgenin dosyası başka bir telefonda. Belge dosyaları sunucuya yüklenmez; belgeyi ekleyen telefonda açabilirsin.';
 
   @override
   String get documentPdfFailed => 'PDF açılamadı.';
@@ -5657,6 +5634,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get financeReceiptAttached => 'fiş eklendi';
 
   @override
+  String get financeReceiptElsewhere =>
+      'Fiş başka telefonda; fiş fotoğrafları sunucuya yüklenmez.';
+
+  @override
   String financeTransportRoute(String from, String to) {
     return '$from → $to';
   }
@@ -5763,9 +5744,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get financeNotFound => 'Hareket bulunamadı';
-
-  @override
-  String get financeReceiptPending => 'Fiş bu telefona henüz inmedi';
 
   @override
   String get financeDelete => 'Hareketi sil';
@@ -6839,7 +6817,7 @@ class AppLocalizationsTr extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count kayıt henüz sunucuya gönderilmedi ve yalnız bu telefonda. Çıkış yaparsan gönderilmezler. Önce internete bağlanıp eşitle.',
+          '$count kayıt henüz sunucuya gönderilmedi. Çıkış yaparsan bu telefondan silinir ve kaybolur. Önce internete bağlanıp eşitle.',
     );
     return '$_temp0';
   }
@@ -6873,6 +6851,40 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get exportNo => 'Hayır';
+
+  @override
+  String get documentsLocalNote =>
+      'Belge dosyaları yalnız bu telefonda saklanır, sunucuya yüklenmez. Telefonu değiştirmeden önce Ayarlar\'dan \"Belge dosyalarını dışa aktar\" ile yedeğini al.';
+
+  @override
+  String get documentFormLocalHint => 'Dosya yalnız bu telefonda saklanır.';
+
+  @override
+  String get settingsExportDocuments => 'Belge dosyalarını dışa aktar';
+
+  @override
+  String get settingsExportDocumentsValue => 'ZIP';
+
+  @override
+  String get settingsExportDocumentsHint =>
+      'Belge kasasındaki fotoğraf ve PDF\'ler tek ZIP dosyasında; telefonu değiştirmeden önce yedeğini al.';
+
+  @override
+  String get exportDocumentsNone => 'Bu telefonda belge dosyası yok.';
+
+  @override
+  String exportDocumentsFileName(String date) {
+    return 'Mobil Arıcı belgeler $date';
+  }
+
+  @override
+  String get exportDocumentsIndexFile => 'Belge listesi';
+
+  @override
+  String get exportColFile => 'Dosya';
+
+  @override
+  String get exportColExpires => 'Geçerlilik';
 
   @override
   String get exportSheetApiaries => 'Arılıklar';
@@ -7645,4 +7657,237 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get teamErrorTooManyAttempts =>
       'Çok fazla kod denendi. Bir dakika bekleyip yeniden dene.';
+
+  @override
+  String syncRejectedRecordTitle(String type, String name) {
+    return '$type · $name';
+  }
+
+  @override
+  String get syncRejectionHintForbidden =>
+      'Rolün bu kaydı değiştirmeye yetmiyor. İşletme sahibinden yetki iste ya da değişikliği geri al.';
+
+  @override
+  String get syncRejectionHintConflict =>
+      'Aynı bilgi (ör. etiket) başka bir kayıtta kullanılıyor. Kaydı düzeltip yeniden dene ya da değişikliği geri al.';
+
+  @override
+  String get syncRejectionHintMissingReference =>
+      'Bağlı olduğu kayıt (ör. arılık) sunucuda yok. O kayıt sonradan gönderildiyse yeniden dene; silindiyse değişikliği geri al.';
+
+  @override
+  String get syncRejectionHintUnsupported =>
+      'Uygulamanın bu sürümü bu kaydı gönderemiyor. Uygulamayı güncelle ya da değişikliği geri al.';
+
+  @override
+  String get syncRejectionHintInvalid =>
+      'Kayıttaki bir bilgi geçersiz. Kaydı düzeltip yeniden dene ya da değişikliği geri al.';
+
+  @override
+  String get syncRejectionHintUnknown =>
+      'Yeniden dene; sorun sürerse değişikliği geri al.';
+
+  @override
+  String get syncRejectedRetry => 'Yeniden dene';
+
+  @override
+  String get syncRejectedDiscard => 'Geri al';
+
+  @override
+  String get syncRejectedDiscardTitle => 'Değişiklik geri alınsın mı?';
+
+  @override
+  String get syncRejectedDiscardMessage =>
+      'Bu telefondaki değişiklik silinir ve kayıt sunucudaki hâline döner. Kayıt sunucuya hiç ulaşmadıysa bu telefondan da silinir.';
+
+  @override
+  String get syncRejectedRetrying => 'Kayıt yeniden gönderiliyor.';
+
+  @override
+  String get syncRejectedDiscarded => 'Değişiklik geri alındı.';
+
+  @override
+  String get todaySyncRejectedTitle => 'Gönderilemeyen kayıt var';
+
+  @override
+  String todaySyncRejectedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Sunucu $count kaydı kabul etmedi; bunlar yalnız bu telefonda. Ne yapılacağını görmek için dokun.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hiveConflictsTitle(int count) {
+    return 'Kovan durumu çakışmaları ($count)';
+  }
+
+  @override
+  String get hiveConflictsMessage =>
+      'İki kişi aynı kovanın durumunu birbirinden habersiz değiştirdi. Doğru olanı seç; diğeri silinir ve seçimin ekibe de ulaşır.';
+
+  @override
+  String get hiveConflictQuestion =>
+      'Durum iki farklı şekilde kaydedildi. Hangisi doğru?';
+
+  @override
+  String get hiveConflictByYou => 'Sen';
+
+  @override
+  String get hiveConflictByOther => 'Başka bir üye';
+
+  @override
+  String hiveConflictOptionHint(String who, String date) {
+    return '$who · $date';
+  }
+
+  @override
+  String hiveConflictOptionHintReason(String who, String date, String reason) {
+    return '$who · $date · $reason';
+  }
+
+  @override
+  String hiveConflictKeepTitle(String number, String status) {
+    return 'Kovan $number: «$status» kalsın mı?';
+  }
+
+  @override
+  String get hiveConflictKeepMessage =>
+      'Diğer kayıt silinir ve kovan bu duruma geçer. Seçimin senkronla ekibin telefonlarına da ulaşır.';
+
+  @override
+  String get hiveConflictKeep => 'Bunu tut';
+
+  @override
+  String get todayHiveConflictsTitle => 'Kovan durumu çakışması';
+
+  @override
+  String todayHiveConflictsMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count kovanın durumu iki kişi tarafından farklı kaydedildi. Doğru olanı seçmek için dokun.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickRecordNoApiary => 'Kayıt için önce bir arılık ekle.';
+
+  @override
+  String get planBetaTitle => 'Mobil Arıcı beta sürecinde';
+
+  @override
+  String get planBetaBody =>
+      'Şu an bütün özellikler herkese ücretsiz. İleride yalnız sınırsız kovan, ekip kullanımı ve 7 günlük hava tahmini, yıllık ücreti çok cüzi olacak Pro planına geçecek; ücretsiz sürümde uygulamanın neredeyse bütün özellikleri açık kalacak. Sözümüz: Girdiğin kayıtlar hiçbir zaman silinmez ya da kilitlenmez, verini her zaman ücretsiz dışa aktarabilirsin ve beta döneminde uygulamayı aktif kullananlar Pro\'ya geçişte indirimden yararlanır.';
+
+  @override
+  String get planBetaDismiss => 'Anladım';
+
+  @override
+  String get planLimitHivesTitle => 'Ücretsiz planın kovan sınırı doldu';
+
+  @override
+  String planLimitHivesMessage(int limit) {
+    return 'Ücretsiz planda aktif kovan sınırı: $limit. Kayıtlı kovanların olduğu gibi kalır; yeni kovan eklemek için Pro\'ya geçebilirsin.';
+  }
+
+  @override
+  String planLimitHivesBulk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ücretsiz planda $count kovan daha ekleyebilirsin.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planLimitTeamTitle => 'Ekip kullanımı Pro\'da';
+
+  @override
+  String get planLimitTeamMessage =>
+      'Ücretsiz planda işletmeyi yalnız sahibi kullanır. Mevcut üyeler ekipte kalır; yeni üye davet etmek için Pro\'ya geçebilirsin.';
+
+  @override
+  String get planSeePro => 'Pro\'yu incele';
+
+  @override
+  String get teamErrorPlanRequired =>
+      'Bu işletmenin planında ekip kullanımı yok. İşletme sahibi Pro\'ya geçince katılabilirsin.';
+
+  @override
+  String get planTitle => 'Plan';
+
+  @override
+  String get planCurrentFree => 'Ücretsiz plan';
+
+  @override
+  String get planCurrentPro => 'Pro';
+
+  @override
+  String planProUntil(String date) {
+    return '$date tarihine kadar';
+  }
+
+  @override
+  String get planProFeaturesTitle => 'Pro ile gelenler';
+
+  @override
+  String get planFeatureHives => 'Sınırsız kovan';
+
+  @override
+  String get planFeatureTeam => 'Ekip kullanımı: ortak, işçi ve izleyici';
+
+  @override
+  String get planFeatureWeather => '7 günlük hava tahmini';
+
+  @override
+  String get planFreeIncludes =>
+      'Uygulamanın diğer bütün özellikleri ücretsiz planda da açık.';
+
+  @override
+  String planBuyYearly(String price) {
+    return 'Yıllık $price';
+  }
+
+  @override
+  String planBuyOther(String price) {
+    return 'Satın al · $price';
+  }
+
+  @override
+  String get planRestore => 'Satın alımlarımı geri yükle';
+
+  @override
+  String get planOwnerOnly =>
+      'Aboneliği işletme sahibi başlatır; ekipteki herkes Pro\'yu kullanır.';
+
+  @override
+  String get planPurchaseThanks =>
+      'Teşekkürler! Pro birkaç dakika içinde açılır.';
+
+  @override
+  String get planRestoreDone => 'Satın alımların kontrol edildi.';
+
+  @override
+  String get planErrorOffline =>
+      'Mağazaya ulaşılamadı. İnternet bağlantını kontrol et.';
+
+  @override
+  String get planErrorNotAllowed => 'Bu cihazda satın alma kapalı.';
+
+  @override
+  String get planErrorUnavailable => 'Şu an satın alma yapılamıyor.';
+
+  @override
+  String get planErrorUnknown =>
+      'Satın alma tamamlanamadı. Biraz sonra yeniden dene.';
+
+  @override
+  String get planNoOffers => 'Şu an satışta paket yok.';
 }

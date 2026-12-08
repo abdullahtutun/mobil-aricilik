@@ -756,9 +756,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get quickRecordExpense => 'هزینه';
 
   @override
-  String get quickRecordComingSoon => 'این نوع ثبت به‌زودی می‌آید.';
-
-  @override
   String get signInSendCode => 'ارسال کد';
 
   @override
@@ -852,7 +849,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsSignOutConfirmMessage =>
-      'برای ورود دوباره به کد جدیدی که به ایمیلتان فرستاده می‌شود نیاز دارید و این به اینترنت نیاز دارد.';
+      'سوابق کسب‌وکار، عکس‌ها و نقشه‌های دانلودشده از این گوشی پاک می‌شوند؛ سوابق شما روی سرور می‌مانند و با ورود دوباره برمی‌گردند. برای ورود دوباره به کد جدیدی که به ایمیلتان فرستاده می‌شود نیاز دارید و این به اینترنت نیاز دارد.';
 
   @override
   String get actionCancel => 'لغو';
@@ -1727,8 +1724,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mediaOpenPhoto => 'باز کردن عکس';
 
   @override
-  String get mediaDownloadPhoto =>
-      'عکس روی این گوشی نیست. برای دریافت لمس کنید.';
+  String get mediaPhotoElsewhere => 'عکس روی گوشی دیگری است';
+
+  @override
+  String get mediaElsewhere =>
+      'این روی گوشی دیگری ضبط شده است. عکس‌ها و یادداشت‌های صوتی روی سرور بارگذاری نمی‌شوند؛ روی گوشی‌ای که آن‌ها را گرفته باز می‌شوند.';
 
   @override
   String mediaPlay(String duration) {
@@ -1739,39 +1739,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mediaStopPlaying => 'توقف';
 
   @override
-  String get mediaNotUploaded =>
-      'هنوز بارگذاری نشده. وقتی گوشی‌ای که آن را گرفته آنلاین شود، می‌رسد.';
-
-  @override
-  String get mediaDownloadOffline =>
-      'دریافت ممکن نشد. اتصال اینترنت را بررسی کنید.';
-
-  @override
-  String get mediaDownloadFailed => 'دریافت ممکن نشد.';
-
-  @override
   String get mediaNotFound => 'عکس پیدا نشد';
 
   @override
   String get settingsData => 'داده‌ها';
-
-  @override
-  String get settingsMediaWifiOnly => 'بارگذاری عکس فقط با Wi‑Fi';
-
-  @override
-  String get settingsMediaWifiOnlyHint =>
-      'عکس‌ها و یادداشت‌های صوتی از داده همراه استفاده نمی‌کنند.';
-
-  @override
-  String settingsPendingUploads(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count فایل در انتظار بارگذاری',
-      one: '1 فایل در انتظار بارگذاری',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get hiveQueenNone => 'ثبت نشده';
@@ -4122,16 +4093,12 @@ class AppLocalizationsFa extends AppLocalizations {
       locale: localeName,
       other: '$missing فایل',
     );
-    return '$_temp0 · $_temp1 هنوز روی این گوشی نیست';
+    return '$_temp0 · $_temp1 روی گوشی دیگری است';
   }
 
   @override
-  String get documentsRegionNoteTr =>
-      'نوع مدارک به کشور بستگی دارد. بیرون از ترکیه نوع مدارک را خودتان می‌سازید.';
-
-  @override
-  String get documentsRegionNoteOther =>
-      'نوع مدارک را شما تعیین می‌کنید؛ نوع‌هایی که وارد می‌کنید دفعه بعد پیشنهاد می‌شوند.';
+  String get documentsTypesNote =>
+      'اگر مدرک در فهرست نیست، «سایر» را انتخاب کنید و نوع آن را بنویسید؛ نوع‌هایی که وارد می‌کنید دفعه بعد پیشنهاد می‌شوند.';
 
   @override
   String get documentsRoadCheck => 'بازرسی جاده · نمایش مدارک';
@@ -4169,6 +4136,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get documentTypeAnalysisReport => 'گزارش آزمایش';
+
+  @override
+  String get documentTypeInsurance => 'بیمه‌نامه';
+
+  @override
+  String get documentTypeOther => 'سایر';
 
   @override
   String get documentExpiryNone => 'بدون انقضا';
@@ -4214,7 +4187,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get documentFormType => 'نوع مدرک';
 
   @override
-  String get documentFormCustomTypeHint => 'مثلاً بیمه‌نامه';
+  String get documentFormCustomType => 'نام نوع';
+
+  @override
+  String get documentFormCustomTypeHint => 'مثلاً گواهی ارگانیک';
 
   @override
   String get documentFormName => 'نام';
@@ -4312,7 +4288,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get documentFileMissing =>
-      'فایل هنوز روی این گوشی نیست. وقتی آنلاین شوید دریافت می‌شود.';
+      'فایل این مدرک روی گوشی دیگری است. فایل‌های مدارک روی سرور بارگذاری نمی‌شوند؛ آن را روی گوشی‌ای که مدرک را اضافه کرده باز کنید.';
 
   @override
   String get documentPdfFailed => 'باز کردن PDF ممکن نشد.';
@@ -5823,6 +5799,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get financeReceiptAttached => 'رسید پیوست شد';
 
   @override
+  String get financeReceiptElsewhere =>
+      'رسید روی گوشی دیگری است؛ عکس رسیدها روی سرور بارگذاری نمی‌شوند.';
+
+  @override
   String financeTransportRoute(String from, String to) {
     return '$from ← $to';
   }
@@ -5929,9 +5909,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get financeNotFound => 'ثبت پیدا نشد';
-
-  @override
-  String get financeReceiptPending => 'رسید هنوز به این گوشی نرسیده';
 
   @override
   String get financeDelete => 'حذف ثبت';
@@ -7019,8 +6996,8 @@ class AppLocalizationsFa extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count سابقه هنوز به سرور فرستاده نشده و فقط روی این گوشی هستند. اگر خارج شوید، فرستاده نمی‌شوند. ابتدا به اینترنت وصل شوید و همگام کنید.',
-      one: '1 سابقه هنوز به سرور فرستاده نشده و فقط روی این گوشی است. اگر خارج شوید، فرستاده نمی‌شود. ابتدا به اینترنت وصل شوید و همگام کنید.',
+          '$count سابقه هنوز به سرور فرستاده نشده‌اند. اگر خارج شوید، از این گوشی پاک می‌شوند و از دست می‌روند. ابتدا به اینترنت وصل شوید و همگام کنید.',
+      one: '1 سابقه هنوز به سرور فرستاده نشده است. اگر خارج شوید، از این گوشی پاک می‌شود و از دست می‌رود. ابتدا به اینترنت وصل شوید و همگام کنید.',
     );
     return '$_temp0';
   }
@@ -7054,6 +7031,40 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get exportNo => 'خیر';
+
+  @override
+  String get documentsLocalNote =>
+      'فایل‌های مدارک فقط روی این گوشی نگه داشته می‌شوند و روی سرور بارگذاری نمی‌شوند. پیش از تعویض گوشی، با «خروجی فایل‌های مدارک» در تنظیمات از آن‌ها نسخهٔ پشتیبان بگیرید.';
+
+  @override
+  String get documentFormLocalHint => 'فایل فقط روی این گوشی نگه داشته می‌شود.';
+
+  @override
+  String get settingsExportDocuments => 'خروجی فایل‌های مدارک';
+
+  @override
+  String get settingsExportDocumentsValue => 'ZIP';
+
+  @override
+  String get settingsExportDocumentsHint =>
+      'عکس‌ها و PDFهای بایگانی مدارک در یک فایل ZIP؛ پیش از تعویض گوشی نسخهٔ پشتیبان بگیرید.';
+
+  @override
+  String get exportDocumentsNone => 'روی این گوشی فایل مدرکی نیست.';
+
+  @override
+  String exportDocumentsFileName(String date) {
+    return 'Mobil Arıcı مدارک $date';
+  }
+
+  @override
+  String get exportDocumentsIndexFile => 'فهرست مدارک';
+
+  @override
+  String get exportColFile => 'فایل';
+
+  @override
+  String get exportColExpires => 'اعتبار تا';
 
   @override
   String get exportSheetApiaries => 'زنبورستان‌ها';
@@ -7869,4 +7880,237 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get teamErrorTooManyAttempts =>
       'تعداد تلاش‌ها برای کد بیش از حد است. یک دقیقه صبر کنید و دوباره تلاش کنید.';
+
+  @override
+  String syncRejectedRecordTitle(String type, String name) {
+    return '$type · $name';
+  }
+
+  @override
+  String get syncRejectionHintForbidden =>
+      'نقش شما اجازه تغییر این سابقه را نمی‌دهد. از مالک دسترسی بخواهید یا تغییر را برگردانید.';
+
+  @override
+  String get syncRejectionHintConflict =>
+      'همین مقدار (مثلاً برچسب) در سابقه دیگری استفاده شده است. سابقه را اصلاح کنید و دوباره امتحان کنید یا تغییر را برگردانید.';
+
+  @override
+  String get syncRejectionHintMissingReference =>
+      'سابقه‌ای که به آن وابسته است (مثلاً زنبورستان) روی سرور نیست. اگر آن سابقه بعداً فرستاده شده، دوباره امتحان کنید؛ اگر پاک شده، تغییر را برگردانید.';
+
+  @override
+  String get syncRejectionHintUnsupported =>
+      'این نسخه از برنامه نمی‌تواند این سابقه را بفرستد. برنامه را به‌روز کنید یا تغییر را برگردانید.';
+
+  @override
+  String get syncRejectionHintInvalid =>
+      'یکی از اطلاعات سابقه نامعتبر است. سابقه را اصلاح کنید و دوباره امتحان کنید یا تغییر را برگردانید.';
+
+  @override
+  String get syncRejectionHintUnknown =>
+      'دوباره امتحان کنید؛ اگر باز نشد، تغییر را برگردانید.';
+
+  @override
+  String get syncRejectedRetry => 'تلاش دوباره';
+
+  @override
+  String get syncRejectedDiscard => 'برگرداندن';
+
+  @override
+  String get syncRejectedDiscardTitle => 'تغییر برگردانده شود؟';
+
+  @override
+  String get syncRejectedDiscardMessage =>
+      'تغییر روی این گوشی پاک می‌شود و سابقه به حالت روی سرور برمی‌گردد. اگر سابقه هرگز به سرور نرسیده باشد، از این گوشی هم پاک می‌شود.';
+
+  @override
+  String get syncRejectedRetrying => 'سابقه دوباره فرستاده می‌شود.';
+
+  @override
+  String get syncRejectedDiscarded => 'تغییر برگردانده شد.';
+
+  @override
+  String get todaySyncRejectedTitle => 'سوابقی فرستاده نشد';
+
+  @override
+  String todaySyncRejectedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'سرور $count سابقه را نپذیرفت؛ فقط روی این گوشی هستند. برای دیدن کاری که باید بکنید ضربه بزنید.',
+      one: 'سرور 1 سابقه را نپذیرفت؛ فقط روی این گوشی است. برای دیدن کاری که باید بکنید ضربه بزنید.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hiveConflictsTitle(int count) {
+    return 'تداخل وضعیت کندوها ($count)';
+  }
+
+  @override
+  String get hiveConflictsMessage =>
+      'دو نفر بدون دیدن تغییر یکدیگر، وضعیت یک کندو را تغییر دادند. مورد درست را انتخاب کنید؛ دیگری پاک می‌شود و انتخاب شما به تیم هم می‌رسد.';
+
+  @override
+  String get hiveConflictQuestion => 'وضعیت به دو شکل ثبت شد. کدام درست است؟';
+
+  @override
+  String get hiveConflictByYou => 'شما';
+
+  @override
+  String get hiveConflictByOther => 'عضو دیگر';
+
+  @override
+  String hiveConflictOptionHint(String who, String date) {
+    return '$who · $date';
+  }
+
+  @override
+  String hiveConflictOptionHintReason(String who, String date, String reason) {
+    return '$who · $date · $reason';
+  }
+
+  @override
+  String hiveConflictKeepTitle(String number, String status) {
+    return 'کندو $number: «$status» بماند؟';
+  }
+
+  @override
+  String get hiveConflictKeepMessage =>
+      'سابقه دیگر پاک می‌شود و کندو این وضعیت را می‌گیرد. انتخاب شما با همگام‌سازی به گوشی‌های تیم هم می‌رسد.';
+
+  @override
+  String get hiveConflictKeep => 'همین بماند';
+
+  @override
+  String get todayHiveConflictsTitle => 'تداخل وضعیت کندو';
+
+  @override
+  String todayHiveConflictsMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'وضعیت $count کندو را دو نفر متفاوت ثبت کردند. برای انتخاب موارد درست ضربه بزنید.',
+      one: 'وضعیت 1 کندو را دو نفر متفاوت ثبت کردند. برای انتخاب مورد درست ضربه بزنید.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickRecordNoApiary => 'ابتدا یک زنبورستان اضافه کنید.';
+
+  @override
+  String get planBetaTitle => 'Mobil Arıcı در مرحله بتا است';
+
+  @override
+  String get planBetaBody =>
+      'در حال حاضر همه امکانات برای همه رایگان است. بعدها فقط کندوی نامحدود، کار تیمی و پیش‌بینی 7 روزه به طرح Pro با هزینه سالانه بسیار ناچیز منتقل می‌شود؛ نسخه رایگان تقریباً همه امکانات برنامه را حفظ می‌کند. قول ما: سوابق شما هرگز حذف یا قفل نمی‌شود، همیشه می‌توانید داده‌هایتان را رایگان خروجی بگیرید و کسانی که در دوره بتا فعالانه از برنامه استفاده می‌کنند، برای Pro تخفیف می‌گیرند.';
+
+  @override
+  String get planBetaDismiss => 'متوجه شدم';
+
+  @override
+  String get planLimitHivesTitle => 'سقف کندوی طرح رایگان پر شد';
+
+  @override
+  String planLimitHivesMessage(int limit) {
+    return 'سقف کندوی فعال در طرح رایگان: $limit. کندوهای شما همان‌طور می‌مانند؛ برای افزودن کندوی جدید می‌توانید به Pro بروید.';
+  }
+
+  @override
+  String planLimitHivesBulk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'در طرح رایگان می‌توانید $count کندوی دیگر اضافه کنید.',
+      one: 'در طرح رایگان می‌توانید 1 کندوی دیگر اضافه کنید.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planLimitTeamTitle => 'کار تیمی بخشی از Pro است';
+
+  @override
+  String get planLimitTeamMessage =>
+      'در طرح رایگان فقط مالک از زنبورستان استفاده می‌کند. اعضای فعلی در تیم می‌مانند؛ برای دعوت از عضو جدید می‌توانید به Pro بروید.';
+
+  @override
+  String get planSeePro => 'دیدن Pro';
+
+  @override
+  String get teamErrorPlanRequired =>
+      'طرح این زنبورستان کار تیمی ندارد. وقتی مالک به Pro برود می‌توانید عضو شوید.';
+
+  @override
+  String get planTitle => 'طرح';
+
+  @override
+  String get planCurrentFree => 'طرح رایگان';
+
+  @override
+  String get planCurrentPro => 'Pro';
+
+  @override
+  String planProUntil(String date) {
+    return 'تا $date';
+  }
+
+  @override
+  String get planProFeaturesTitle => 'آنچه Pro اضافه می‌کند';
+
+  @override
+  String get planFeatureHives => 'کندوی نامحدود';
+
+  @override
+  String get planFeatureTeam => 'کار تیمی: شریک، کارگر و بیننده';
+
+  @override
+  String get planFeatureWeather => 'پیش‌بینی هوای 7 روزه';
+
+  @override
+  String get planFreeIncludes =>
+      'همه امکانات دیگر برنامه در طرح رایگان هم هست.';
+
+  @override
+  String planBuyYearly(String price) {
+    return 'سالانه $price';
+  }
+
+  @override
+  String planBuyOther(String price) {
+    return 'خرید · $price';
+  }
+
+  @override
+  String get planRestore => 'بازیابی خریدهایم';
+
+  @override
+  String get planOwnerOnly =>
+      'اشتراک را مالک شروع می‌کند؛ همه اعضای تیم از Pro استفاده می‌کنند.';
+
+  @override
+  String get planPurchaseThanks => 'سپاس! Pro تا چند دقیقه دیگر فعال می‌شود.';
+
+  @override
+  String get planRestoreDone => 'خریدهای شما بررسی شد.';
+
+  @override
+  String get planErrorOffline =>
+      'به فروشگاه دسترسی نشد. اتصال اینترنت را بررسی کنید.';
+
+  @override
+  String get planErrorNotAllowed => 'خرید در این دستگاه خاموش است.';
+
+  @override
+  String get planErrorUnavailable => 'الان امکان خرید نیست.';
+
+  @override
+  String get planErrorUnknown => 'خرید انجام نشد. کمی بعد دوباره تلاش کنید.';
+
+  @override
+  String get planNoOffers => 'الان چیزی برای فروش نیست.';
 }

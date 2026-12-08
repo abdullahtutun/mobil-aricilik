@@ -776,9 +776,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get quickRecordExpense => 'Витрата';
 
   @override
-  String get quickRecordComingSoon => 'Цей тип запису скоро з\'явиться.';
-
-  @override
   String get signInSendCode => 'Надіслати код';
 
   @override
@@ -872,7 +869,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsSignOutConfirmMessage =>
-      'Щоб увійти знову, знадобиться новий код на пошту, а для цього потрібен інтернет.';
+      'Записи господарства, фото й завантажені карти буде видалено з цього телефона; ваші записи залишаться на сервері й повернуться під час наступного входу. Щоб увійти знову, знадобиться новий код на пошту, а для цього потрібен інтернет.';
 
   @override
   String get actionCancel => 'Скасувати';
@@ -1764,8 +1761,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mediaOpenPhoto => 'Відкрити фото';
 
   @override
-  String get mediaDownloadPhoto =>
-      'Фото немає на цьому телефоні. Торкніться, щоб завантажити.';
+  String get mediaPhotoElsewhere => 'Фото на іншому телефоні';
+
+  @override
+  String get mediaElsewhere =>
+      'Це записано на іншому телефоні. Фото й голосові нотатки не завантажуються на сервер; вони відкриваються на телефоні, де їх зробили.';
 
   @override
   String mediaPlay(String duration) {
@@ -1776,41 +1776,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mediaStopPlaying => 'Стоп';
 
   @override
-  String get mediaNotUploaded =>
-      'Ще не вивантажено. З\'явиться, коли телефон, яким знімали, вийде в мережу.';
-
-  @override
-  String get mediaDownloadOffline =>
-      'Не вдалося завантажити. Перевірте підключення до інтернету.';
-
-  @override
-  String get mediaDownloadFailed => 'Не вдалося завантажити.';
-
-  @override
   String get mediaNotFound => 'Фото не знайдено';
 
   @override
   String get settingsData => 'Дані';
-
-  @override
-  String get settingsMediaWifiOnly => 'Вивантажувати фото лише через Wi‑Fi';
-
-  @override
-  String get settingsMediaWifiOnlyHint =>
-      'Фото й голосові нотатки не витрачатимуть мобільний трафік.';
-
-  @override
-  String settingsPendingUploads(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count файлу чекають на вивантаження',
-      many: '$count файлів чекають на вивантаження',
-      few: '$count файли чекають на вивантаження',
-      one: '$count файл чекає на вивантаження',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get hiveQueenNone => 'Не записано';
@@ -4253,19 +4222,15 @@ class AppLocalizationsUk extends AppLocalizations {
       locale: localeName,
       other: '$missing файлу',
       many: '$missing файлів',
-      few: '$missing файлів',
-      one: '$missing файлу',
+      few: '$missing файли',
+      one: '$missing файл',
     );
-    return '$_temp0 · $_temp1 ще немає на цьому телефоні';
+    return '$_temp0 · $_temp1 на іншому телефоні';
   }
 
   @override
-  String get documentsRegionNoteTr =>
-      'Види документів залежать від країни. Поза Туреччиною ви створюєте власні види документів.';
-
-  @override
-  String get documentsRegionNoteOther =>
-      'Види документів задаєте ви; введені види пропонуватимуться наступного разу.';
+  String get documentsTypesNote =>
+      'Якщо документа немає в списку, виберіть «Інше» і введіть його вид; введені види пропонуватимуться наступного разу.';
 
   @override
   String get documentsRoadCheck => 'Перевірка на дорозі · показати документи';
@@ -4304,6 +4269,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get documentTypeAnalysisReport => 'Протокол аналізу';
+
+  @override
+  String get documentTypeInsurance => 'Страховий поліс';
+
+  @override
+  String get documentTypeOther => 'Інше';
 
   @override
   String get documentExpiryNone => 'Безстроковий';
@@ -4355,7 +4326,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get documentFormType => 'Вид документа';
 
   @override
-  String get documentFormCustomTypeHint => 'наприклад, Страховий поліс';
+  String get documentFormCustomType => 'Назва виду';
+
+  @override
+  String get documentFormCustomTypeHint => 'наприклад, Органічний сертифікат';
 
   @override
   String get documentFormName => 'Назва';
@@ -4454,7 +4428,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get documentFileMissing =>
-      'Файлу поки немає на цьому телефоні. Він завантажиться, коли з\'явиться інтернет.';
+      'Файл цього документа на іншому телефоні. Файли документів не завантажуються на сервер; відкрийте його на телефоні, з якого додали документ.';
 
   @override
   String get documentPdfFailed => 'Не вдалося відкрити PDF.';
@@ -5993,6 +5967,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get financeReceiptAttached => 'чек додано';
 
   @override
+  String get financeReceiptElsewhere =>
+      'Чек на іншому телефоні; фото чеків не завантажуються на сервер.';
+
+  @override
   String financeTransportRoute(String from, String to) {
     return '$from → $to';
   }
@@ -6100,9 +6078,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get financeNotFound => 'Запис не знайдено';
-
-  @override
-  String get financeReceiptPending => 'Чек ще не надійшов на цей телефон';
 
   @override
   String get financeDelete => 'Видалити запис';
@@ -7217,13 +7192,13 @@ class AppLocalizationsUk extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count запису ще не надіслано на сервер, і вони є лише на цьому телефоні. Якщо ви вийдете, їх не буде надіслано. Спочатку підключіться до інтернету й синхронізуйте.',
+          '$count запису ще не надіслано на сервер. Якщо ви вийдете, їх буде видалено з цього телефона й втрачено. Спочатку підключіться до інтернету й синхронізуйте.',
       many:
-          '$count записів ще не надіслано на сервер, і вони є лише на цьому телефоні. Якщо ви вийдете, їх не буде надіслано. Спочатку підключіться до інтернету й синхронізуйте.',
+          '$count записів ще не надіслано на сервер. Якщо ви вийдете, їх буде видалено з цього телефона й втрачено. Спочатку підключіться до інтернету й синхронізуйте.',
       few:
-          '$count записи ще не надіслано на сервер, і вони є лише на цьому телефоні. Якщо ви вийдете, їх не буде надіслано. Спочатку підключіться до інтернету й синхронізуйте.',
+          '$count записи ще не надіслано на сервер. Якщо ви вийдете, їх буде видалено з цього телефона й втрачено. Спочатку підключіться до інтернету й синхронізуйте.',
       one:
-          '$count запис ще не надіслано на сервер, і він є лише на цьому телефоні. Якщо ви вийдете, його не буде надіслано. Спочатку підключіться до інтернету й синхронізуйте.',
+          '$count запис ще не надіслано на сервер. Якщо ви вийдете, його буде видалено з цього телефона й втрачено. Спочатку підключіться до інтернету й синхронізуйте.',
     );
     return '$_temp0';
   }
@@ -7257,6 +7232,42 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get exportNo => 'Ні';
+
+  @override
+  String get documentsLocalNote =>
+      'Файли документів зберігаються лише на цьому телефоні й не завантажуються на сервер. Перед зміною телефона збережіть їх через «Експорт файлів документів» у налаштуваннях.';
+
+  @override
+  String get documentFormLocalHint =>
+      'Файл зберігається лише на цьому телефоні.';
+
+  @override
+  String get settingsExportDocuments => 'Експорт файлів документів';
+
+  @override
+  String get settingsExportDocumentsValue => 'ZIP';
+
+  @override
+  String get settingsExportDocumentsHint =>
+      'Фото й PDF з теки документів в одному ZIP-файлі; збережіть їх перед зміною телефона.';
+
+  @override
+  String get exportDocumentsNone =>
+      'На цьому телефоні немає файлів документів.';
+
+  @override
+  String exportDocumentsFileName(String date) {
+    return 'Mobil Arıcı документи $date';
+  }
+
+  @override
+  String get exportDocumentsIndexFile => 'Список документів';
+
+  @override
+  String get exportColFile => 'Файл';
+
+  @override
+  String get exportColExpires => 'Дійсний до';
 
   @override
   String get exportSheetApiaries => 'Пасіки';
@@ -8114,4 +8125,252 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get teamErrorTooManyAttempts =>
       'Забагато спроб введення коду. Зачекайте хвилину й спробуйте знову.';
+
+  @override
+  String syncRejectedRecordTitle(String type, String name) {
+    return '$type · $name';
+  }
+
+  @override
+  String get syncRejectionHintForbidden =>
+      'Ваша роль не дозволяє змінити цей запис. Попросіть доступ у власника або скасуйте зміну.';
+
+  @override
+  String get syncRejectionHintConflict =>
+      'Те саме значення (наприклад, етикетка) вже має інший запис. Виправте запис і повторіть або скасуйте зміну.';
+
+  @override
+  String get syncRejectionHintMissingReference =>
+      'Запису, до якого він належить (наприклад, пасіки), немає на сервері. Якщо той запис уже надіслано, повторіть; якщо видалено, скасуйте зміну.';
+
+  @override
+  String get syncRejectionHintUnsupported =>
+      'Ця версія застосунку не може надіслати запис. Оновіть застосунок або скасуйте зміну.';
+
+  @override
+  String get syncRejectionHintInvalid =>
+      'У записі є неправильне значення. Виправте запис і повторіть або скасуйте зміну.';
+
+  @override
+  String get syncRejectionHintUnknown =>
+      'Повторіть; якщо не вдається, скасуйте зміну.';
+
+  @override
+  String get syncRejectedRetry => 'Повторити';
+
+  @override
+  String get syncRejectedDiscard => 'Скасувати';
+
+  @override
+  String get syncRejectedDiscardTitle => 'Скасувати зміну?';
+
+  @override
+  String get syncRejectedDiscardMessage =>
+      'Зміну на цьому телефоні буде видалено, і запис повернеться до версії із сервера. Якщо запис так і не дійшов до сервера, його також буде видалено з цього телефона.';
+
+  @override
+  String get syncRejectedRetrying => 'Запис надсилається знову.';
+
+  @override
+  String get syncRejectedDiscarded => 'Зміну скасовано.';
+
+  @override
+  String get todaySyncRejectedTitle => 'Є ненадіслані записи';
+
+  @override
+  String todaySyncRejectedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Сервер не прийняв $count запису; вони є лише на цьому телефоні. Торкніться, щоб дізнатися, що робити.',
+      many:
+          'Сервер не прийняв $count записів; вони є лише на цьому телефоні. Торкніться, щоб дізнатися, що робити.',
+      few:
+          'Сервер не прийняв $count записи; вони є лише на цьому телефоні. Торкніться, щоб дізнатися, що робити.',
+      one:
+          'Сервер не прийняв $count запис; він є лише на цьому телефоні. Торкніться, щоб дізнатися, що робити.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hiveConflictsTitle(int count) {
+    return 'Конфлікти статусу вуликів ($count)';
+  }
+
+  @override
+  String get hiveConflictsMessage =>
+      'Двоє людей змінили статус одного вулика, не бачачи змін одне одного. Виберіть правильний; інший буде видалено, а ваш вибір отримає й команда.';
+
+  @override
+  String get hiveConflictQuestion =>
+      'Статус записано двома способами. Який правильний?';
+
+  @override
+  String get hiveConflictByYou => 'Ви';
+
+  @override
+  String get hiveConflictByOther => 'Інший учасник';
+
+  @override
+  String hiveConflictOptionHint(String who, String date) {
+    return '$who · $date';
+  }
+
+  @override
+  String hiveConflictOptionHintReason(String who, String date, String reason) {
+    return '$who · $date · $reason';
+  }
+
+  @override
+  String hiveConflictKeepTitle(String number, String status) {
+    return 'Вулик $number: залишити «$status»?';
+  }
+
+  @override
+  String get hiveConflictKeepMessage =>
+      'Інший запис буде видалено, і вулик отримає цей статус. Ваш вибір дійде до телефонів команди під час синхронізації.';
+
+  @override
+  String get hiveConflictKeep => 'Залишити';
+
+  @override
+  String get todayHiveConflictsTitle => 'Конфлікт статусу вулика';
+
+  @override
+  String todayHiveConflictsMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Статус $count вулика двоє людей записали по-різному. Торкніться, щоб вибрати правильні.',
+      many:
+          'Статус $count вуликів двоє людей записали по-різному. Торкніться, щоб вибрати правильні.',
+      few:
+          'Статус $count вуликів двоє людей записали по-різному. Торкніться, щоб вибрати правильні.',
+      one:
+          'Статус $count вулика двоє людей записали по-різному. Торкніться, щоб вибрати правильний.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickRecordNoApiary => 'Спочатку додайте пасіку.';
+
+  @override
+  String get planBetaTitle => 'Mobil Arıcı у бета-версії';
+
+  @override
+  String get planBetaBody =>
+      'Зараз усі функції безкоштовні для всіх. Згодом лише необмежена кількість вуликів, робота в команді та прогноз на 7 днів перейдуть до тарифу Pro з дуже невеликою річною платою; у безкоштовній версії залишаються майже всі функції застосунку. Наша обіцянка: ваші записи ніколи не видаляються й не блокуються, ви завжди можете безкоштовно експортувати свої дані, а ті, хто активно користується застосунком під час бети, отримають знижку на Pro.';
+
+  @override
+  String get planBetaDismiss => 'Зрозуміло';
+
+  @override
+  String get planLimitHivesTitle =>
+      'Досягнуто ліміту вуликів безкоштовного тарифу';
+
+  @override
+  String planLimitHivesMessage(int limit) {
+    return 'Ліміт активних вуликів у безкоштовному тарифі: $limit. Ваші вулики залишаються як є; щоб додати нові, можна перейти на Pro.';
+  }
+
+  @override
+  String planLimitHivesBulk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'У безкоштовному тарифі можна додати ще $count вулика.',
+      many: 'У безкоштовному тарифі можна додати ще $count вуликів.',
+      few: 'У безкоштовному тарифі можна додати ще $count вулики.',
+      one: 'У безкоштовному тарифі можна додати ще $count вулик.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planLimitTeamTitle => 'Робота в команді входить до Pro';
+
+  @override
+  String get planLimitTeamMessage =>
+      'У безкоштовному тарифі господарством користується лише власник. Нинішні учасники залишаються в команді; щоб запросити нових, можна перейти на Pro.';
+
+  @override
+  String get planSeePro => 'Переглянути Pro';
+
+  @override
+  String get teamErrorPlanRequired =>
+      'Тариф цього господарства не має роботи в команді. Ви зможете приєднатися, коли власник перейде на Pro.';
+
+  @override
+  String get planTitle => 'Тариф';
+
+  @override
+  String get planCurrentFree => 'Безкоштовний тариф';
+
+  @override
+  String get planCurrentPro => 'Pro';
+
+  @override
+  String planProUntil(String date) {
+    return 'До $date';
+  }
+
+  @override
+  String get planProFeaturesTitle => 'Що дає Pro';
+
+  @override
+  String get planFeatureHives => 'Необмежена кількість вуликів';
+
+  @override
+  String get planFeatureTeam =>
+      'Робота в команді: партнери, працівники та спостерігачі';
+
+  @override
+  String get planFeatureWeather => 'Прогноз погоди на 7 днів';
+
+  @override
+  String get planFreeIncludes =>
+      'Усі інші функції застосунку є й у безкоштовному тарифі.';
+
+  @override
+  String planBuyYearly(String price) {
+    return 'На рік $price';
+  }
+
+  @override
+  String planBuyOther(String price) {
+    return 'Купити · $price';
+  }
+
+  @override
+  String get planRestore => 'Відновити покупки';
+
+  @override
+  String get planOwnerOnly =>
+      'Підписку оформлює власник; Pro користується вся команда.';
+
+  @override
+  String get planPurchaseThanks => 'Дякуємо! Pro увімкнеться за кілька хвилин.';
+
+  @override
+  String get planRestoreDone => 'Покупки перевірено.';
+
+  @override
+  String get planErrorOffline =>
+      'Не вдалося зв\'язатися з магазином. Перевірте підключення до інтернету.';
+
+  @override
+  String get planErrorNotAllowed => 'Покупки на цьому пристрої вимкнено.';
+
+  @override
+  String get planErrorUnavailable => 'Зараз покупки недоступні.';
+
+  @override
+  String get planErrorUnknown => 'Покупка не вдалася. Спробуйте трохи згодом.';
+
+  @override
+  String get planNoOffers => 'Зараз нічого не продається.';
 }

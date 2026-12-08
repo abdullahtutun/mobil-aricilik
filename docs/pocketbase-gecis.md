@@ -2,7 +2,7 @@
 
 Kasım 2026 · Abdullah Tutun
 
-> **Tamamlandı (2026-11-13).** Uygulama ve sunucu PocketBase'de; `pocketbase-gecis` dalı P11.2'de `main`'e birleştirildi, Supabase kodu `archive/supabase/`'te. Kalan tek adım P11.3 (Supabase projesinin duraklatılması; kullanıcı işi). Bu doküman bundan sonra karar kaydı olarak durur; yeni iş CLAUDE.md'deki kalıpla yapılır.
+> **Tamamlandı (2026-11-13).** Uygulama ve sunucu PocketBase'de; `pocketbase-gecis` dalı P11.2'de `main`'e birleştirildi, Supabase kodu `archive/supabase/`'te. P11.3'te Supabase projesi duraklatıldı (silinmedi), secret'ları silindi, eski FCM anahtarı iptal edildi. Bu doküman bundan sonra karar kaydı olarak durur; yeni iş CLAUDE.md'deki kalıpla yapılır.
 
 ## Özet
 
@@ -62,7 +62,7 @@ Durum: ☐ yapılmadı · ◐ sürüyor · ☑ bitti. Adım bitince Claude bu ta
 | P10.2 | Geçiş: prod varsayılanı PocketBase, sürüm, izleme | P10.1 | ☑ |
 | P11.1 | Flutter'dan Supabase'in kaldırılması (gözlemden sonra) | P10.2 + 14 gün | ☑ (kullanıcı kararıyla gözlem beklenmeden, 2026-11-13) |
 | P11.2 | Dokümanlar, CLAUDE.md, araçlar ve hafıza | P11.1 | ☑ |
-| P11.3 | Supabase projesinin duraklatılması | P11.2 | ☐ |
+| P11.3 | Supabase projesinin duraklatılması | P11.2 | ☑ (son yedek alınmadı, P0.2 yeter; kullanıcı kararı, 2026-11-13) |
 
 ## Kararlar
 
@@ -1537,7 +1537,7 @@ Adım P11.3: Kod yazma. Kullanıcıya P11.3 "Sen yaparsın" maddelerini tek tek 
 | R14 | Supabase duraklatılmış projeyi süresiz saklamıyor | Eski veriye erişim | P0.2 ve P11.3 yedekleri kalıcı kopya. |
 | R15 | FCM servis hesabı anahtarı daha önce sohbete yapıştırılmıştı | Kötüye kullanım | P5.6'da yeni anahtar, P11.3'te eskisinin iptali. |
 | R16 | Hesap silme kalıcıdır | Yanlış testte gerçek veri kaybı | Silme testleri yalnız dev'de ve test hesaplarıyla; `deletion expire` prod'da çalışmaz. |
-| R17 | KVKK: e-posta (Hostinger), FCM, Sentry yurt dışında | Aydınlatma metni eksik | P7.6'da gizlilik politikası güncellenir; Hostinger konumu kullanıcıya sorulur. |
+| R17 | KVKK: e-posta (Hostinger), FCM, Sentry yurt dışında | Aydınlatma metni eksik | P7.6'da gizlilik politikası güncellenir; Hostinger konumu kullanıcıya sorulur. 2026-11-16: Hostinger e-posta sunucusu Hollanda'da, politikaya yazıldı. Açık: yurt dışı aktarımın KVKK dayanağı (standart sözleşme + Kurum'a bildirim). |
 
 ## Geçiş günü kontrol listesi (P10)
 

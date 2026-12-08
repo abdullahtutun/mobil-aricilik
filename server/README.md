@@ -50,6 +50,9 @@ Uçlar:
 - `GET /api/app/schema-hash`: yalnız superuser; `{"sha256": "…"}`, canlı şema dökümünün özeti.
 - `POST /api/app/auth/otp` `{email, locale}`: hesap yoksa açar, kodu e-postayla yollar, `{otpId}` döner; aynı e-postaya 60 sn'de bir (429 `too_many_requests`). Giriş PocketBase'in `POST /api/collections/users/auth-with-otp` `{otpId, password: <kod>}` ucuyla. PocketBase'in kendi `request-otp`'si kapalı (404).
 - `POST /api/app/auth/locale` `{locale}`: oturumlu kullanıcının dili (e-postalar bu dilde).
+- `POST /api/app/plan` `{org_id}`: işletmenin planı (üye). `{plans_enabled, plan, expires_at, hive_limit, team, forecast_days}`; `null` sınır yok demek. `PLANS_ENABLED` kapalıyken herkese sınırsız döner. Ücretsiz planda kovan sınırını yalnız uygulama uygular; sunucu gönderilen kovanı hiçbir zaman reddetmez. Takım davet kodu üretme ve kullanma 403 `plan_required`, hava `forecast_days` gün (`internal/plans`, `org_subscriptions`).
+- `POST /api/app/billing/revenuecat`: RevenueCat webhook'u; `Authorization` başlığı `REVENUECAT_WEBHOOK_AUTH` ile aynı olmalı. `app_user_id` işletme id'sidir. Satın alma, yenileme, iptal (dönem sonuna kadar Pro), süre bitimi ve devir `org_subscriptions`'a yazılır; eski tarihli olay yeniyi ezmez.
+- `GET|POST /api/app/lots/{id}/report`: yayımdaki lotun lot sayfasında görünecek analiz raporu. GET `{document_id, uploaded}` (üye); POST multipart `document_id` + `file` (owner/partner/worker), 409 `not_current` sayfanın istediği rapor değilse. Belge dosyaları telefonda kalır (`document_files` kapalı, 1794300018); sunucuya giden tek belge dosyası budur.
 - Parola girişi (`auth-with-password`) yalnız `demo@tutunsoft.com` için.
 
 SMTP ayarı yalnız ortam değişkeninden (K-10): `SMTP_HOST`, `SMTP_PORT`, `MAIL_NOREPLY_USER`, `MAIL_NOREPLY_PASS` doluysa her açılışta PocketBase ayarına yazılır (gönderen "Mobil Arıcı" <kullanıcı adı>, 465'te TLS, başka portta STARTTLS). Biri eksikse saklı ayara dokunulmaz, hiçbir e-posta gönderilmez ve `POST /api/app/auth/otp` 503 `mail_unavailable` döner; açılış logu eksik adları söyler. `TRUSTED_PROXY_HEADERS` (virgülle) doluysa "User IP proxy headers" ayarına yazılır, en sağdaki IP kullanılır. `--dev` ile açılan yerel sunucuda SMTP değişkenleri yoksa e-postalar gönderilmez, konsola yazılır (kod dahil). Dokuz dilin OTP e-postasına bakmak için: `OTP_MAIL_PREVIEW=<klasör> go test ./internal/auth -run TestOTPMailEveryLanguage -count=1`.
@@ -101,7 +104,7 @@ go run ./cmd/loadtest -url https://arici-api-dev.tutunsoft.com -json ../build/p9
 - Bütün istekler tek IP'den gittiği için koşu boyunca hız sınırı kapatılır, sonunda yeniden açılır. Kapalı kalırsa sunucunun yeniden başlatılması da sınırı açar.
 - Koşu bitince ya da Ctrl-C ile kesilince araç kendi hesaplarını ve işletmelerini `POST /api/app/dev/loadtest/cleanup` ile kalıcı siler (dosyalar dahil). Bu route yalnız `APP_ENV=dev`'de vardır ve yalnız superuser'a açıktır. Temizlik yarıda kalırsa `-cleanup <run>` ile, bütün koşular için `-cleanup all` ile yeniden çalıştırılır.
 - Rapor şunları verir: süre, istek ve hata sayısı, hata oranı, 503 (SQLite meşgul) sayısı, reddedilen satırlar, işlem başına p50/p95/max. İşlemler: `create_org`, `push`, `pull_page`, `full_pull`, `upload`. Çıkış kodları: 0 temiz koşu, 1 koşuda ya da temizlikte hata, 2 başlayamadı.
-- Diğer ayarlar `-users`, `-records`, `-concurrency`, `-packet`, `-page`, `-file-every`, `-file-bytes` ve `-timeout` bayraklarıyla verilir. Koşarken VPS'te `docker stats` izlenir.
+- Diğer ayarlar `-users`, `-records`, `-concurrency`, `-packet`, `-page` ve `-timeout` bayraklarıyla verilir. Koşarken VPS'te `docker stats` izlenir.
 
 ## Docker ile yerel deneme
 

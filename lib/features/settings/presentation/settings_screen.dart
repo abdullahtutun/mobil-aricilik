@@ -18,12 +18,16 @@ import 'package:mobil_arici/core/services/url_launcher_service_provider.dart';
 import 'package:mobil_arici/core/sync/sync_providers.dart';
 import 'package:mobil_arici/core/utils/app_format.dart';
 import 'package:mobil_arici/features/auth/presentation/auth_providers.dart';
+import 'package:mobil_arici/features/auth/presentation/sign_out_actions.dart';
+import 'package:mobil_arici/features/export/presentation/document_export_row.dart';
 import 'package:mobil_arici/features/export/presentation/export_providers.dart';
 import 'package:mobil_arici/features/health/domain/varroa_rules.dart';
 import 'package:mobil_arici/features/health/presentation/widgets/varroa_labels.dart';
-import 'package:mobil_arici/features/media/presentation/media_providers.dart';
 import 'package:mobil_arici/features/offline_maps/presentation/offline_maps_providers.dart';
 import 'package:mobil_arici/features/organization/domain/role_permissions.dart';
+import 'package:mobil_arici/features/plans/domain/plan_status.dart';
+import 'package:mobil_arici/features/plans/presentation/plan_providers.dart';
+import 'package:mobil_arici/features/plans/presentation/plan_widgets.dart';
 import 'package:mobil_arici/features/tasks/presentation/task_push.dart';
 import 'package:mobil_arici/features/tasks/presentation/task_reminders.dart';
 import 'package:mobil_arici/features/team/presentation/team_providers.dart';
@@ -34,9 +38,10 @@ import 'package:mobil_arici/features/weather/presentation/widgets/weather_labels
 /// ülke), veri ("sadece Wi‑Fi'da yükle", bekleyen dosyalar, "kullanım
 /// verisi paylaş", offline haritalar, Excel'e dışa aktarma), varroa ve kovan
 /// açma eşikleri, Android'de hatırlatıcıların tam saatinde çalması (kapalıysa
-/// dokununca sistem ayarı açılır) ve hesap (çıkış, Hesabımı sil). Görünüm
-/// ve dil şimdilik yalnızca bellekte; Wi‑Fi seçimi, analitik ve eşikler bu
-/// telefonun yerel DB'sinde. Ülke burada seçilmez, yalnız gösterilir.
+/// dokununca sistem ayarı açılır), hesap (planlar açıksa plan satırı, çıkış,
+/// Hesabımı sil) ve en altta beta notu. Bütün seçimler bu telefonun yerel
+/// DB'sinde kalıcı ve çıkışta silinmez. Ülke burada seçilmez, yalnız
+/// gösterilir.
 class SettingsScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -127,11 +132,11 @@ class SettingsScreen extends ConsumerWidget {
           labelGap,
           const ListGroup(
             children: [
-              _MediaWifiOnlyTile(),
               _OfflineMapsRow(),
               _PushTile(),
               _AnalyticsTile(),
               _ExportRow(),
+              DocumentExportRow(),
               _PrivacyPolicyRow(),
             ],
           ),
@@ -175,6 +180,21 @@ class SettingsScreen extends ConsumerWidget {
             ),
             SizedBox(height: spacing.md),
           ],
+          if (ref.watch(currentPlanProvider) case final plan
+              when plan.plansEnabled) ...[
+            ListGroup(
+              children: [
+                ListRow(
+                  title: l10n.planTitle,
+                  value: plan.plan == PlanTier.pro
+                      ? l10n.planCurrentPro
+                      : l10n.planCurrentFree,
+                  onTap: () => unawaited(context.push(AppRoutes.plan)),
+                ),
+              ],
+            ),
+            SizedBox(height: spacing.md),
+          ],
           BigButton(
             variant: BigButtonVariant.secondary,
             label: l10n.settingsSignOut,
@@ -187,6 +207,8 @@ class SettingsScreen extends ConsumerWidget {
             label: l10n.settingsDeleteAccount,
             onPressed: () => unawaited(_openAccountDeletion(context, ref)),
           ),
+          sectionGap,
+          const BetaNoticeCard(),
           if (ref.watch(appVersionProvider).value case final version?) ...[
             sectionGap,
             Text(
@@ -230,9 +252,9 @@ class SettingsScreen extends ConsumerWidget {
     if (chosen != null) ref.read(languageProvider.notifier).language = chosen;
   }
 
-  /// Onaylanırsa yerel oturum silinir; router giriş ekranına geçer.
-  /// Gönderilmeyi bekleyen kayıt varsa ([pending]) onay penceresi bunların
-  /// yalnız bu telefonda olduğunu söyler.
+  /// Onaylanırsa oturum kapanır, router giriş ekranına geçer ve hesabın bu
+  /// telefondaki verisi silinir. Gönderilmeyi bekleyen kayıt varsa
+  /// ([pending]) onay penceresi bunların kaybolacağını söyler.
   static Future<void> _confirmSignOut(
     BuildContext context,
     WidgetRef ref, {
@@ -250,11 +272,7 @@ class SettingsScreen extends ConsumerWidget {
           : l10n.settingsSignOut,
     );
     if (!confirmed) return;
-    // Oturum kapanınca sunucu çağrısı yetkisiz kalır; önce token silinir.
-    await ref
-        .read(pushRegistrationProvider.notifier)
-        .unregister(deleteDeviceToken: true);
-    await ref.read(currentUserProvider.notifier).signOut();
+    await ref.read(signOutActionsProvider).signOut();
   }
 
   /// Hesap silme internet ister; bağlantı yoksa akış açılmaz, nedeni tek
@@ -286,36 +304,6 @@ class SettingsScreen extends ConsumerWidget {
       AppColorMode.dark => l10n.settingsColorModeDark,
       AppColorMode.sun => l10n.settingsColorModeSun,
     };
-  }
-}
-
-/// "Fotoğrafları sadece Wi‑Fi'da yükle"; altında yüklenmeyi bekleyen dosya
-/// sayısı ya da açıklama.
-class _MediaWifiOnlyTile extends ConsumerWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final wifiOnly = ref.watch(mediaWifiOnlyProvider).value ?? false;
-    final pending = ref.watch(pendingMediaUploadsProvider).value ?? 0;
-
-    return SwitchListTile(
-      value: wifiOnly,
-      onChanged: (enabled) => ref
-          .read(localSettingsRepositoryProvider)
-          .setMediaWifiOnly(enabled: enabled),
-      contentPadding: EdgeInsets.symmetric(horizontal: context.spacing.lg),
-      title: Text(l10n.settingsMediaWifiOnly, style: context.typography.body),
-      subtitle: Text(
-        pending > 0
-            ? l10n.settingsPendingUploads(pending)
-            : l10n.settingsMediaWifiOnlyHint,
-        style: context.typography.bodySmall.copyWith(
-          color: context.colors.textSecondary,
-        ),
-      ),
-    );
   }
 }
 

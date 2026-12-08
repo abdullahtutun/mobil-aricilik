@@ -764,9 +764,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quickRecordExpense => 'Gasto';
 
   @override
-  String get quickRecordComingSoon => 'Este tipo de registro llegará pronto.';
-
-  @override
   String get signInSendCode => 'Enviar código';
 
   @override
@@ -860,7 +857,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsSignOutConfirmMessage =>
-      'Para volver a entrar necesitarás un código nuevo enviado a tu correo, lo que requiere internet.';
+      'Se borran de este teléfono los registros de la explotación, las fotos y los mapas descargados; tus registros siguen en el servidor y vuelven cuando entres de nuevo. Para volver a entrar necesitarás un código nuevo enviado a tu correo, lo que requiere internet.';
 
   @override
   String get actionCancel => 'Cancelar';
@@ -1740,8 +1737,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mediaOpenPhoto => 'Abrir foto';
 
   @override
-  String get mediaDownloadPhoto =>
-      'La foto no está en este teléfono. Toca para descargarla.';
+  String get mediaPhotoElsewhere => 'La foto está en otro teléfono';
+
+  @override
+  String get mediaElsewhere =>
+      'Se grabó en otro teléfono. Las fotos y notas de voz no se suben al servidor; se abren en el teléfono que las grabó.';
 
   @override
   String mediaPlay(String duration) {
@@ -1752,39 +1752,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mediaStopPlaying => 'Detener';
 
   @override
-  String get mediaNotUploaded =>
-      'Aún no se ha subido. Llegará cuando el teléfono que la tomó tenga conexión.';
-
-  @override
-  String get mediaDownloadOffline =>
-      'No se pudo descargar. Revisa tu conexión a internet.';
-
-  @override
-  String get mediaDownloadFailed => 'No se pudo descargar.';
-
-  @override
   String get mediaNotFound => 'Foto no encontrada';
 
   @override
   String get settingsData => 'Datos';
-
-  @override
-  String get settingsMediaWifiOnly => 'Subir fotos solo con Wi‑Fi';
-
-  @override
-  String get settingsMediaWifiOnlyHint =>
-      'Las fotos y notas de voz no usarán datos móviles.';
-
-  @override
-  String settingsPendingUploads(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count archivos pendientes de subir',
-      one: '1 archivo pendiente de subir',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get hiveQueenNone => 'No registrada';
@@ -4152,16 +4123,12 @@ class AppLocalizationsEs extends AppLocalizations {
       other: '$missing archivos',
       one: '1 archivo',
     );
-    return '$_temp0 · $_temp1 aún no está en este teléfono';
+    return '$_temp0 · $_temp1 en otro teléfono';
   }
 
   @override
-  String get documentsRegionNoteTr =>
-      'Los tipos de documento dependen del país. Fuera de Turquía creas tus propios tipos de documento.';
-
-  @override
-  String get documentsRegionNoteOther =>
-      'Tú defines los tipos de documento; los que introduzcas se sugerirán la próxima vez.';
+  String get documentsTypesNote =>
+      'Para un documento que no está en la lista, elige Otro y escribe su tipo; los tipos que introduzcas se sugerirán la próxima vez.';
 
   @override
   String get documentsRoadCheck => 'Control en carretera · mostrar documentos';
@@ -4200,6 +4167,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get documentTypeAnalysisReport => 'Informe de análisis';
+
+  @override
+  String get documentTypeInsurance => 'Póliza de seguro';
+
+  @override
+  String get documentTypeOther => 'Otro';
 
   @override
   String get documentExpiryNone => 'Sin caducidad';
@@ -4247,7 +4220,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get documentFormType => 'Tipo de documento';
 
   @override
-  String get documentFormCustomTypeHint => 'p. ej. Póliza de seguro';
+  String get documentFormCustomType => 'Nombre del tipo';
+
+  @override
+  String get documentFormCustomTypeHint => 'p. ej. Certificado ecológico';
 
   @override
   String get documentFormName => 'Nombre';
@@ -4347,7 +4323,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get documentFileMissing =>
-      'El archivo aún no está en este teléfono. Se descarga cuando tengas conexión.';
+      'El archivo de este documento está en otro teléfono. Los archivos de documentos no se suben al servidor; ábrelo en el teléfono que añadió el documento.';
 
   @override
   String get documentPdfFailed => 'No se pudo abrir el PDF.';
@@ -5869,6 +5845,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get financeReceiptAttached => 'recibo adjunto';
 
   @override
+  String get financeReceiptElsewhere =>
+      'El recibo está en otro teléfono; las fotos de recibos no se suben al servidor.';
+
+  @override
   String financeTransportRoute(String from, String to) {
     return '$from → $to';
   }
@@ -5976,10 +5956,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get financeNotFound => 'Movimiento no encontrado';
-
-  @override
-  String get financeReceiptPending =>
-      'El recibo aún no ha llegado a este teléfono';
 
   @override
   String get financeDelete => 'Eliminar movimiento';
@@ -7076,8 +7052,8 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count registros aún no se han enviado al servidor y están solo en este teléfono. Si cierras sesión, no se enviarán. Conéctate a internet y sincroniza primero.',
-      one: '1 registro aún no se ha enviado al servidor y está solo en este teléfono. Si cierras sesión, no se enviará. Conéctate a internet y sincroniza primero.',
+          '$count registros aún no se han enviado al servidor. Si cierras sesión, se borrarán de este teléfono y se perderán. Conéctate a internet y sincroniza primero.',
+      one: '1 registro aún no se ha enviado al servidor. Si cierras sesión, se borrará de este teléfono y se perderá. Conéctate a internet y sincroniza primero.',
     );
     return '$_temp0';
   }
@@ -7112,6 +7088,42 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get exportNo => 'No';
+
+  @override
+  String get documentsLocalNote =>
+      'Los archivos de documentos se guardan solo en este teléfono y no se suben al servidor. Antes de cambiar de teléfono, haz una copia con «Exportar archivos de documentos» en Ajustes.';
+
+  @override
+  String get documentFormLocalHint =>
+      'El archivo se guarda solo en este teléfono.';
+
+  @override
+  String get settingsExportDocuments => 'Exportar archivos de documentos';
+
+  @override
+  String get settingsExportDocumentsValue => 'ZIP';
+
+  @override
+  String get settingsExportDocumentsHint =>
+      'Las fotos y PDF del archivo de documentos en un solo ZIP; haz una copia antes de cambiar de teléfono.';
+
+  @override
+  String get exportDocumentsNone =>
+      'No hay archivos de documentos en este teléfono.';
+
+  @override
+  String exportDocumentsFileName(String date) {
+    return 'Mobil Arıcı documentos $date';
+  }
+
+  @override
+  String get exportDocumentsIndexFile => 'Lista de documentos';
+
+  @override
+  String get exportColFile => 'Archivo';
+
+  @override
+  String get exportColExpires => 'Válido hasta';
 
   @override
   String get exportSheetApiaries => 'Colmenares';
@@ -7941,4 +7953,243 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get teamErrorTooManyAttempts =>
       'Demasiados intentos con el código. Espera un minuto y vuelve a intentarlo.';
+
+  @override
+  String syncRejectedRecordTitle(String type, String name) {
+    return '$type · $name';
+  }
+
+  @override
+  String get syncRejectionHintForbidden =>
+      'Tu rol no puede cambiar este registro. Pide acceso al propietario o deshaz el cambio.';
+
+  @override
+  String get syncRejectionHintConflict =>
+      'El mismo dato (p. ej., una etiqueta) ya lo usa otro registro. Corrige el registro y reinténtalo, o deshaz el cambio.';
+
+  @override
+  String get syncRejectionHintMissingReference =>
+      'El registro al que pertenece (p. ej., un colmenar) no está en el servidor. Si ese registro ya se envió, reinténtalo; si se borró, deshaz el cambio.';
+
+  @override
+  String get syncRejectionHintUnsupported =>
+      'Esta versión de la app no puede enviar este registro. Actualiza la app o deshaz el cambio.';
+
+  @override
+  String get syncRejectionHintInvalid =>
+      'Algún dato del registro no es válido. Corrige el registro y reinténtalo, o deshaz el cambio.';
+
+  @override
+  String get syncRejectionHintUnknown =>
+      'Reinténtalo; si sigue fallando, deshaz el cambio.';
+
+  @override
+  String get syncRejectedRetry => 'Reintentar';
+
+  @override
+  String get syncRejectedDiscard => 'Deshacer';
+
+  @override
+  String get syncRejectedDiscardTitle => '¿Deshacer el cambio?';
+
+  @override
+  String get syncRejectedDiscardMessage =>
+      'Se borra el cambio de este teléfono y el registro vuelve a como está en el servidor. Si el registro nunca llegó al servidor, también se borra de este teléfono.';
+
+  @override
+  String get syncRejectedRetrying => 'Enviando de nuevo el registro.';
+
+  @override
+  String get syncRejectedDiscarded => 'Cambio deshecho.';
+
+  @override
+  String get todaySyncRejectedTitle =>
+      'Hay registros que no se pudieron enviar';
+
+  @override
+  String todaySyncRejectedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'El servidor no aceptó $count registros; solo están en este teléfono. Toca para ver qué hacer.',
+      one: 'El servidor no aceptó 1 registro; solo está en este teléfono. Toca para ver qué hacer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hiveConflictsTitle(int count) {
+    return 'Conflictos de estado de colmenas ($count)';
+  }
+
+  @override
+  String get hiveConflictsMessage =>
+      'Dos personas cambiaron el estado de la misma colmena sin ver el cambio de la otra. Elige el correcto; el otro se borra y tu elección llega también al equipo.';
+
+  @override
+  String get hiveConflictQuestion =>
+      'El estado se registró de dos formas. ¿Cuál es el correcto?';
+
+  @override
+  String get hiveConflictByYou => 'Tú';
+
+  @override
+  String get hiveConflictByOther => 'Otro miembro';
+
+  @override
+  String hiveConflictOptionHint(String who, String date) {
+    return '$who · $date';
+  }
+
+  @override
+  String hiveConflictOptionHintReason(String who, String date, String reason) {
+    return '$who · $date · $reason';
+  }
+
+  @override
+  String hiveConflictKeepTitle(String number, String status) {
+    return 'Colmena $number: ¿mantener «$status»?';
+  }
+
+  @override
+  String get hiveConflictKeepMessage =>
+      'El otro registro se borra y la colmena pasa a este estado. Tu elección llega a los teléfonos del equipo al sincronizar.';
+
+  @override
+  String get hiveConflictKeep => 'Mantener';
+
+  @override
+  String get todayHiveConflictsTitle => 'Conflicto de estado de colmena';
+
+  @override
+  String todayHiveConflictsMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Dos personas registraron de forma distinta el estado de $count colmenas. Toca para elegir los correctos.',
+      one: 'Dos personas registraron de forma distinta el estado de 1 colmena. Toca para elegir el correcto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickRecordNoApiary => 'Primero añade un colmenar.';
+
+  @override
+  String get planBetaTitle => 'Mobil Arıcı está en beta';
+
+  @override
+  String get planBetaBody =>
+      'Ahora mismo todas las funciones son gratis para todos. Más adelante, solo las colmenas ilimitadas, el uso en equipo y el pronóstico de 7 días pasarán a un plan Pro con una cuota anual muy pequeña; la versión gratuita mantiene casi todas las funciones de la app. Nuestra promesa: tus registros nunca se borran ni se bloquean, siempre puedes exportar tus datos gratis y quienes usen la app activamente durante la beta tendrán un descuento en Pro.';
+
+  @override
+  String get planBetaDismiss => 'Entendido';
+
+  @override
+  String get planLimitHivesTitle =>
+      'Llegaste al límite de colmenas del plan gratuito';
+
+  @override
+  String planLimitHivesMessage(int limit) {
+    return 'Límite de colmenas activas en el plan gratuito: $limit. Tus colmenas se quedan como están; para añadir nuevas, puedes pasarte a Pro.';
+  }
+
+  @override
+  String planLimitHivesBulk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'En el plan gratuito puedes añadir $count colmenas más.',
+      one: 'En el plan gratuito puedes añadir 1 colmena más.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planLimitTeamTitle => 'El uso en equipo es parte de Pro';
+
+  @override
+  String get planLimitTeamMessage =>
+      'En el plan gratuito solo el propietario usa la explotación. Los miembros actuales siguen en el equipo; para invitar a nuevos, puedes pasarte a Pro.';
+
+  @override
+  String get planSeePro => 'Ver Pro';
+
+  @override
+  String get teamErrorPlanRequired =>
+      'El plan de esta explotación no incluye uso en equipo. Podrás unirte cuando el propietario se pase a Pro.';
+
+  @override
+  String get planTitle => 'Plan';
+
+  @override
+  String get planCurrentFree => 'Plan gratuito';
+
+  @override
+  String get planCurrentPro => 'Pro';
+
+  @override
+  String planProUntil(String date) {
+    return 'Hasta el $date';
+  }
+
+  @override
+  String get planProFeaturesTitle => 'Lo que añade Pro';
+
+  @override
+  String get planFeatureHives => 'Colmenas ilimitadas';
+
+  @override
+  String get planFeatureTeam =>
+      'Uso en equipo: socios, trabajadores y observadores';
+
+  @override
+  String get planFeatureWeather => 'Pronóstico del tiempo de 7 días';
+
+  @override
+  String get planFreeIncludes =>
+      'Todas las demás funciones de la app también están en el plan gratuito.';
+
+  @override
+  String planBuyYearly(String price) {
+    return 'Anual $price';
+  }
+
+  @override
+  String planBuyOther(String price) {
+    return 'Comprar · $price';
+  }
+
+  @override
+  String get planRestore => 'Restaurar mis compras';
+
+  @override
+  String get planOwnerOnly =>
+      'El propietario inicia la suscripción; todo el equipo usa Pro.';
+
+  @override
+  String get planPurchaseThanks => '¡Gracias! Pro se activa en unos minutos.';
+
+  @override
+  String get planRestoreDone => 'Se revisaron tus compras.';
+
+  @override
+  String get planErrorOffline =>
+      'No se pudo conectar con la tienda. Revisa tu conexión a internet.';
+
+  @override
+  String get planErrorNotAllowed =>
+      'Las compras están desactivadas en este dispositivo.';
+
+  @override
+  String get planErrorUnavailable => 'Ahora mismo no se pueden hacer compras.';
+
+  @override
+  String get planErrorUnknown =>
+      'La compra no se completó. Vuelve a intentarlo en un momento.';
+
+  @override
+  String get planNoOffers => 'Ahora mismo no hay nada a la venta.';
 }

@@ -757,9 +757,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get quickRecordExpense => 'ख़र्च';
 
   @override
-  String get quickRecordComingSoon => 'यह रिकॉर्ड प्रकार जल्द आ रहा है।';
-
-  @override
   String get signInSendCode => 'कोड भेजें';
 
   @override
@@ -853,7 +850,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsSignOutConfirmMessage =>
-      'फिर से साइन इन करने के लिए आपके ईमेल पर नया कोड चाहिए होगा, जिसके लिए इंटरनेट ज़रूरी है।';
+      'इस फ़ोन से व्यवसाय के रिकॉर्ड, फ़ोटो और डाउनलोड किए गए नक्शे हटा दिए जाएँगे; आपके रिकॉर्ड सर्वर पर रहेंगे और दोबारा साइन इन करने पर वापस आ जाएँगे। फिर से साइन इन करने के लिए आपके ईमेल पर नया कोड चाहिए होगा, जिसके लिए इंटरनेट ज़रूरी है।';
 
   @override
   String get actionCancel => 'रद्द करें';
@@ -1733,8 +1730,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mediaOpenPhoto => 'फ़ोटो खोलें';
 
   @override
-  String get mediaDownloadPhoto =>
-      'फ़ोटो इस फ़ोन पर नहीं है। डाउनलोड करने के लिए टैप करें।';
+  String get mediaPhotoElsewhere => 'फ़ोटो दूसरे फ़ोन पर है';
+
+  @override
+  String get mediaElsewhere =>
+      'यह दूसरे फ़ोन पर रिकॉर्ड हुआ था। फ़ोटो और वॉइस नोट सर्वर पर अपलोड नहीं होते; वे उसी फ़ोन पर खुलते हैं जिस पर रिकॉर्ड हुए।';
 
   @override
   String mediaPlay(String duration) {
@@ -1745,39 +1745,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mediaStopPlaying => 'रोकें';
 
   @override
-  String get mediaNotUploaded =>
-      'अभी अपलोड नहीं हुआ। जिस फ़ोन से लिया गया वह ऑनलाइन होने पर पहुँचेगा।';
-
-  @override
-  String get mediaDownloadOffline =>
-      'डाउनलोड नहीं हो सका। इंटरनेट कनेक्शन जाँचें।';
-
-  @override
-  String get mediaDownloadFailed => 'डाउनलोड नहीं हो सका।';
-
-  @override
   String get mediaNotFound => 'फ़ोटो नहीं मिली';
 
   @override
   String get settingsData => 'डेटा';
-
-  @override
-  String get settingsMediaWifiOnly => 'फ़ोटो सिर्फ़ Wi‑Fi पर अपलोड करें';
-
-  @override
-  String get settingsMediaWifiOnlyHint =>
-      'फ़ोटो और वॉइस नोट मोबाइल डेटा इस्तेमाल नहीं करेंगे।';
-
-  @override
-  String settingsPendingUploads(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count फ़ाइलें अपलोड की प्रतीक्षा में',
-      one: '1 फ़ाइल अपलोड की प्रतीक्षा में',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get hiveQueenNone => 'दर्ज नहीं';
@@ -4130,16 +4101,12 @@ class AppLocalizationsHi extends AppLocalizations {
       other: '$missing फ़ाइलें',
       one: '1 फ़ाइल',
     );
-    return '$_temp0 · $_temp1 अभी इस फ़ोन पर नहीं';
+    return '$_temp0 · $_temp1 दूसरे फ़ोन पर';
   }
 
   @override
-  String get documentsRegionNoteTr =>
-      'दस्तावेज़ के प्रकार देश पर निर्भर हैं। तुर्किये के बाहर आप अपने दस्तावेज़ प्रकार बनाते हैं।';
-
-  @override
-  String get documentsRegionNoteOther =>
-      'दस्तावेज़ के प्रकार आप तय करते हैं; आपके डाले प्रकार अगली बार सुझाए जाते हैं।';
+  String get documentsTypesNote =>
+      'जो दस्तावेज़ सूची में नहीं है, उसके लिए अन्य चुनें और उसका प्रकार लिखें; आपके डाले प्रकार अगली बार सुझाए जाते हैं।';
 
   @override
   String get documentsRoadCheck => 'सड़क जाँच · दस्तावेज़ दिखाएँ';
@@ -4178,6 +4145,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get documentTypeAnalysisReport => 'जाँच रिपोर्ट';
+
+  @override
+  String get documentTypeInsurance => 'बीमा पॉलिसी';
+
+  @override
+  String get documentTypeOther => 'अन्य';
 
   @override
   String get documentExpiryNone => 'कोई समाप्ति नहीं';
@@ -4225,7 +4198,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get documentFormType => 'दस्तावेज़ का प्रकार';
 
   @override
-  String get documentFormCustomTypeHint => 'जैसे बीमा पॉलिसी';
+  String get documentFormCustomType => 'प्रकार का नाम';
+
+  @override
+  String get documentFormCustomTypeHint => 'जैसे जैविक प्रमाणपत्र';
 
   @override
   String get documentFormName => 'नाम';
@@ -4322,7 +4298,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get documentFileMissing =>
-      'फ़ाइल अभी इस फ़ोन पर नहीं है। ऑनलाइन होने पर डाउनलोड होगी।';
+      'इस दस्तावेज़ की फ़ाइल दूसरे फ़ोन पर है। दस्तावेज़ फ़ाइलें सर्वर पर अपलोड नहीं होतीं; इसे उसी फ़ोन पर खोलें जिससे दस्तावेज़ जोड़ा गया था।';
 
   @override
   String get documentPdfFailed => 'PDF नहीं खुल सका।';
@@ -5835,6 +5811,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get financeReceiptAttached => 'रसीद जुड़ी';
 
   @override
+  String get financeReceiptElsewhere =>
+      'रसीद दूसरे फ़ोन पर है; रसीद की फ़ोटो सर्वर पर अपलोड नहीं होतीं।';
+
+  @override
   String financeTransportRoute(String from, String to) {
     return '$from → $to';
   }
@@ -5941,9 +5921,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get financeNotFound => 'प्रविष्टि नहीं मिली';
-
-  @override
-  String get financeReceiptPending => 'रसीद अभी इस फ़ोन तक नहीं पहुँची';
 
   @override
   String get financeDelete => 'प्रविष्टि हटाएँ';
@@ -7032,8 +7009,8 @@ class AppLocalizationsHi extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count रिकॉर्ड अभी सर्वर पर नहीं भेजे गए और सिर्फ़ इस फ़ोन पर हैं। साइन आउट करने पर ये नहीं भेजे जाएँगे। पहले इंटरनेट से जुड़ें और सिंक करें।',
-      one: '1 रिकॉर्ड अभी सर्वर पर नहीं भेजा गया और सिर्फ़ इस फ़ोन पर है। साइन आउट करने पर यह नहीं भेजा जाएगा। पहले इंटरनेट से जुड़ें और सिंक करें।',
+          '$count रिकॉर्ड अभी सर्वर पर नहीं भेजे गए। साइन आउट करने पर ये इस फ़ोन से हट जाएँगे और खो जाएँगे। पहले इंटरनेट से जुड़ें और सिंक करें।',
+      one: '1 रिकॉर्ड अभी सर्वर पर नहीं भेजा गया। साइन आउट करने पर यह इस फ़ोन से हट जाएगा और खो जाएगा। पहले इंटरनेट से जुड़ें और सिंक करें।',
     );
     return '$_temp0';
   }
@@ -7067,6 +7044,40 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get exportNo => 'नहीं';
+
+  @override
+  String get documentsLocalNote =>
+      'दस्तावेज़ फ़ाइलें सिर्फ़ इसी फ़ोन पर रहती हैं, सर्वर पर अपलोड नहीं होतीं। फ़ोन बदलने से पहले सेटिंग्स में \"दस्तावेज़ फ़ाइलें निर्यात करें\" से बैकअप लें।';
+
+  @override
+  String get documentFormLocalHint => 'फ़ाइल सिर्फ़ इसी फ़ोन पर रहती है।';
+
+  @override
+  String get settingsExportDocuments => 'दस्तावेज़ फ़ाइलें निर्यात करें';
+
+  @override
+  String get settingsExportDocumentsValue => 'ZIP';
+
+  @override
+  String get settingsExportDocumentsHint =>
+      'दस्तावेज़ तिजोरी की फ़ोटो और PDF एक ZIP फ़ाइल में; फ़ोन बदलने से पहले बैकअप लें।';
+
+  @override
+  String get exportDocumentsNone => 'इस फ़ोन पर कोई दस्तावेज़ फ़ाइल नहीं है।';
+
+  @override
+  String exportDocumentsFileName(String date) {
+    return 'Mobil Arıcı दस्तावेज़ $date';
+  }
+
+  @override
+  String get exportDocumentsIndexFile => 'दस्तावेज़ सूची';
+
+  @override
+  String get exportColFile => 'फ़ाइल';
+
+  @override
+  String get exportColExpires => 'वैध तक';
 
   @override
   String get exportSheetApiaries => 'फार्म';
@@ -7886,4 +7897,240 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get teamErrorTooManyAttempts =>
       'कोड की बहुत ज़्यादा कोशिशें। एक मिनट रुकें और फिर कोशिश करें।';
+
+  @override
+  String syncRejectedRecordTitle(String type, String name) {
+    return '$type · $name';
+  }
+
+  @override
+  String get syncRejectionHintForbidden =>
+      'आपकी भूमिका इस रिकॉर्ड को नहीं बदल सकती। मालिक से अनुमति माँगें या बदलाव वापस लें।';
+
+  @override
+  String get syncRejectionHintConflict =>
+      'वही मान (जैसे लेबल) किसी दूसरे रिकॉर्ड में इस्तेमाल हो रहा है। रिकॉर्ड ठीक करके फिर कोशिश करें या बदलाव वापस लें।';
+
+  @override
+  String get syncRejectionHintMissingReference =>
+      'जिस रिकॉर्ड से यह जुड़ा है (जैसे फार्म) वह सर्वर पर नहीं है। अगर वह रिकॉर्ड बाद में भेजा गया है तो फिर कोशिश करें; अगर हटा दिया गया है तो बदलाव वापस लें।';
+
+  @override
+  String get syncRejectionHintUnsupported =>
+      'ऐप का यह संस्करण यह रिकॉर्ड नहीं भेज सकता। ऐप अपडेट करें या बदलाव वापस लें।';
+
+  @override
+  String get syncRejectionHintInvalid =>
+      'रिकॉर्ड में कोई जानकारी अमान्य है। रिकॉर्ड ठीक करके फिर कोशिश करें या बदलाव वापस लें।';
+
+  @override
+  String get syncRejectionHintUnknown =>
+      'फिर कोशिश करें; अगर फिर भी न हो तो बदलाव वापस लें।';
+
+  @override
+  String get syncRejectedRetry => 'फिर कोशिश करें';
+
+  @override
+  String get syncRejectedDiscard => 'वापस लें';
+
+  @override
+  String get syncRejectedDiscardTitle => 'बदलाव वापस लें?';
+
+  @override
+  String get syncRejectedDiscardMessage =>
+      'इस फ़ोन का बदलाव हट जाएगा और रिकॉर्ड सर्वर वाली स्थिति में लौट आएगा। अगर रिकॉर्ड कभी सर्वर तक नहीं पहुँचा, तो यह इस फ़ोन से भी हट जाएगा।';
+
+  @override
+  String get syncRejectedRetrying => 'रिकॉर्ड फिर से भेजा जा रहा है।';
+
+  @override
+  String get syncRejectedDiscarded => 'बदलाव वापस ले लिया गया।';
+
+  @override
+  String get todaySyncRejectedTitle => 'कुछ रिकॉर्ड भेजे नहीं जा सके';
+
+  @override
+  String todaySyncRejectedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'सर्वर ने $count रिकॉर्ड स्वीकार नहीं किए; ये सिर्फ़ इस फ़ोन पर हैं। क्या करना है, देखने के लिए टैप करें।',
+      one: 'सर्वर ने 1 रिकॉर्ड स्वीकार नहीं किया; यह सिर्फ़ इस फ़ोन पर है। क्या करना है, देखने के लिए टैप करें।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hiveConflictsTitle(int count) {
+    return 'छत्ते की स्थिति में टकराव ($count)';
+  }
+
+  @override
+  String get hiveConflictsMessage =>
+      'दो लोगों ने एक-दूसरे का बदलाव देखे बिना एक ही छत्ते की स्थिति बदली। सही वाला चुनें; दूसरा हट जाएगा और आपका चुनाव टीम तक भी पहुँचेगा।';
+
+  @override
+  String get hiveConflictQuestion =>
+      'स्थिति दो तरह से दर्ज हुई। कौन-सी सही है?';
+
+  @override
+  String get hiveConflictByYou => 'आप';
+
+  @override
+  String get hiveConflictByOther => 'कोई दूसरा सदस्य';
+
+  @override
+  String hiveConflictOptionHint(String who, String date) {
+    return '$who · $date';
+  }
+
+  @override
+  String hiveConflictOptionHintReason(String who, String date, String reason) {
+    return '$who · $date · $reason';
+  }
+
+  @override
+  String hiveConflictKeepTitle(String number, String status) {
+    return 'छत्ता $number: “$status” रखें?';
+  }
+
+  @override
+  String get hiveConflictKeepMessage =>
+      'दूसरा रिकॉर्ड हट जाएगा और छत्ते की यही स्थिति हो जाएगी। सिंक से आपका चुनाव टीम के फ़ोन तक भी पहुँचेगा।';
+
+  @override
+  String get hiveConflictKeep => 'यही रखें';
+
+  @override
+  String get todayHiveConflictsTitle => 'छत्ते की स्थिति में टकराव';
+
+  @override
+  String todayHiveConflictsMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count छत्तों की स्थिति दो लोगों ने अलग-अलग दर्ज की। सही वाली चुनने के लिए टैप करें।',
+      one: '1 छत्ते की स्थिति दो लोगों ने अलग-अलग दर्ज की। सही वाली चुनने के लिए टैप करें।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickRecordNoApiary => 'रिकॉर्ड के लिए पहले एक फार्म जोड़ें।';
+
+  @override
+  String get planBetaTitle => 'Mobil Arıcı बीटा में है';
+
+  @override
+  String get planBetaBody =>
+      'अभी सभी सुविधाएँ सबके लिए मुफ़्त हैं। आगे चलकर केवल असीमित छत्ते, टीम में उपयोग और 7 दिन का मौसम पूर्वानुमान बहुत कम सालाना शुल्क वाले Pro प्लान में जाएँगे; मुफ़्त संस्करण में ऐप की लगभग सभी सुविधाएँ बनी रहती हैं। हमारा वादा: आपके रिकॉर्ड कभी हटाए या लॉक नहीं किए जाते, आप अपना डेटा हमेशा मुफ़्त में निर्यात कर सकते हैं, और बीटा के दौरान ऐप का सक्रिय उपयोग करने वालों को Pro पर छूट मिलेगी।';
+
+  @override
+  String get planBetaDismiss => 'समझ गया';
+
+  @override
+  String get planLimitHivesTitle => 'मुफ़्त प्लान की छत्तों की सीमा पूरी हुई';
+
+  @override
+  String planLimitHivesMessage(int limit) {
+    return 'मुफ़्त प्लान में सक्रिय छत्तों की सीमा: $limit। आपके छत्ते जैसे हैं वैसे ही रहेंगे; नए छत्ते जोड़ने के लिए आप Pro पर जा सकते हैं।';
+  }
+
+  @override
+  String planLimitHivesBulk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'मुफ़्त प्लान में आप $count और छत्ते जोड़ सकते हैं।',
+      one: 'मुफ़्त प्लान में आप 1 और छत्ता जोड़ सकते हैं।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planLimitTeamTitle => 'टीम में उपयोग Pro का हिस्सा है';
+
+  @override
+  String get planLimitTeamMessage =>
+      'मुफ़्त प्लान में केवल मालिक ही व्यवसाय का उपयोग करता है। मौजूदा सदस्य टीम में रहेंगे; नए सदस्य बुलाने के लिए आप Pro पर जा सकते हैं।';
+
+  @override
+  String get planSeePro => 'Pro देखें';
+
+  @override
+  String get teamErrorPlanRequired =>
+      'इस व्यवसाय के प्लान में टीम उपयोग नहीं है। मालिक के Pro पर जाने के बाद आप जुड़ सकते हैं।';
+
+  @override
+  String get planTitle => 'प्लान';
+
+  @override
+  String get planCurrentFree => 'मुफ़्त प्लान';
+
+  @override
+  String get planCurrentPro => 'Pro';
+
+  @override
+  String planProUntil(String date) {
+    return '$date तक';
+  }
+
+  @override
+  String get planProFeaturesTitle => 'Pro में क्या मिलता है';
+
+  @override
+  String get planFeatureHives => 'असीमित छत्ते';
+
+  @override
+  String get planFeatureTeam => 'टीम में उपयोग: साझेदार, कर्मचारी और दर्शक';
+
+  @override
+  String get planFeatureWeather => '7 दिन का मौसम पूर्वानुमान';
+
+  @override
+  String get planFreeIncludes =>
+      'ऐप की बाकी सभी सुविधाएँ मुफ़्त प्लान में भी हैं।';
+
+  @override
+  String planBuyYearly(String price) {
+    return 'सालाना $price';
+  }
+
+  @override
+  String planBuyOther(String price) {
+    return 'खरीदें · $price';
+  }
+
+  @override
+  String get planRestore => 'मेरी खरीदारी बहाल करें';
+
+  @override
+  String get planOwnerOnly =>
+      'सदस्यता मालिक शुरू करता है; टीम के सभी लोग Pro का उपयोग करते हैं।';
+
+  @override
+  String get planPurchaseThanks =>
+      'धन्यवाद! Pro कुछ ही मिनटों में चालू हो जाएगा।';
+
+  @override
+  String get planRestoreDone => 'आपकी खरीदारी जाँच ली गई।';
+
+  @override
+  String get planErrorOffline =>
+      'स्टोर तक नहीं पहुँच सके। अपना इंटरनेट कनेक्शन जाँचें।';
+
+  @override
+  String get planErrorNotAllowed => 'इस डिवाइस पर खरीदारी बंद है।';
+
+  @override
+  String get planErrorUnavailable => 'अभी खरीदारी नहीं हो सकती।';
+
+  @override
+  String get planErrorUnknown =>
+      'खरीदारी पूरी नहीं हुई। थोड़ी देर में फिर कोशिश करें।';
+
+  @override
+  String get planNoOffers => 'अभी कुछ भी बिक्री पर नहीं है।';
 }

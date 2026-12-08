@@ -54,7 +54,7 @@ Karar: Hazır bir sync servisi kullanılmaz; **Drift (SQLite) + outbox + delta �
 
 - `outbox`: id, tablo adı, satır id, işlem (upsert/delete), payload (JSON), oluşturulma zamanı, deneme sayısı, son hata.
 - `sync_state`: tablo başına son çekilen imleç (`last_pulled_seq`).
-- `sync_conflicts`: kullanıcıya gösterilecek kritik çakışmalar.
+- Kritik çakışmalar ayrı tabloda tutulmaz: kovan durumu çakışması `hive_status_events` zincirinden bulunur (bkz. "Çakışma ve zaman").
 
 **Gönderme (push)**
 
@@ -72,7 +72,7 @@ Karar: Hazır bir sync servisi kullanılmaz; **Drift (SQLite) + outbox + delta �
 
 **Çakışma ve zaman**
 
-- Kovan sayısını etkileyen alanlarda (sönme, birleştirme, satış) çakışma sessizce çözülmez; `sync_conflicts`'e yazılır ve kullanıcıya sorulur.
+- Kovan sayısını etkileyen alanlarda (sönme, birleştirme, satış) çakışma sessizce çözülmez. Her durum değişikliği bir `hive_status_events` olayıdır; bir olayın `from_status`'ı öncekinin `to_status`'ına uymuyorsa iki cihaz birbirinden habersiz değiştirmiştir. Senkron ekranı ve Bugün bunu sorar; kullanıcının seçmediği olay silinir ve silme senkronla ekibe ulaşır.
 - Cihaz saati yanlış olabilir: Sunucu her push'ta istemci saatinin sapmasını kontrol eder, büyük sapmada uyarı döner.
 
 **Ne zaman çalışır**
@@ -366,7 +366,7 @@ Alt navigasyonda 4 sekme + ortada büyük bir **Okut / Kaydet** butonu: Sahada e
 - Her koleksiyonun yetkisi tanımlı: senkron koleksiyonlarında API kuralları kapalı ve erişim Go yetki katmanında; doğrudan erişilenlerde API kuralı. Kuralı tanımsız koleksiyon `go test`'te reddedilir.
 - Superuser yalnız sunucu konteynerinde CLI ile açılır, istemciye hiç verilmez; gizli anahtarlar (SMTP, WeatherAPI, FCM, `PB_ENCRYPTION_KEY`) yalnız Coolify ortam değişkenlerinde.
 - Kişisel veri: e-posta, arazi sahibi iletişimi, müşteri bilgileri — KVKK (TR) ve GDPR (AB kullanıcıları) aydınlatma metni, açık rıza ve hesap/veri silme akışı uygulama içinde.
-- Veri bölgesi: Sunucu, veritabanı ve dosyalar Türkiye'de (Hosting.com.tr VPS). Yurt dışına aktarılanlar gizlilik politikasında yazılı: e-posta (Hostinger), FCM, Sentry; KVKK yükümlülükleri hukuk danışmanıyla netleştirilmeli.
+- Veri bölgesi: Sunucu, veritabanı ve dosyalar Türkiye'de (Hosting.com.tr VPS). Yurt dışına aktarılanlar gizlilik politikasında yazılı: e-posta (Hostinger, sunucusu Hollanda'da), FCM, Sentry; KVKK yükümlülükleri hukuk danışmanıyla netleştirilmeli.
 - Yerel DB: Cihaz kaybolursa finans ve müşteri verisi için isteğe bağlı uygulama kilidi (PIN/biyometrik).
 
 **Test stratejisi**
@@ -411,7 +411,7 @@ Mobil Arıcı tüm dünyada kullanılacak; Türkiye'ye özel her şey bir **böl
 | AKS, işletme tescil no, birlik üyeliği | Görünür | Gizli; yerine serbest "kayıt numarası" alanı |
 | Arılı kovan desteği ve destek hatırlatıcıları | Görünür | Gizli |
 | Mevzuat kütüphanesi | TR mevzuat özetleri | Gizli |
-| Gezginci belgeleri | TR belge türleri (nakil evrakı, sağlık raporu vb.) | Genel belge kasası, kullanıcı tanımlı türler |
+| Gezginci belgeleri | Ortak hazır türler + nakil evrakı, gezginci arıcı belgesi; "Diğer" ile kendi tür | Ortak hazır türler (sağlık raporu, tescil, arazi izni, analiz, sigorta); "Diğer" ile kendi tür |
 | İhbarı mecburi hastalık iletişimi | İl/ilçe tarım müdürlüğü rehberi | Kullanıcının girdiği yerel otorite + genel uyarı |
 | İlaç listesi | TR'de ruhsatlı ürünler | Etken madde bazlı genel liste, kullanıcı ekleyebilir |
 | Flora takvimi | TR bölgeleri hazır gelir | Boş başlar; kullanıcı kendi takvimini oluşturur |

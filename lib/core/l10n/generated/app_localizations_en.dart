@@ -758,9 +758,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickRecordExpense => 'Expense';
 
   @override
-  String get quickRecordComingSoon => 'This record type is coming soon.';
-
-  @override
   String get signInSendCode => 'Send code';
 
   @override
@@ -854,7 +851,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsSignOutConfirmMessage =>
-      'To sign back in you\'ll need a new code sent to your email, which needs internet.';
+      'This phone\'s business records, photos and downloaded maps are removed; your records stay on the server and come back when you sign in again. To sign back in you\'ll need a new code sent to your email, which needs internet.';
 
   @override
   String get actionCancel => 'Cancel';
@@ -1732,7 +1729,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mediaOpenPhoto => 'Open photo';
 
   @override
-  String get mediaDownloadPhoto => 'Photo not on this phone. Tap to download.';
+  String get mediaPhotoElsewhere => 'Photo is on another phone';
+
+  @override
+  String get mediaElsewhere =>
+      'This was recorded on another phone. Photos and voice notes aren\'t uploaded to the server; they open on the phone that recorded them.';
 
   @override
   String mediaPlay(String duration) {
@@ -1743,39 +1744,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mediaStopPlaying => 'Stop';
 
   @override
-  String get mediaNotUploaded =>
-      'Not uploaded yet. It arrives when the phone that took it is online.';
-
-  @override
-  String get mediaDownloadOffline =>
-      'Couldn\'t download. Check your internet connection.';
-
-  @override
-  String get mediaDownloadFailed => 'Couldn\'t download.';
-
-  @override
   String get mediaNotFound => 'Photo not found';
 
   @override
   String get settingsData => 'Data';
-
-  @override
-  String get settingsMediaWifiOnly => 'Upload photos on Wi‑Fi only';
-
-  @override
-  String get settingsMediaWifiOnlyHint =>
-      'Photos and voice notes won\'t use mobile data.';
-
-  @override
-  String settingsPendingUploads(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count files waiting to upload',
-      one: '1 file waiting to upload',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get hiveQueenNone => 'Not recorded';
@@ -4128,16 +4100,12 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$missing files',
       one: '1 file',
     );
-    return '$_temp0 · $_temp1 not on this phone yet';
+    return '$_temp0 · $_temp1 on another phone';
   }
 
   @override
-  String get documentsRegionNoteTr =>
-      'Document types depend on the country. Outside Türkiye you create your own document types.';
-
-  @override
-  String get documentsRegionNoteOther =>
-      'You define the document types; the types you enter are suggested next time.';
+  String get documentsTypesNote =>
+      'For a document not in the list, choose Other and type its kind; the kinds you enter are suggested next time.';
 
   @override
   String get documentsRoadCheck => 'Road check · show documents';
@@ -4177,6 +4145,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentTypeAnalysisReport => 'Analysis report';
+
+  @override
+  String get documentTypeInsurance => 'Insurance policy';
+
+  @override
+  String get documentTypeOther => 'Other';
 
   @override
   String get documentExpiryNone => 'No expiry';
@@ -4224,7 +4198,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentFormType => 'Document type';
 
   @override
-  String get documentFormCustomTypeHint => 'e.g. Insurance policy';
+  String get documentFormCustomType => 'Type name';
+
+  @override
+  String get documentFormCustomTypeHint => 'e.g. Organic certificate';
 
   @override
   String get documentFormName => 'Name';
@@ -4323,7 +4300,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentFileMissing =>
-      'The file isn\'t on this phone yet. It downloads when you\'re online.';
+      'This document\'s file is on another phone. Document files aren\'t uploaded to the server; open it on the phone that added it.';
 
   @override
   String get documentPdfFailed => 'Couldn\'t open the PDF.';
@@ -5836,6 +5813,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get financeReceiptAttached => 'receipt attached';
 
   @override
+  String get financeReceiptElsewhere =>
+      'The receipt is on another phone; receipt photos aren\'t uploaded to the server.';
+
+  @override
   String financeTransportRoute(String from, String to) {
     return '$from → $to';
   }
@@ -5942,10 +5923,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get financeNotFound => 'Entry not found';
-
-  @override
-  String get financeReceiptPending =>
-      'The receipt hasn\'t reached this phone yet';
 
   @override
   String get financeDelete => 'Delete entry';
@@ -7031,8 +7008,8 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count records haven\'t been sent to the server yet and are only on this phone. If you sign out, they won\'t be sent. Connect to the internet and sync first.',
-      one: '1 record hasn\'t been sent to the server yet and is only on this phone. If you sign out, it won\'t be sent. Connect to the internet and sync first.',
+          '$count records haven\'t been sent to the server yet. If you sign out, they\'re deleted from this phone and lost. Connect to the internet and sync first.',
+      one: '1 record hasn\'t been sent to the server yet. If you sign out, it\'s deleted from this phone and lost. Connect to the internet and sync first.',
     );
     return '$_temp0';
   }
@@ -7066,6 +7043,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportNo => 'No';
+
+  @override
+  String get documentsLocalNote =>
+      'Document files are kept only on this phone and aren\'t uploaded to the server. Before you change phones, back them up with \"Export document files\" in Settings.';
+
+  @override
+  String get documentFormLocalHint => 'The file is kept only on this phone.';
+
+  @override
+  String get settingsExportDocuments => 'Export document files';
+
+  @override
+  String get settingsExportDocumentsValue => 'ZIP';
+
+  @override
+  String get settingsExportDocumentsHint =>
+      'The photos and PDFs in the document vault in one ZIP file; back them up before you change phones.';
+
+  @override
+  String get exportDocumentsNone =>
+      'There are no document files on this phone.';
+
+  @override
+  String exportDocumentsFileName(String date) {
+    return 'Mobil Arıcı documents $date';
+  }
+
+  @override
+  String get exportDocumentsIndexFile => 'Document list';
+
+  @override
+  String get exportColFile => 'File';
+
+  @override
+  String get exportColExpires => 'Valid until';
 
   @override
   String get exportSheetApiaries => 'Apiaries';
@@ -7888,4 +7900,240 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get teamErrorTooManyAttempts =>
       'Too many code attempts. Wait a minute and try again.';
+
+  @override
+  String syncRejectedRecordTitle(String type, String name) {
+    return '$type · $name';
+  }
+
+  @override
+  String get syncRejectionHintForbidden =>
+      'Your role can\'t change this record. Ask the owner for access, or undo the change.';
+
+  @override
+  String get syncRejectionHintConflict =>
+      'The same value (e.g. a label) is used by another record. Fix the record and try again, or undo the change.';
+
+  @override
+  String get syncRejectionHintMissingReference =>
+      'The record it belongs to (e.g. an apiary) isn\'t on the server. If that record has been sent since, try again; if it was deleted, undo the change.';
+
+  @override
+  String get syncRejectionHintUnsupported =>
+      'This version of the app can\'t send this record. Update the app, or undo the change.';
+
+  @override
+  String get syncRejectionHintInvalid =>
+      'Something in the record isn\'t valid. Fix the record and try again, or undo the change.';
+
+  @override
+  String get syncRejectionHintUnknown =>
+      'Try again; if it keeps failing, undo the change.';
+
+  @override
+  String get syncRejectedRetry => 'Try again';
+
+  @override
+  String get syncRejectedDiscard => 'Undo change';
+
+  @override
+  String get syncRejectedDiscardTitle => 'Undo this change?';
+
+  @override
+  String get syncRejectedDiscardMessage =>
+      'The change on this phone is deleted and the record goes back to how it is on the server. If the record never reached the server, it\'s removed from this phone too.';
+
+  @override
+  String get syncRejectedRetrying => 'Sending the record again.';
+
+  @override
+  String get syncRejectedDiscarded => 'Change undone.';
+
+  @override
+  String get todaySyncRejectedTitle => 'Some records couldn\'t be sent';
+
+  @override
+  String todaySyncRejectedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The server didn\'t accept $count records; they\'re only on this phone. Tap to see what to do.',
+      one: 'The server didn\'t accept 1 record; it\'s only on this phone. Tap to see what to do.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hiveConflictsTitle(int count) {
+    return 'Hive status conflicts ($count)';
+  }
+
+  @override
+  String get hiveConflictsMessage =>
+      'Two people changed the same hive\'s status without seeing each other\'s change. Pick the right one; the other is deleted and your choice reaches the team too.';
+
+  @override
+  String get hiveConflictQuestion =>
+      'The status was recorded two ways. Which one is right?';
+
+  @override
+  String get hiveConflictByYou => 'You';
+
+  @override
+  String get hiveConflictByOther => 'Another member';
+
+  @override
+  String hiveConflictOptionHint(String who, String date) {
+    return '$who · $date';
+  }
+
+  @override
+  String hiveConflictOptionHintReason(String who, String date, String reason) {
+    return '$who · $date · $reason';
+  }
+
+  @override
+  String hiveConflictKeepTitle(String number, String status) {
+    return 'Hive $number: keep “$status”?';
+  }
+
+  @override
+  String get hiveConflictKeepMessage =>
+      'The other record is deleted and the hive takes this status. Your choice reaches the team\'s phones through sync.';
+
+  @override
+  String get hiveConflictKeep => 'Keep this';
+
+  @override
+  String get todayHiveConflictsTitle => 'Hive status conflict';
+
+  @override
+  String todayHiveConflictsMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count hives\' statuses were recorded differently by two people. Tap to pick the right ones.',
+      one: '1 hive\'s status was recorded differently by two people. Tap to pick the right one.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickRecordNoApiary => 'Add an apiary first to record.';
+
+  @override
+  String get planBetaTitle => 'Mobil Arıcı is in beta';
+
+  @override
+  String get planBetaBody =>
+      'Right now every feature is free for everyone. Later, only unlimited hives, team use and the 7-day forecast will move to a Pro plan with a very small yearly fee; the free version keeps almost every feature of the app. Our promise: your records are never deleted or locked, you can always export your data for free, and people who actively use the app during the beta get a discount on Pro.';
+
+  @override
+  String get planBetaDismiss => 'Got it';
+
+  @override
+  String get planLimitHivesTitle => 'Free plan hive limit reached';
+
+  @override
+  String planLimitHivesMessage(int limit) {
+    return 'Active hive limit on the free plan: $limit. Your hives stay as they are; to add new ones, you can switch to Pro.';
+  }
+
+  @override
+  String planLimitHivesBulk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You can add $count more hives on the free plan.',
+      one: 'You can add 1 more hive on the free plan.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planLimitTeamTitle => 'Team use is part of Pro';
+
+  @override
+  String get planLimitTeamMessage =>
+      'On the free plan only the owner uses the operation. Current members stay on the team; to invite new ones, you can switch to Pro.';
+
+  @override
+  String get planSeePro => 'See Pro';
+
+  @override
+  String get teamErrorPlanRequired =>
+      'This operation\'s plan has no team use. You can join once the owner switches to Pro.';
+
+  @override
+  String get planTitle => 'Plan';
+
+  @override
+  String get planCurrentFree => 'Free plan';
+
+  @override
+  String get planCurrentPro => 'Pro';
+
+  @override
+  String planProUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get planProFeaturesTitle => 'What Pro adds';
+
+  @override
+  String get planFeatureHives => 'Unlimited hives';
+
+  @override
+  String get planFeatureTeam => 'Team use: partners, workers and viewers';
+
+  @override
+  String get planFeatureWeather => '7-day weather forecast';
+
+  @override
+  String get planFreeIncludes =>
+      'Every other feature of the app is on the free plan too.';
+
+  @override
+  String planBuyYearly(String price) {
+    return 'Yearly $price';
+  }
+
+  @override
+  String planBuyOther(String price) {
+    return 'Buy · $price';
+  }
+
+  @override
+  String get planRestore => 'Restore my purchases';
+
+  @override
+  String get planOwnerOnly =>
+      'The owner starts the subscription; everyone on the team uses Pro.';
+
+  @override
+  String get planPurchaseThanks =>
+      'Thank you! Pro turns on within a few minutes.';
+
+  @override
+  String get planRestoreDone => 'Your purchases were checked.';
+
+  @override
+  String get planErrorOffline =>
+      'Could not reach the store. Check your internet connection.';
+
+  @override
+  String get planErrorNotAllowed => 'Purchases are turned off on this device.';
+
+  @override
+  String get planErrorUnavailable => 'Purchases are not available right now.';
+
+  @override
+  String get planErrorUnknown =>
+      'The purchase did not go through. Try again in a moment.';
+
+  @override
+  String get planNoOffers => 'Nothing is on sale right now.';
 }

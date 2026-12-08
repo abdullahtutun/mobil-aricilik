@@ -603,7 +603,6 @@
   "quickRecordHarvest": "Harvest",
   "quickRecordNote": "Note",
   "quickRecordExpense": "Expense",
-  "quickRecordComingSoon": "This record type is coming soon.",
 
   "signInSendCode": "Send code",
   "signInSending": "Sending…",
@@ -679,7 +678,7 @@
   },
   "settingsSignOut": "Sign out",
   "settingsSignOutConfirmTitle": "Sign out?",
-  "settingsSignOutConfirmMessage": "To sign back in you'll need a new code sent to your email, which needs internet.",
+  "settingsSignOutConfirmMessage": "This phone's business records, photos and downloaded maps are removed; your records stay on the server and come back when you sign in again. To sign back in you'll need a new code sent to your email, which needs internet.",
   "actionCancel": "Cancel",
   "actionDelete": "Delete",
   "actionRetry": "Try again",
@@ -1239,7 +1238,8 @@
   "timelinePhoto": "Photo",
   "timelineVoiceNote": "Voice note",
   "mediaOpenPhoto": "Open photo",
-  "mediaDownloadPhoto": "Photo not on this phone. Tap to download.",
+  "mediaPhotoElsewhere": "Photo is on another phone",
+  "mediaElsewhere": "This was recorded on another phone. Photos and voice notes aren't uploaded to the server; they open on the phone that recorded them.",
   "mediaPlay": "Play · {duration}",
   "@mediaPlay": {
     "placeholders": {
@@ -1250,22 +1250,8 @@
     }
   },
   "mediaStopPlaying": "Stop",
-  "mediaNotUploaded": "Not uploaded yet. It arrives when the phone that took it is online.",
-  "mediaDownloadOffline": "Couldn't download. Check your internet connection.",
-  "mediaDownloadFailed": "Couldn't download.",
   "mediaNotFound": "Photo not found",
   "settingsData": "Data",
-  "settingsMediaWifiOnly": "Upload photos on Wi‑Fi only",
-  "settingsMediaWifiOnlyHint": "Photos and voice notes won't use mobile data.",
-  "settingsPendingUploads": "{count, plural, =1{1 file waiting to upload} other{{count} files waiting to upload}}",
-  "@settingsPendingUploads": {
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "3"
-      }
-    }
-  },
 
   "hiveQueenNone": "Not recorded",
   "@hiveQueenNone": {
@@ -3229,9 +3215,9 @@
       }
     }
   },
-  "documentsSummaryMissing": "{count, plural, one{1 document} other{{count} documents}} · {missing, plural, one{1 file} other{{missing} files}} not on this phone yet",
+  "documentsSummaryMissing": "{count, plural, one{1 document} other{{count} documents}} · {missing, plural, one{1 file} other{{missing} files}} on another phone",
   "@documentsSummaryMissing": {
-    "description": "Vault header when some files are not downloaded yet.",
+    "description": "Vault header when some files are on another phone (document files are not uploaded).",
     "placeholders": {
       "count": {
         "type": "int",
@@ -3243,13 +3229,9 @@
       }
     }
   },
-  "documentsRegionNoteTr": "Document types depend on the country. Outside Türkiye you create your own document types.",
-  "@documentsRegionNoteTr": {
-    "description": "Note under the vault list in the Türkiye profile."
-  },
-  "documentsRegionNoteOther": "You define the document types; the types you enter are suggested next time.",
-  "@documentsRegionNoteOther": {
-    "description": "Note under the vault list outside Türkiye."
+  "documentsTypesNote": "For a document not in the list, choose Other and type its kind; the kinds you enter are suggested next time.",
+  "@documentsTypesNote": {
+    "description": "Note under the vault list: how to add a document type that is not in the list."
   },
   "documentsRoadCheck": "Road check · show documents",
   "@documentsRoadCheck": {
@@ -3277,7 +3259,7 @@
   },
   "documentTypeHealthReport": "Health report",
   "@documentTypeHealthReport": {
-    "description": "Document type (Türkiye)."
+    "description": "Document type (every region)."
   },
   "documentTypeTransportPermit": "Transport permit",
   "@documentTypeTransportPermit": {
@@ -3289,15 +3271,23 @@
   },
   "documentTypeBusinessRegistration": "Business registration certificate",
   "@documentTypeBusinessRegistration": {
-    "description": "Document type (Türkiye)."
+    "description": "Document type (every region)."
   },
   "documentTypeLandPermit": "Land permit",
   "@documentTypeLandPermit": {
-    "description": "Document type (Türkiye)."
+    "description": "Document type (every region)."
   },
   "documentTypeAnalysisReport": "Analysis report",
   "@documentTypeAnalysisReport": {
-    "description": "Document type (Türkiye)."
+    "description": "Document type (every region)."
+  },
+  "documentTypeInsurance": "Insurance policy",
+  "@documentTypeInsurance": {
+    "description": "Document type (every region)."
+  },
+  "documentTypeOther": "Other",
+  "@documentTypeOther": {
+    "description": "Last document type chip; opens a field to type an own type."
   },
   "documentExpiryNone": "No expiry",
   "@documentExpiryNone": {
@@ -3353,7 +3343,11 @@
   "@documentFormType": {
     "description": "Form field label."
   },
-  "documentFormCustomTypeHint": "e.g. Insurance policy",
+  "documentFormCustomType": "Type name",
+  "@documentFormCustomType": {
+    "description": "Label of the field for an own document type, shown after Other is chosen."
+  },
+  "documentFormCustomTypeHint": "e.g. Organic certificate",
   "@documentFormCustomTypeHint": {
     "description": "Hint for a user-defined document type."
   },
@@ -3481,9 +3475,9 @@
   "@documentEdit": {
     "description": "Edit action on the document screen."
   },
-  "documentFileMissing": "The file isn't on this phone yet. It downloads when you're online.",
+  "documentFileMissing": "This document's file is on another phone. Document files aren't uploaded to the server; open it on the phone that added it.",
   "@documentFileMissing": {
-    "description": "Shown instead of the file when it hasn't been downloaded."
+    "description": "Shown instead of the file when it is on another phone (document files stay on the phone that added them)."
   },
   "documentPdfFailed": "Couldn't open the PDF.",
   "@documentPdfFailed": {
@@ -5795,6 +5789,7 @@
   "@financeReceiptAttached": {
     "description": "Entry subtitle when a receipt photo is attached."
   },
+  "financeReceiptElsewhere": "The receipt is on another phone; receipt photos aren't uploaded to the server.",
   "financeTransportRoute": "{from} → {to}",
   "@financeTransportRoute": {
     "description": "Transport source and destination apiaries.",
@@ -5948,10 +5943,6 @@
   "financeNotFound": "Entry not found",
   "@financeNotFound": {
     "description": "Transaction not found."
-  },
-  "financeReceiptPending": "The receipt hasn't reached this phone yet",
-  "@financeReceiptPending": {
-    "description": "Receipt file not downloaded yet."
   },
   "financeDelete": "Delete entry",
   "@financeDelete": {
@@ -7239,7 +7230,7 @@
       }
     }
   },
-  "settingsSignOutPendingMessage": "{count, plural, =1{1 record hasn't been sent to the server yet and is only on this phone. If you sign out, it won't be sent. Connect to the internet and sync first.} other{{count} records haven't been sent to the server yet and are only on this phone. If you sign out, they won't be sent. Connect to the internet and sync first.}}",
+  "settingsSignOutPendingMessage": "{count, plural, =1{1 record hasn't been sent to the server yet. If you sign out, it's deleted from this phone and lost. Connect to the internet and sync first.} other{{count} records haven't been sent to the server yet. If you sign out, they're deleted from this phone and lost. Connect to the internet and sync first.}}",
   "@settingsSignOutPendingMessage": {
     "placeholders": {
       "count": {
@@ -7265,6 +7256,24 @@
   },
   "exportYes": "Yes",
   "exportNo": "No",
+  "documentsLocalNote": "Document files are kept only on this phone and aren't uploaded to the server. Before you change phones, back them up with \"Export document files\" in Settings.",
+  "documentFormLocalHint": "The file is kept only on this phone.",
+  "settingsExportDocuments": "Export document files",
+  "settingsExportDocumentsValue": "ZIP",
+  "settingsExportDocumentsHint": "The photos and PDFs in the document vault in one ZIP file; back them up before you change phones.",
+  "exportDocumentsNone": "There are no document files on this phone.",
+  "exportDocumentsFileName": "Mobil Arıcı documents {date}",
+  "@exportDocumentsFileName": {
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "2026-11-20"
+      }
+    }
+  },
+  "exportDocumentsIndexFile": "Document list",
+  "exportColFile": "File",
+  "exportColExpires": "Valid until",
   "exportSheetApiaries": "Apiaries",
   "exportSheetHives": "Hives",
   "exportSheetQueens": "Queens",
@@ -7633,5 +7642,173 @@
     }
   },
   "teamErrorMemberLeaving": "This person is deleting their account; during the waiting period their role can't be changed and they can't be removed.",
-  "teamErrorTooManyAttempts": "Too many code attempts. Wait a minute and try again."
+  "teamErrorTooManyAttempts": "Too many code attempts. Wait a minute and try again.",
+  "syncRejectedRecordTitle": "{type} · {name}",
+  "@syncRejectedRecordTitle": {
+    "description": "Rejected record card title: record type and its name or number.",
+    "placeholders": {
+      "type": {
+        "type": "String",
+        "example": "Hive"
+      },
+      "name": {
+        "type": "String",
+        "example": "12"
+      }
+    }
+  },
+  "syncRejectionHintForbidden": "Your role can't change this record. Ask the owner for access, or undo the change.",
+  "syncRejectionHintConflict": "The same value (e.g. a label) is used by another record. Fix the record and try again, or undo the change.",
+  "syncRejectionHintMissingReference": "The record it belongs to (e.g. an apiary) isn't on the server. If that record has been sent since, try again; if it was deleted, undo the change.",
+  "syncRejectionHintUnsupported": "This version of the app can't send this record. Update the app, or undo the change.",
+  "syncRejectionHintInvalid": "Something in the record isn't valid. Fix the record and try again, or undo the change.",
+  "syncRejectionHintUnknown": "Try again; if it keeps failing, undo the change.",
+  "syncRejectedRetry": "Try again",
+  "syncRejectedDiscard": "Undo change",
+  "syncRejectedDiscardTitle": "Undo this change?",
+  "syncRejectedDiscardMessage": "The change on this phone is deleted and the record goes back to how it is on the server. If the record never reached the server, it's removed from this phone too.",
+  "syncRejectedRetrying": "Sending the record again.",
+  "syncRejectedDiscarded": "Change undone.",
+  "todaySyncRejectedTitle": "Some records couldn't be sent",
+  "todaySyncRejectedMessage": "{count, plural, =1{The server didn't accept 1 record; it's only on this phone. Tap to see what to do.} other{The server didn't accept {count} records; they're only on this phone. Tap to see what to do.}}",
+  "@todaySyncRejectedMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "hiveConflictsTitle": "Hive status conflicts ({count})",
+  "@hiveConflictsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "hiveConflictsMessage": "Two people changed the same hive's status without seeing each other's change. Pick the right one; the other is deleted and your choice reaches the team too.",
+  "hiveConflictQuestion": "The status was recorded two ways. Which one is right?",
+  "hiveConflictByYou": "You",
+  "hiveConflictByOther": "Another member",
+  "hiveConflictOptionHint": "{who} · {date}",
+  "@hiveConflictOptionHint": {
+    "description": "Who recorded the status and when.",
+    "placeholders": {
+      "who": {
+        "type": "String",
+        "example": "You"
+      },
+      "date": {
+        "type": "String",
+        "example": "12 Nov 2026 14:30"
+      }
+    }
+  },
+  "hiveConflictOptionHintReason": "{who} · {date} · {reason}",
+  "@hiveConflictOptionHintReason": {
+    "description": "Who recorded the loss, when, and the loss reason.",
+    "placeholders": {
+      "who": {
+        "type": "String",
+        "example": "You"
+      },
+      "date": {
+        "type": "String",
+        "example": "12 Nov 2026 14:30"
+      },
+      "reason": {
+        "type": "String",
+        "example": "Varroa"
+      }
+    }
+  },
+  "hiveConflictKeepTitle": "Hive {number}: keep “{status}”?",
+  "@hiveConflictKeepTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "12"
+      },
+      "status": {
+        "type": "String",
+        "example": "Dead"
+      }
+    }
+  },
+  "hiveConflictKeepMessage": "The other record is deleted and the hive takes this status. Your choice reaches the team's phones through sync.",
+  "hiveConflictKeep": "Keep this",
+  "todayHiveConflictsTitle": "Hive status conflict",
+  "todayHiveConflictsMessage": "{count, plural, =1{1 hive's status was recorded differently by two people. Tap to pick the right one.} other{{count} hives' statuses were recorded differently by two people. Tap to pick the right ones.}}",
+  "@todayHiveConflictsMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "quickRecordNoApiary": "Add an apiary first to record.",
+
+  "planBetaTitle": "Mobil Arıcı is in beta",
+  "@planBetaTitle": {"description": "Title of the beta notice on Today and in Settings."},
+  "planBetaBody": "Right now every feature is free for everyone. Later, only unlimited hives, team use and the 7-day forecast will move to a Pro plan with a very small yearly fee; the free version keeps almost every feature of the app. Our promise: your records are never deleted or locked, you can always export your data for free, and people who actively use the app during the beta get a discount on Pro.",
+  "@planBetaBody": {"description": "Beta notice: everything free now; later only unlimited hives, team use and the 7-day forecast become Pro with a very small yearly fee; promises (no deletion or lock, free export, beta users get a discount)."},
+  "planBetaDismiss": "Got it",
+  "@planBetaDismiss": {"description": "Button that hides the beta notice on Today."},
+  "planLimitHivesTitle": "Free plan hive limit reached",
+  "@planLimitHivesTitle": {"description": "Hive form when the free plan's active hive limit is reached."},
+  "planLimitHivesMessage": "Active hive limit on the free plan: {limit}. Your hives stay as they are; to add new ones, you can switch to Pro.",
+  "@planLimitHivesMessage": {"description": "Hive limit card body.", "placeholders": {"limit": {"type": "int", "example": "30"}}},
+  "planLimitHivesBulk": "{count, plural, =1{You can add 1 more hive on the free plan.} other{You can add {count} more hives on the free plan.}}",
+  "@planLimitHivesBulk": {"description": "Bulk hive form: how many hives the free plan still allows.", "placeholders": {"count": {"type": "int", "example": "12"}}},
+  "planLimitTeamTitle": "Team use is part of Pro",
+  "@planLimitTeamTitle": {"description": "Team screen, instead of the invite card, on the free plan."},
+  "planLimitTeamMessage": "On the free plan only the owner uses the operation. Current members stay on the team; to invite new ones, you can switch to Pro.",
+  "@planLimitTeamMessage": {"description": "Team limit card body."},
+  "planSeePro": "See Pro",
+  "@planSeePro": {"description": "Button on a plan limit card that opens the Plan screen."},
+  "teamErrorPlanRequired": "This operation's plan has no team use. You can join once the owner switches to Pro.",
+  "@teamErrorPlanRequired": {"description": "Joining with a code failed: the operation is on the free plan."},
+  "planTitle": "Plan",
+  "@planTitle": {"description": "Plan screen title and the Settings row."},
+  "planCurrentFree": "Free plan",
+  "@planCurrentFree": {"description": "Current plan: free."},
+  "planCurrentPro": "Pro",
+  "@planCurrentPro": {"description": "Current plan: Pro."},
+  "planProUntil": "Until {date}",
+  "@planProUntil": {"description": "When the Pro period ends.", "placeholders": {"date": {"type": "String", "example": "21 Nov 2027"}}},
+  "planProFeaturesTitle": "What Pro adds",
+  "@planProFeaturesTitle": {"description": "Plan screen: heading of the Pro feature list."},
+  "planFeatureHives": "Unlimited hives",
+  "@planFeatureHives": {"description": "Pro feature."},
+  "planFeatureTeam": "Team use: partners, workers and viewers",
+  "@planFeatureTeam": {"description": "Pro feature."},
+  "planFeatureWeather": "7-day weather forecast",
+  "@planFeatureWeather": {"description": "Pro feature."},
+  "planFreeIncludes": "Every other feature of the app is on the free plan too.",
+  "@planFreeIncludes": {"description": "Plan screen: everything else is free."},
+  "planBuyYearly": "Yearly {price}",
+  "@planBuyYearly": {"description": "Buy button of the yearly package.", "placeholders": {"price": {"type": "String", "example": "₺299,99"}}},
+  "planBuyOther": "Buy · {price}",
+  "@planBuyOther": {"description": "Buy button of another package.", "placeholders": {"price": {"type": "String", "example": "₺39,99"}}},
+  "planRestore": "Restore my purchases",
+  "@planRestore": {"description": "Button that restores earlier store purchases."},
+  "planOwnerOnly": "The owner starts the subscription; everyone on the team uses Pro.",
+  "@planOwnerOnly": {"description": "Plan screen for members who are not the owner."},
+  "planPurchaseThanks": "Thank you! Pro turns on within a few minutes.",
+  "@planPurchaseThanks": {"description": "After a purchase; the server may take a moment."},
+  "planRestoreDone": "Your purchases were checked.",
+  "@planRestoreDone": {"description": "After restoring purchases."},
+  "planErrorOffline": "Could not reach the store. Check your internet connection.",
+  "@planErrorOffline": {"description": "Purchase error: no connection to the store."},
+  "planErrorNotAllowed": "Purchases are turned off on this device.",
+  "@planErrorNotAllowed": {"description": "Purchase error: purchases disabled on the device."},
+  "planErrorUnavailable": "Purchases are not available right now.",
+  "@planErrorUnavailable": {"description": "Purchase error: not set up or not available."},
+  "planErrorUnknown": "The purchase did not go through. Try again in a moment.",
+  "@planErrorUnknown": {"description": "Purchase error: anything else."},
+  "planNoOffers": "Nothing is on sale right now.",
+  "@planNoOffers": {"description": "Plan screen: the store has no packages."}
 }
