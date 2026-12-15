@@ -54,6 +54,11 @@ const CodePlanRequired = "plan_required"
 type Options struct {
 	// Enabled is PLANS_ENABLED.
 	Enabled bool
+	// EnabledOrgs is PLANS_ENABLED_ORGS: organizations that have the plans
+	// on while Enabled is off, such as the store reviewers' test
+	// organization, so that the purchase can be reviewed before the plans
+	// reach everyone.
+	EnabledOrgs map[string]bool
 	// WebhookAuth is REVENUECAT_WEBHOOK_AUTH: the exact Authorization
 	// header RevenueCat sends. Secret; never log it. Empty turns the
 	// webhook off (503).
@@ -144,7 +149,7 @@ func Lookup(app core.App, orgID string) (Status, error) {
 	if err != nil {
 		return Status{}, err
 	}
-	return Resolve(opts.Enabled, sub, opts.Now()), nil
+	return Resolve(opts.Enabled || opts.EnabledOrgs[orgID], sub, opts.Now()), nil
 }
 
 // find reads the organization's row; nil when it has none.

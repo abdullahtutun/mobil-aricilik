@@ -46,3 +46,6 @@ archive/supabase/.temp/
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# RevenueCat genel SDK anahtarları (--dart-define-from-file)
+/config/revenuecat.json

@@ -252,6 +252,18 @@ func TestPlanRoute_off(t *testing.T) {
 	}
 }
 
+// PLANS_ENABLED_ORGS turns the plans on for the listed organizations only.
+func TestPlanRoute_enabledOrgs(t *testing.T) {
+	on := newFixture(t, plans.Options{EnabledOrgs: map[string]bool{orgA: true}})
+	if got := on.plan(t, owner, orgA, http.StatusOK); got["plans_enabled"] != true || got["team"] != false {
+		t.Errorf("listed org plan = %s", js(got))
+	}
+	off := newFixture(t, plans.Options{EnabledOrgs: map[string]bool{orgB: true}})
+	if got := off.plan(t, owner, orgA, http.StatusOK); got["plans_enabled"] != false || got["team"] != true {
+		t.Errorf("unlisted org plan = %s", js(got))
+	}
+}
+
 func TestWebhookAuth(t *testing.T) {
 	ev := map[string]any{"type": "INITIAL_PURCHASE", "app_user_id": orgA, "event_timestamp_ms": 1}
 	body := map[string]any{"event": ev}

@@ -75,6 +75,13 @@ func TestLoad_plans(t *testing.T) {
 			t.Errorf("PLANS_ENABLED=%q: Enabled = %v, want %v", value, got, want)
 		}
 	}
+	orgs := Load(env(map[string]string{"PLANS_ENABLED_ORGS": " AAAA-1 , ,bbbb-2"})).Plans.EnabledOrgs
+	if len(orgs) != 2 || !orgs["aaaa-1"] || !orgs["bbbb-2"] {
+		t.Errorf("EnabledOrgs = %v", orgs)
+	}
+	if orgs := Load(env(nil)).Plans.EnabledOrgs; orgs != nil {
+		t.Errorf("EnabledOrgs without env = %v", orgs)
+	}
 	cfg := Load(env(map[string]string{"REVENUECAT_WEBHOOK_AUTH": " Bearer s3cret "}))
 	if cfg.Plans.WebhookAuth != "Bearer s3cret" {
 		t.Errorf("WebhookAuth = %q", cfg.Plans.WebhookAuth)

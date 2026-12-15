@@ -118,6 +118,7 @@ func Load(getenv func(string) string) Config {
 	cfg.FCMServiceAccountB64 = strings.TrimSpace(getenv("FCM_SERVICE_ACCOUNT_B64"))
 	cfg.Plans = Plans{
 		Enabled:     parseBool(getenv("PLANS_ENABLED")),
+		EnabledOrgs: parseIDSet(getenv("PLANS_ENABLED_ORGS")),
 		WebhookAuth: strings.TrimSpace(getenv("REVENUECAT_WEBHOOK_AUTH")),
 	}
 
@@ -141,12 +142,29 @@ type Weather struct {
 	Days string
 }
 
-// Plans is PLANS_ENABLED and REVENUECAT_WEBHOOK_AUTH. Enabled is off unless
-// the value is true, 1 or yes (any case): an unset or misspelled switch
-// never starts charging. WebhookAuth is a secret; never log it.
+// Plans is PLANS_ENABLED, PLANS_ENABLED_ORGS and REVENUECAT_WEBHOOK_AUTH.
+// Enabled is off unless the value is true, 1 or yes (any case): an unset or
+// misspelled switch never starts charging. EnabledOrgs is a comma-separated
+// list of organization ids that have the plans on while Enabled is off (the
+// store reviewers' test organization); nil when empty. WebhookAuth is a
+// secret; never log it.
 type Plans struct {
 	Enabled     bool
+	EnabledOrgs map[string]bool
 	WebhookAuth string
+}
+
+func parseIDSet(value string) map[string]bool {
+	var set map[string]bool
+	for _, id := range strings.Split(value, ",") {
+		if id = strings.ToLower(strings.TrimSpace(id)); id != "" {
+			if set == nil {
+				set = map[string]bool{}
+			}
+			set[id] = true
+		}
+	}
+	return set
 }
 
 func parseBool(value string) bool {

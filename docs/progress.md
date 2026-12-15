@@ -1377,3 +1377,11 @@ Kullanıcıyla kararlaştırıldı: bu işler en sona bırakıldı.
 - `server/ops/backup.md`: geri yüklemeden sonra, yedekten sonra silinmiş hesapları `.old` içindeki `deletion_log.user_hash` ile bulup yeniden silme adımı (politikadaki taahhüt).
 - **Kullanıcı yapacak:** üç sayfayı tutunsoft.com/mobil-arici/'ye yükle; yayında kullanıcı varsa sözleşme §14 gereği önemli değişikliği uygulama içinde ya da e-postayla duyur. Mac'teki yedek klasörünün diski FileVault ile şifreli olmalı.
 - Açık kalan riskler (avukat incelemesi): KVKK m.9 yurt dışı aktarım için standart sözleşme ve Kurul bildirimi, GDPR AB temsilcisi, veri sorumlusu adresi ve Tutunsoft adının tutarlılığı, IP/log saklama, yaş sınırı 18.
+
+### 2026-12-15 — Uygulama içi satın alma etkin derleme (1.0.1+6)
+
+- RevenueCat genel SDK anahtarları `config/revenuecat.json`'da (git dışında, `.gitignore`); derleme `shorebird release android|ios --flavor prod -t lib/main_prod.dart -- --dart-define-from-file=config/revenuecat.json`. Yamalar da aynı dosyayla alınmalı. Anahtarların AAB'de ve iOS arşivinde olduğu, AAB manifest'inde `com.android.vending.BILLING` izni bulunduğu kontrol edildi.
+- Sunucu: `PLANS_ENABLED_ORGS` (virgülle işletme UUID'leri). `PLANS_ENABLED` kapalıyken planları yalnız bu işletmelerde açar; mağaza incelemesi Plan ekranını ve satın almayı test işletmesinde görür, diğer herkes sınırsız kalır. `plans.Lookup` üzerinden plan route'u, ekip ve hava aynı kararı kullanır. Go testleri: config ayrıştırma, listedeki/listede olmayan işletme.
+- Sürüm 1.0.1+6; Shorebird'de Android ve iOS sürümleri yayımlandı. Mağaza tarafı: Play'de `yearly` base plan'lı abonelik, App Store'da abonelik grubu (ilk abonelik sürümle birlikte incelemeye gider).
+- Yayın sırası: dev/prod'a sunucu deploy → Coolify'da `REVENUECAT_WEBHOOK_AUTH` ve inceleme hesabının işletmesiyle `PLANS_ENABLED_ORGS` → sandbox satın alma denemesi → sürüm incelemeye (App Store'da abonelik sürüme bağlı, inceleme notunda test hesabı ve "Ayarlar → Plan") → onaydan sonra `PLANS_ENABLED=true`.
+- Bilinen: satın alma hâlâ cihazda denenmedi. Bileşen golden testleri (19) yerel Flutter 3.47.7'de önceden olduğu gibi kırık; diğer testler, `flutter analyze` ve `go test ./...` temiz.

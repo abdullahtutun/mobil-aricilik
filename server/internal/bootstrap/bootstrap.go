@@ -64,6 +64,7 @@ func Register(app core.App, cfg config.Config, version string) {
 	orgs.Register(app)
 	plans.Register(app, plans.Options{
 		Enabled:     cfg.Plans.Enabled,
+		EnabledOrgs: cfg.Plans.EnabledOrgs,
 		WebhookAuth: cfg.Plans.WebhookAuth,
 	})
 	team.Register(app)
@@ -85,7 +86,7 @@ func Register(app core.App, cfg config.Config, version string) {
 		}
 		log := startupLogger(e.App)
 		logStartup(log, cfg, version)
-		log.Info("Plans", "enabled", cfg.Plans.Enabled)
+		log.Info("Plans", "enabled", cfg.Plans.Enabled, "enabledOrgs", len(cfg.Plans.EnabledOrgs))
 		applyBackups(e.App, cfg.Backups, log)
 		if !applyMail(e.App, cfg.Mail, log) {
 			mail.on.Store(false)

@@ -53,6 +53,7 @@ P1.3'te girilenler (her ortamda ayrı değer):
 | `WEATHERAPI_KEY`, `WEATHERAPI_DAYS` | P5.5 |
 | `FCM_SERVICE_ACCOUNT_B64` | P5.6 |
 | `PLANS_ENABLED` | Planlar (2026-11-21). Boş ya da `true`/`1`/`yes` dışı her değer kapalı: herkes her şeyi kullanır. `true` olunca ücretsiz plan sınırları (30 kovan, yalnız sahip, 3 günlük hava) devreye girer. Yeni sürüm gerekmez; istemci planı `/api/app/plan`'dan okur |
+| `PLANS_ENABLED_ORGS` | `PLANS_ENABLED` kapalıyken planları yalnız bu işletmelerde açar (virgülle ayrılmış işletme UUID'leri). Mağaza incelemesinin test işletmesi içindir: inceleyen Plan ekranını ve satın almayı görür, diğer herkes sınırsız kalır. `PLANS_ENABLED=true` olunca gereksizdir |
 | `REVENUECAT_WEBHOOK_AUTH` | RevenueCat webhook'unun `Authorization` başlığı (ör. `Bearer <uzun rastgele değer>`), RevenueCat panelindeki değerle birebir. Boşsa webhook 503 |
 
 ## İlk deploy'dan sonra
