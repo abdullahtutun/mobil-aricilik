@@ -219,6 +219,7 @@
   "settingsAccount": "حساب",
   "settingsSignedInAs": "وارد شده با {email}",
   "settingsPrivacyPolicy": "سیاست حریم خصوصی",
+  "settingsTermsOfUse": "شرایط استفاده",
   "settingsVersion": "نسخه {version}",
   "settingsVersionPatch": "نسخه {version} · وصله {patch}",
   "settingsSignOut": "خروج",

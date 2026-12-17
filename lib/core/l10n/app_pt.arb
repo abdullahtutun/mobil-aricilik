@@ -219,6 +219,7 @@
   "settingsAccount": "Conta",
   "settingsSignedInAs": "Conectado como {email}",
   "settingsPrivacyPolicy": "Política de privacidade",
+  "settingsTermsOfUse": "Termos de uso",
   "settingsVersion": "Versão {version}",
   "settingsVersionPatch": "Versão {version} · patch {patch}",
   "settingsSignOut": "Sair",

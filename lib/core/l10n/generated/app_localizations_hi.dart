@@ -838,6 +838,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsPrivacyPolicy => 'गोपनीयता नीति';
 
   @override
+  String get settingsTermsOfUse => 'उपयोग की शर्तें';
+
+  @override
   String settingsVersion(String version) {
     return 'संस्करण $version';
   }

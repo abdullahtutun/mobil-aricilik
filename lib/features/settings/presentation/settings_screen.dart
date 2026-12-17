@@ -17,6 +17,7 @@ import 'package:mobil_arici/core/services/connectivity_service_provider.dart';
 import 'package:mobil_arici/core/services/url_launcher_service_provider.dart';
 import 'package:mobil_arici/core/sync/sync_providers.dart';
 import 'package:mobil_arici/core/utils/app_format.dart';
+import 'package:mobil_arici/core/utils/legal_links.dart';
 import 'package:mobil_arici/features/auth/presentation/auth_providers.dart';
 import 'package:mobil_arici/features/auth/presentation/sign_out_actions.dart';
 import 'package:mobil_arici/features/export/presentation/document_export_row.dart';
@@ -138,6 +139,7 @@ class SettingsScreen extends ConsumerWidget {
               _ExportRow(),
               DocumentExportRow(),
               _PrivacyPolicyRow(),
+              _TermsOfUseRow(),
             ],
           ),
           sectionGap,
@@ -583,12 +585,10 @@ class _HiveOpeningThresholds extends ConsumerWidget {
   }
 }
 
-/// Mağazalara verilen gizlilik politikası; Apple uygulama içinden de
-/// ulaşılabilmesini istiyor. Kaynağı `docs/legal/privacy-policy.html`.
-final Uri privacyPolicyUri = Uri.parse(
-  'https://www.tutunsoft.com/mobil-arici/privacy-policy.html',
-);
-
+/// Mağazalara verilen gizlilik politikası ve kullanım koşulları; Apple
+/// abonelik satan uygulamalarda ikisine de uygulama içinden ulaşılmasını
+/// istiyor. Kaynakları `docs/legal/privacy-policy.html` ve
+/// `docs/legal/terms-of-service.html`.
 class _PrivacyPolicyRow extends ConsumerWidget {
   const new();
 
@@ -601,6 +601,21 @@ class _PrivacyPolicyRow extends ConsumerWidget {
     ),
     onTap: () =>
         unawaited(ref.read(urlLauncherServiceProvider).open(privacyPolicyUri)),
+  );
+}
+
+class _TermsOfUseRow extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => ListRow(
+    title: AppLocalizations.of(context).settingsTermsOfUse,
+    trailing: Icon(
+      Icons.open_in_new_rounded,
+      color: context.colors.textSecondary,
+    ),
+    onTap: () =>
+        unawaited(ref.read(urlLauncherServiceProvider).open(termsOfUseUri)),
   );
 }
 

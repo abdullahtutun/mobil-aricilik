@@ -837,6 +837,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsPrivacyPolicy => 'سیاست حریم خصوصی';
 
   @override
+  String get settingsTermsOfUse => 'شرایط استفاده';
+
+  @override
   String settingsVersion(String version) {
     return 'نسخه $version';
   }

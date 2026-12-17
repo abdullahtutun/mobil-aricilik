@@ -857,6 +857,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsPrivacyPolicy => 'Политика конфиденциальности';
 
   @override
+  String get settingsTermsOfUse => 'Условия использования';
+
+  @override
   String settingsVersion(String version) {
     return 'Версия $version';
   }

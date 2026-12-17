@@ -857,6 +857,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsPrivacyPolicy => 'Політика конфіденційності';
 
   @override
+  String get settingsTermsOfUse => 'Умови використання';
+
+  @override
   String settingsVersion(String version) {
     return 'Версія $version';
   }

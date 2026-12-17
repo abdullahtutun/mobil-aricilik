@@ -227,6 +227,7 @@
   "settingsAccount": "Hesap",
   "settingsSignedInAs": "{email} ile giriş yapıldı",
   "settingsPrivacyPolicy": "Gizlilik politikası",
+  "settingsTermsOfUse": "Kullanım koşulları",
   "settingsVersion": "Sürüm {version}",
   "settingsVersionPatch": "Sürüm {version} · yama {patch}",
   "settingsSignOut": "Çıkış yap",

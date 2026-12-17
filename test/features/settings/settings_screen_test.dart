@@ -307,6 +307,28 @@ void main() {
       ]);
     });
 
+    testWidgets('Kullanım koşulları web sayfasını açar', (tester) async {
+      final launcher = FakeUrlLauncher();
+      final container = ProviderContainer.test(
+        overrides: signedIn(urlLauncher: launcher),
+      );
+      await tester.pumpWidget(
+        UncontrolledProviderScope(container: container, child: const App()),
+      );
+      container.read(routerProvider).go(AppRoutes.settings);
+      await tester.pumpAndSettle();
+      container.read(languageProvider.notifier).language = AppLanguage.turkish;
+      await tester.pumpAndSettle();
+
+      await _tapInSettings(tester, 'Kullanım koşulları');
+
+      expect(launcher.opened, [
+        Uri.parse(
+          'https://www.tutunsoft.com/mobil-arici/terms-of-service.html',
+        ),
+      ]);
+    });
+
     testWidgets('en altta uygulama sürümü yazar', (tester) async {
       await _pumpSettings(tester);
       final version = _inSettings(find.text('Version 1.0.0'));

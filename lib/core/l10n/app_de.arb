@@ -219,6 +219,7 @@
   "settingsAccount": "Konto",
   "settingsSignedInAs": "Angemeldet als {email}",
   "settingsPrivacyPolicy": "Datenschutzerklärung",
+  "settingsTermsOfUse": "Nutzungsbedingungen",
   "settingsVersion": "Version {version}",
   "settingsVersionPatch": "Version {version} · Patch {patch}",
   "settingsSignOut": "Abmelden",

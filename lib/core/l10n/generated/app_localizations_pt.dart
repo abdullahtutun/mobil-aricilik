@@ -845,6 +845,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsPrivacyPolicy => 'Política de privacidade';
 
   @override
+  String get settingsTermsOfUse => 'Termos de uso';
+
+  @override
   String settingsVersion(String version) {
     return 'Versão $version';
   }

@@ -219,6 +219,7 @@
   "settingsAccount": "Cuenta",
   "settingsSignedInAs": "Sesión iniciada como {email}",
   "settingsPrivacyPolicy": "Política de privacidad",
+  "settingsTermsOfUse": "Condiciones de uso",
   "settingsVersion": "Versión {version}",
   "settingsVersionPatch": "Versión {version} · parche {patch}",
   "settingsSignOut": "Cerrar sesión",

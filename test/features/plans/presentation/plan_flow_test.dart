@@ -23,6 +23,7 @@ import '../../../helpers/fake_auth_service.dart';
 import '../../../helpers/fake_organization_service.dart';
 import '../../../helpers/fake_plans.dart';
 import '../../../helpers/fake_team_service.dart';
+import '../../../helpers/fake_url_launcher.dart';
 import '../../../helpers/test_database.dart';
 
 const PlanOffer _yearly = (
@@ -46,6 +47,7 @@ Future<ProviderContainer> _open(
   FakePlanService? plans,
   FakePurchaseService? purchases,
   MembershipRole role = MembershipRole.owner,
+  FakeUrlLauncher? urlLauncher,
 }) async {
   await addMember(db, userId: testUser.id, role: role);
   final container = ProviderContainer.test(
@@ -54,6 +56,7 @@ Future<ProviderContainer> _open(
         db: db,
         plans: plans ?? FakePlanService(status: status),
         purchases: purchases,
+        urlLauncher: urlLauncher,
       ),
       teamServiceProvider.overrideWithValue(FakeTeamService(db: db)),
     ],
@@ -328,6 +331,34 @@ void main() {
         findsOneWidget,
       );
     });
+
+    testWidgets(
+      'Plan ekranı gizlilik politikası ve kullanım koşullarını açar',
+      (tester) async {
+        final db = openTestDatabase();
+        final launcher = FakeUrlLauncher();
+        await _open(
+          tester,
+          db: db,
+          status: freePlanStatus,
+          purchases: FakePurchaseService(available: true, offers: [_yearly]),
+          location: AppRoutes.plan,
+          urlLauncher: launcher,
+        );
+
+        await _tap(tester, find.text('Gizlilik politikası'));
+        await _tap(tester, find.text('Kullanım koşulları'));
+
+        expect(launcher.opened, [
+          Uri.parse(
+            'https://www.tutunsoft.com/mobil-arici/privacy-policy.html',
+          ),
+          Uri.parse(
+            'https://www.tutunsoft.com/mobil-arici/terms-of-service.html',
+          ),
+        ]);
+      },
+    );
 
     testWidgets('sahibi olmayan üye satın alamaz', (tester) async {
       final db = openTestDatabase();

@@ -219,6 +219,7 @@
   "settingsAccount": "Обліковий запис",
   "settingsSignedInAs": "Ви увійшли як {email}",
   "settingsPrivacyPolicy": "Політика конфіденційності",
+  "settingsTermsOfUse": "Умови використання",
   "settingsVersion": "Версія {version}",
   "settingsVersionPatch": "Версія {version} · патч {patch}",
   "settingsSignOut": "Вийти",

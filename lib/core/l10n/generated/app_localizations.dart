@@ -1426,6 +1426,12 @@ abstract class AppLocalizations {
   /// **'Privacy policy'**
   String get settingsPrivacyPolicy;
 
+  /// Settings row and plan screen row that open the terms of use web page.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get settingsTermsOfUse;
+
   /// App version at the bottom of Settings.
   ///
   /// In en, this message translates to:

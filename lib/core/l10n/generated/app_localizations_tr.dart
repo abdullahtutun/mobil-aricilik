@@ -825,6 +825,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsPrivacyPolicy => 'Gizlilik politikası';
 
   @override
+  String get settingsTermsOfUse => 'Kullanım koşulları';
+
+  @override
   String settingsVersion(String version) {
     return 'Sürüm $version';
   }

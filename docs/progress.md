@@ -1386,3 +1386,10 @@ Kullanıcıyla kararlaştırıldı: bu işler en sona bırakıldı.
 - Yayın sırası: dev/prod'a sunucu deploy → Coolify'da `REVENUECAT_WEBHOOK_AUTH` ve inceleme hesabının işletmesiyle `PLANS_ENABLED_ORGS` → sandbox satın alma denemesi → sürüm incelemeye (App Store'da abonelik sürüme bağlı, inceleme notunda test hesabı ve "Ayarlar → Plan") → onaydan sonra `PLANS_ENABLED=true`.
 - Karar (kullanıcı, 2026-12-16): beta sürüyor; prod'da `PLANS_ENABLED` kapalı ve beta notu (Bugün, Ayarlar, Plan) olduğu gibi görünür. Betadan çıkınca `PLANS_ENABLED=true` yapılacak ve aynı anda beta notu kaldırılacak (Shorebird yaması yeter); not planlar açıkken "her şey ücretsiz" demeye devam ettiği için bu ikisi birlikte yapılmalı. İnceleme sırasında demo işletmede Plan ekranında hem beta notu hem satın alma görünüyor.
 - Bilinen: satın alma hâlâ cihazda denenmedi. Bileşen golden testleri (19) yerel Flutter 3.47.7'de önceden olduğu gibi kırık; diğer testler, `flutter analyze` ve `go test ./...` temiz.
+
+### 2026-12-17 — App Store reti: kullanım koşulları (EULA) bağlantısı
+
+- Apple otomatik ret: abonelik satan uygulamanın App Store açıklamasında ve uygulama içinde EULA'ya çalışan link yok. Kullanıcı kendi sözleşmesini App Store Connect'te girdi; uygulama tarafı eklendi.
+- `core/utils/legal_links.dart`: `privacyPolicyUri` ve `termsOfUseUri` (kaynaklar `docs/legal/privacy-policy.html`, `docs/legal/terms-of-service.html`); ayarlardaki yerel tanım kaldırıldı.
+- Ayarlar → Veri'de "Kullanım koşulları" satırı (`settingsTermsOfUse`, 9 dil) gizlilik politikasının altında; Plan ekranının altında ikisi de `ListGroup` ile açılıyor. Testler: ayarlar ve plan ekranı link testleri.
+- **Kullanıcı yapacak:** `terms-of-service.html` şu an `https://www.tutunsoft.com/mobil-arici/terms-of-service.html` adresinde 404; uygulama içi linkin çalışması için sayfayı siteye yükle (privacy-policy.html gibi). App Store açıklamalarına EULA linki de eklenmeli.

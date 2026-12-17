@@ -219,6 +219,7 @@
   "settingsAccount": "Аккаунт",
   "settingsSignedInAs": "Вход выполнен: {email}",
   "settingsPrivacyPolicy": "Политика конфиденциальности",
+  "settingsTermsOfUse": "Условия использования",
   "settingsVersion": "Версия {version}",
   "settingsVersionPatch": "Версия {version} · патч {patch}",
   "settingsSignOut": "Выйти",

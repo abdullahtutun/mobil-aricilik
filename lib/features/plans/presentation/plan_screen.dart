@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobil_arici/core/design_system/design_system.dart';
 import 'package:mobil_arici/core/l10n/generated/app_localizations.dart';
+import 'package:mobil_arici/core/services/url_launcher_service_provider.dart';
 import 'package:mobil_arici/core/utils/app_format.dart';
+import 'package:mobil_arici/core/utils/legal_links.dart';
 import 'package:mobil_arici/features/organization/domain/membership_role.dart';
 import 'package:mobil_arici/features/organization/presentation/organization_providers.dart';
 import 'package:mobil_arici/features/plans/data/purchase_service.dart';
@@ -101,6 +103,33 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
               ),
             ],
           ],
+          SizedBox(height: spacing.xl),
+          // Abonelik satışı burada: Apple gizlilik politikası ve kullanım
+          // koşulları linklerini uygulama içinde burada da istiyor.
+          ListGroup(
+            children: [
+              ListRow(
+                title: l10n.settingsPrivacyPolicy,
+                trailing: Icon(
+                  Icons.open_in_new_rounded,
+                  color: context.colors.textSecondary,
+                ),
+                onTap: () => unawaited(
+                  ref.read(urlLauncherServiceProvider).open(privacyPolicyUri),
+                ),
+              ),
+              ListRow(
+                title: l10n.settingsTermsOfUse,
+                trailing: Icon(
+                  Icons.open_in_new_rounded,
+                  color: context.colors.textSecondary,
+                ),
+                onTap: () => unawaited(
+                  ref.read(urlLauncherServiceProvider).open(termsOfUseUri),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

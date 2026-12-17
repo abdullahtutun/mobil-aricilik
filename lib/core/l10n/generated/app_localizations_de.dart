@@ -847,6 +847,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsPrivacyPolicy => 'Datenschutzerklärung';
 
   @override
+  String get settingsTermsOfUse => 'Nutzungsbedingungen';
+
+  @override
   String settingsVersion(String version) {
     return 'Version $version';
   }

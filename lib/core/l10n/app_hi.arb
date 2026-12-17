@@ -219,6 +219,7 @@
   "settingsAccount": "खाता",
   "settingsSignedInAs": "{email} से साइन इन",
   "settingsPrivacyPolicy": "गोपनीयता नीति",
+  "settingsTermsOfUse": "उपयोग की शर्तें",
   "settingsVersion": "संस्करण {version}",
   "settingsVersionPatch": "संस्करण {version} · पैच {patch}",
   "settingsSignOut": "साइन आउट",

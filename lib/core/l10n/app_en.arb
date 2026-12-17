@@ -666,6 +666,10 @@
   "@settingsPrivacyPolicy": {
     "description": "Settings row that opens the privacy policy web page."
   },
+  "settingsTermsOfUse": "Terms of use",
+  "@settingsTermsOfUse": {
+    "description": "Settings row and plan screen row that open the terms of use web page."
+  },
   "settingsVersion": "Version {version}",
   "@settingsVersion": {
     "description": "App version at the bottom of Settings.",
