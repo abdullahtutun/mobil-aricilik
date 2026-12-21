@@ -2213,5 +2213,12 @@
   "voiceAnswerNoTasks": "امروز کار بازی نداری",
   "voiceAnswerTasks": "{count, plural, =1{امروز ۱ کار داری} other{امروز {count} کار داری}}",
   "voiceExampleTreat": "«کندوی ۱۲ را درمان کردم»",
-  "voiceExampleQuestion": "«آخرین بار کی کندوی ۱۲ بازدید شد؟»"
+  "voiceExampleQuestion": "«آخرین بار کی کندوی ۱۲ بازدید شد؟»",
+  "voiceUnderstoodHint": "کلمات پررنگ را فهمیدم",
+  "voiceTipsTitle": "چطور با من صحبت کنی",
+  "voiceTipHive": "شماره کندو را بگو: «کندوی ۱۲…»",
+  "voiceTipMany": "چند کار را با «بعد هم» جدا کن",
+  "voiceTipCorrect": "اگر اشتباه فهمیدم بگو «نه، ۸ قاب»",
+  "voiceTipHeadset": "دکمه هدست یا نگه‌داشتن دکمه افزایش صدا مرا باز می‌کند",
+  "voiceTipsDismiss": "فهمیدم"
 }

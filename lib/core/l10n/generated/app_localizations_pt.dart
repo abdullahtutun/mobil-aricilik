@@ -8470,4 +8470,26 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get voiceExampleQuestion => '“Quando a colmeia 12 foi inspecionada?”';
+
+  @override
+  String get voiceUnderstoodHint => 'Entendi as palavras em negrito';
+
+  @override
+  String get voiceTipsTitle => 'Como falar comigo';
+
+  @override
+  String get voiceTipHive => 'Diga o número da colmeia: “colmeia 12…”';
+
+  @override
+  String get voiceTipMany => 'Separe várias tarefas com “e depois”';
+
+  @override
+  String get voiceTipCorrect => 'Se eu errar, diga “não, 8 quadros”';
+
+  @override
+  String get voiceTipHeadset =>
+      'O botão do fone ou segurar aumentar volume me abre';
+
+  @override
+  String get voiceTipsDismiss => 'Entendi';
 }

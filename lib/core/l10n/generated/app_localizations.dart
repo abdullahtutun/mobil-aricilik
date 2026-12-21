@@ -13402,6 +13402,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'“When was hive 12 last inspected?”'**
   String get voiceExampleQuestion;
+
+  /// No description provided for @voiceUnderstoodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'I understood the words in bold'**
+  String get voiceUnderstoodHint;
+
+  /// No description provided for @voiceTipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to talk to me'**
+  String get voiceTipsTitle;
+
+  /// No description provided for @voiceTipHive.
+  ///
+  /// In en, this message translates to:
+  /// **'Say the hive number: “hive 12…”'**
+  String get voiceTipHive;
+
+  /// No description provided for @voiceTipMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate several jobs with “and then”'**
+  String get voiceTipMany;
+
+  /// No description provided for @voiceTipCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'If I get it wrong, say “no, 8 frames”'**
+  String get voiceTipCorrect;
+
+  /// No description provided for @voiceTipHeadset.
+  ///
+  /// In en, this message translates to:
+  /// **'The headset button or a long press on volume up opens me'**
+  String get voiceTipHeadset;
+
+  /// No description provided for @voiceTipsDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get voiceTipsDismiss;
 }
 
 class _AppLocalizationsDelegate

@@ -657,4 +657,28 @@ void main() {
       expect(find.byType(VoiceAssistantSheet), findsNothing);
     });
   });
+
+  group('Sunum', () {
+    testWidgets('ipuçları ilk açılışta; "Anladım" sonrası çıkmaz', (
+      tester,
+    ) async {
+      await open(tester, AppRoutes.today, language: AppLanguage.turkish);
+      await tap(tester, find.byTooltip('Sesli asistan'));
+      expect(find.text('Nasıl konuşulur'), findsOneWidget);
+      await tap(tester, find.text('Anladım'));
+      expect(find.text('Nasıl konuşulur'), findsNothing);
+      expect(
+        await LocalSettingsRepository(db)
+            .readValue(LocalSettingsRepository.voiceTipsSeenKey),
+        'true',
+      );
+    });
+
+    testWidgets('anlaşılan sözcükler vurgulanır', (tester) async {
+      await open(tester, AppRoutes.today, language: AppLanguage.turkish);
+      await tap(tester, find.byTooltip('Sesli asistan'));
+      await say(tester, '101 numarada ana gördüm');
+      expect(find.text('Koyu yazılan sözcükleri anladım'), findsOneWidget);
+    });
+  });
 }

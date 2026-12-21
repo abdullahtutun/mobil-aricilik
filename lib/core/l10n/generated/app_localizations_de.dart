@@ -8482,4 +8482,26 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get voiceExampleQuestion =>
       '“Wann wurde Volk 12 zuletzt durchgesehen?”';
+
+  @override
+  String get voiceUnderstoodHint => 'Fett gedruckte Wörter habe ich verstanden';
+
+  @override
+  String get voiceTipsTitle => 'So sprichst du mit mir';
+
+  @override
+  String get voiceTipHive => 'Nenne die Volksnummer: “Volk 12…”';
+
+  @override
+  String get voiceTipMany => 'Trenne mehrere Aufgaben mit “und dann”';
+
+  @override
+  String get voiceTipCorrect => 'Wenn ich mich irre, sag “nein, 8 Waben”';
+
+  @override
+  String get voiceTipHeadset =>
+      'Die Headset-Taste oder langes Drücken von Lauter öffnet mich';
+
+  @override
+  String get voiceTipsDismiss => 'Verstanden';
 }

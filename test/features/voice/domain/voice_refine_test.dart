@@ -278,4 +278,23 @@ void main() {
       expect(command.hiveNumber, '9');
     });
   });
+
+  group('anlaşılan sözcükler', () {
+    test('komuta girenler işaretli; düzeltme sözü ve dolgu değil', () {
+      final words = voiceUnderstoodWords(
+        'hayır 12 numarada ana gördüm galiba',
+        tr,
+        today: today,
+      );
+      expect(
+        [
+          for (final w in words)
+            if (w.understood) w.word,
+        ],
+        containsAll(<String>['12', 'numarada', 'ana']),
+      );
+      expect(words.first, (word: 'hayır', understood: false));
+      expect(words.last.understood, isFalse);
+    });
+  });
 }

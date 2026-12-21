@@ -2213,5 +2213,12 @@
   "voiceAnswerNoTasks": "Você não tem tarefas para hoje",
   "voiceAnswerTasks": "{count, plural, =1{Hoje você tem 1 tarefa} other{Hoje você tem {count} tarefas}}",
   "voiceExampleTreat": "“Tratei a colmeia 12”",
-  "voiceExampleQuestion": "“Quando a colmeia 12 foi inspecionada?”"
+  "voiceExampleQuestion": "“Quando a colmeia 12 foi inspecionada?”",
+  "voiceUnderstoodHint": "Entendi as palavras em negrito",
+  "voiceTipsTitle": "Como falar comigo",
+  "voiceTipHive": "Diga o número da colmeia: “colmeia 12…”",
+  "voiceTipMany": "Separe várias tarefas com “e depois”",
+  "voiceTipCorrect": "Se eu errar, diga “não, 8 quadros”",
+  "voiceTipHeadset": "O botão do fone ou segurar aumentar volume me abre",
+  "voiceTipsDismiss": "Entendi"
 }

@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mobil_arici/core/db/local_settings_provider.dart';
 import 'package:mobil_arici/core/design_system/design_system.dart';
 import 'package:mobil_arici/core/l10n/generated/app_localizations.dart';
 import 'package:mobil_arici/core/region/region_provider.dart';
@@ -13,6 +15,7 @@ import 'package:mobil_arici/features/feeding/presentation/widgets/feeding_labels
 import 'package:mobil_arici/features/tasks/presentation/widgets/task_labels.dart';
 import 'package:mobil_arici/features/voice/domain/voice_command.dart';
 import 'package:mobil_arici/features/voice/domain/voice_grammar.dart';
+import 'package:mobil_arici/features/voice/domain/voice_parser.dart';
 import 'package:mobil_arici/features/voice/domain/voice_rules.dart';
 import 'package:mobil_arici/features/voice/presentation/voice_assistant_controller.dart';
 import 'package:mobil_arici/features/voice/presentation/voice_listen_controller.dart';
@@ -411,9 +414,56 @@ class _Listening extends StatelessWidget {
         ],
         if (message != null) ...[SizedBox(height: spacing.lg), message],
         SizedBox(height: spacing.xl),
+        const _Tips(),
         const _Examples(),
         SizedBox(height: spacing.lg),
       ],
+    );
+  }
+}
+
+/// İlk açılışta nasıl konuşulacağı; "Anladım" denince bir daha çıkmaz.
+class _Tips extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(voiceTipsSeenProvider).value != false) {
+      return const SizedBox.shrink();
+    }
+    final l10n = AppLocalizations.of(context);
+    final spacing = context.spacing;
+    final style = context.typography.bodySmall;
+    return Padding(
+      padding: EdgeInsetsDirectional.only(bottom: spacing.md),
+      child: NoteCard(
+        icon: Icons.tips_and_updates_outlined,
+        title: l10n.voiceTipsTitle,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final tip in [
+              l10n.voiceTipHive,
+              l10n.voiceTipMany,
+              l10n.voiceTipCorrect,
+              l10n.voiceTipHeadset,
+            ])
+              Padding(
+                padding: EdgeInsetsDirectional.only(top: spacing.xs),
+                child: Text(tip, style: style),
+              ),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton(
+                onPressed: () => ref
+                    .read(localSettingsRepositoryProvider)
+                    .setVoiceTipsSeen(),
+                child: Text(l10n.voiceTipsDismiss),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -492,17 +542,12 @@ class _Result extends ConsumerWidget {
       children: [
         SectionLabel(l10n.voiceHeardTitle),
         SizedBox(height: spacing.xs),
-        for (final said in [result.transcript, ...result.corrections])
-          Padding(
-            padding: EdgeInsetsDirectional.only(top: spacing.xs),
-            child: Text(
-              said,
-              style: context.typography.body.copyWith(
-                color: context.colors.textSecondary,
-                fontStyle: FontStyle.italic,
-              ),
-            ),
-          ),
+        if (_understood(context) case final words?) ...[
+          SizedBox(height: spacing.xs),
+          _HeardWords(words),
+        ] else
+          _said(context, result.transcript),
+        for (final said in result.corrections) _said(context, said),
         if (listening case VoiceListening(:final text)) ...[
           SizedBox(height: spacing.sm),
           _ListeningLine(text: text),
@@ -621,6 +666,38 @@ class _Result extends ConsumerWidget {
         gap,
       ],
     );
+  }
+
+  /// Duyulan cümle (ya da düzeltme), soluk ve eğik.
+  Widget _said(BuildContext context, String text) => Padding(
+    padding: EdgeInsetsDirectional.only(top: context.spacing.xs),
+    child: Text(
+      text,
+      style: context.typography.body.copyWith(
+        color: context.colors.textSecondary,
+        fontStyle: FontStyle.italic,
+      ),
+    ),
+  );
+
+  /// İlk cümlenin sözcükleri ve anlaşılanlar; telefon anladıysa. İnternetle
+  /// anlaşılan ya da hiç anlaşılmayan cümlede null.
+  List<VoiceWord>? _understood(BuildContext context) {
+    final grammar = VoiceGrammar.forLanguage(
+      Localizations.localeOf(context).languageCode,
+    );
+    if (grammar == null ||
+        result.online ||
+        result.command is UnknownVoiceCommand) {
+      return null;
+    }
+    final now = clock.now();
+    final words = voiceUnderstoodWords(
+      result.transcript,
+      grammar,
+      today: DateTime(now.year, now.month, now.day),
+    );
+    return words.any((w) => w.understood) ? words : null;
   }
 
   /// Komutun anlaşılan alanları.
@@ -747,6 +824,48 @@ class _CommandHeader extends StatelessWidget {
                   ),
                 ),
             ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Duyulan cümle: anlaşılan sözcükler koyu ve vurgulu, diğerleri soluk;
+/// altında ne anlama geldiği.
+class _HeardWords extends StatelessWidget {
+  const new(this.words);
+
+  final List<VoiceWord> words;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
+    final base = context.typography.body;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text.rich(
+          TextSpan(
+            children: [
+              for (final (i, word) in words.indexed)
+                TextSpan(
+                  text: i == 0 ? word.word : ' ${word.word}',
+                  style: word.understood
+                      ? base.copyWith(
+                          color: colors.primary,
+                          fontWeight: FontWeight.w700,
+                        )
+                      : base.copyWith(color: colors.textSecondary),
+                ),
+            ],
+          ),
+        ),
+        Text(
+          l10n.voiceUnderstoodHint,
+          style: context.typography.bodySmall.copyWith(
+            color: colors.textSecondary,
           ),
         ),
       ],

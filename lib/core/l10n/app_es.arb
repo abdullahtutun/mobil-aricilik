@@ -2213,5 +2213,12 @@
   "voiceAnswerNoTasks": "No tienes tareas pendientes hoy",
   "voiceAnswerTasks": "{count, plural, =1{Hoy tienes 1 tarea} other{Hoy tienes {count} tareas}}",
   "voiceExampleTreat": "“Traté la colmena 12”",
-  "voiceExampleQuestion": "“¿Cuándo se inspeccionó la colmena 12?”"
+  "voiceExampleQuestion": "“¿Cuándo se inspeccionó la colmena 12?”",
+  "voiceUnderstoodHint": "Entendí las palabras en negrita",
+  "voiceTipsTitle": "Cómo hablarme",
+  "voiceTipHive": "Di el número de colmena: “colmena 12…”",
+  "voiceTipMany": "Separa varias tareas con “y luego”",
+  "voiceTipCorrect": "Si me equivoco, di “no, 8 cuadros”",
+  "voiceTipHeadset": "El botón del auricular o mantener subir volumen me abre",
+  "voiceTipsDismiss": "Entendido"
 }

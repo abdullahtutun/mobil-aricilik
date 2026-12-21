@@ -2213,5 +2213,12 @@
   "voiceAnswerNoTasks": "Heute stehen keine Aufgaben an",
   "voiceAnswerTasks": "{count, plural, =1{Heute steht 1 Aufgabe an} other{Heute stehen {count} Aufgaben an}}",
   "voiceExampleTreat": "“Volk 12 behandelt”",
-  "voiceExampleQuestion": "“Wann wurde Volk 12 zuletzt durchgesehen?”"
+  "voiceExampleQuestion": "“Wann wurde Volk 12 zuletzt durchgesehen?”",
+  "voiceUnderstoodHint": "Fett gedruckte Wörter habe ich verstanden",
+  "voiceTipsTitle": "So sprichst du mit mir",
+  "voiceTipHive": "Nenne die Volksnummer: “Volk 12…”",
+  "voiceTipMany": "Trenne mehrere Aufgaben mit “und dann”",
+  "voiceTipCorrect": "Wenn ich mich irre, sag “nein, 8 Waben”",
+  "voiceTipHeadset": "Die Headset-Taste oder langes Drücken von Lauter öffnet mich",
+  "voiceTipsDismiss": "Verstanden"
 }

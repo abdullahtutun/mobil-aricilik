@@ -2213,5 +2213,12 @@
   "voiceAnswerNoTasks": "На сегодня открытых дел нет",
   "voiceAnswerTasks": "{count, plural, one{Сегодня {count} дело} few{Сегодня {count} дела} many{Сегодня {count} дел} other{Сегодня {count} дела}}",
   "voiceExampleTreat": "“Обработал улей 12”",
-  "voiceExampleQuestion": "“Когда последний раз осматривали улей 12?”"
+  "voiceExampleQuestion": "“Когда последний раз осматривали улей 12?”",
+  "voiceUnderstoodHint": "Слова жирным шрифтом я понял",
+  "voiceTipsTitle": "Как со мной говорить",
+  "voiceTipHive": "Назови номер улья: «улей 12…»",
+  "voiceTipMany": "Разделяй несколько дел словами «а потом»",
+  "voiceTipCorrect": "Если я ошибся, скажи «нет, 8 рамок»",
+  "voiceTipHeadset": "Кнопка гарнитуры или долгое нажатие «громче» открывает меня",
+  "voiceTipsDismiss": "Понятно"
 }

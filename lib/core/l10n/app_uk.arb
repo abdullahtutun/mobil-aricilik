@@ -2213,5 +2213,12 @@
   "voiceAnswerNoTasks": "На сьогодні відкритих справ немає",
   "voiceAnswerTasks": "{count, plural, one{Сьогодні {count} справа} few{Сьогодні {count} справи} many{Сьогодні {count} справ} other{Сьогодні {count} справи}}",
   "voiceExampleTreat": "“Обробив вулик 12”",
-  "voiceExampleQuestion": "“Коли востаннє оглядали вулик 12?”"
+  "voiceExampleQuestion": "“Коли востаннє оглядали вулик 12?”",
+  "voiceUnderstoodHint": "Слова жирним шрифтом я зрозумів",
+  "voiceTipsTitle": "Як зі мною говорити",
+  "voiceTipHive": "Назви номер вулика: «вулик 12…»",
+  "voiceTipMany": "Розділяй кілька справ словами «а потім»",
+  "voiceTipCorrect": "Якщо я помилився, скажи «ні, 8 рамок»",
+  "voiceTipHeadset": "Кнопка гарнітури або довге натискання «гучніше» відкриває мене",
+  "voiceTipsDismiss": "Зрозуміло"
 }

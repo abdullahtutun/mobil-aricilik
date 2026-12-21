@@ -8660,4 +8660,26 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get voiceExampleQuestion => '“Коли востаннє оглядали вулик 12?”';
+
+  @override
+  String get voiceUnderstoodHint => 'Слова жирним шрифтом я зрозумів';
+
+  @override
+  String get voiceTipsTitle => 'Як зі мною говорити';
+
+  @override
+  String get voiceTipHive => 'Назви номер вулика: «вулик 12…»';
+
+  @override
+  String get voiceTipMany => 'Розділяй кілька справ словами «а потім»';
+
+  @override
+  String get voiceTipCorrect => 'Якщо я помилився, скажи «ні, 8 рамок»';
+
+  @override
+  String get voiceTipHeadset =>
+      'Кнопка гарнітури або довге натискання «гучніше» відкриває мене';
+
+  @override
+  String get voiceTipsDismiss => 'Зрозуміло';
 }

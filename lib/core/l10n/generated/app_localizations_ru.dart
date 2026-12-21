@@ -8655,4 +8655,26 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get voiceExampleQuestion =>
       '“Когда последний раз осматривали улей 12?”';
+
+  @override
+  String get voiceUnderstoodHint => 'Слова жирным шрифтом я понял';
+
+  @override
+  String get voiceTipsTitle => 'Как со мной говорить';
+
+  @override
+  String get voiceTipHive => 'Назови номер улья: «улей 12…»';
+
+  @override
+  String get voiceTipMany => 'Разделяй несколько дел словами «а потом»';
+
+  @override
+  String get voiceTipCorrect => 'Если я ошибся, скажи «нет, 8 рамок»';
+
+  @override
+  String get voiceTipHeadset =>
+      'Кнопка гарнитуры или долгое нажатие «громче» открывает меня';
+
+  @override
+  String get voiceTipsDismiss => 'Понятно';
 }

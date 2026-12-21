@@ -2258,5 +2258,12 @@
   "voiceAnswerNoTasks": "Bugün için açık işin yok",
   "voiceAnswerTasks": "{count, plural, =1{Bugün 1 işin var} other{Bugün {count} işin var}}",
   "voiceExampleTreat": "“12'ye ilaç verdim”",
-  "voiceExampleQuestion": "“12 en son ne zaman muayene edildi?”"
+  "voiceExampleQuestion": "“12 en son ne zaman muayene edildi?”",
+  "voiceUnderstoodHint": "Koyu yazılan sözcükleri anladım",
+  "voiceTipsTitle": "Nasıl konuşulur",
+  "voiceTipHive": "Kovan numarasını söyle: “12 numara…”",
+  "voiceTipMany": "Birden çok işi “bir de” ile ayır",
+  "voiceTipCorrect": "Yanlış anlarsam “hayır, 8 çerçeve” de",
+  "voiceTipHeadset": "Kulaklık düğmesi ya da ses tuşuna uzun basmak beni açar",
+  "voiceTipsDismiss": "Anladım"
 }

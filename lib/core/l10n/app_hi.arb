@@ -2213,5 +2213,12 @@
   "voiceAnswerNoTasks": "आज कोई खुला काम नहीं है",
   "voiceAnswerTasks": "{count, plural, =1{आज 1 काम है} other{आज {count} काम हैं}}",
   "voiceExampleTreat": "“छत्ता 12 का उपचार किया”",
-  "voiceExampleQuestion": "“छत्ता 12 का निरीक्षण कब हुआ था?”"
+  "voiceExampleQuestion": "“छत्ता 12 का निरीक्षण कब हुआ था?”",
+  "voiceUnderstoodHint": "मोटे अक्षरों वाले शब्द मैंने समझे",
+  "voiceTipsTitle": "मुझसे कैसे बात करें",
+  "voiceTipHive": "छत्ते का नंबर बोलें: “छत्ता 12…”",
+  "voiceTipMany": "कई काम “और फिर” से अलग करें",
+  "voiceTipCorrect": "गलत समझूँ तो कहें “नहीं, 8 फ्रेम”",
+  "voiceTipHeadset": "हेडसेट बटन या वॉल्यूम-अप देर तक दबाने से मैं खुलता हूँ",
+  "voiceTipsDismiss": "समझ गया"
 }

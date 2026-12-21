@@ -8172,4 +8172,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get voiceExampleQuestion => '“12 en son ne zaman muayene edildi?”';
+
+  @override
+  String get voiceUnderstoodHint => 'Koyu yazılan sözcükleri anladım';
+
+  @override
+  String get voiceTipsTitle => 'Nasıl konuşulur';
+
+  @override
+  String get voiceTipHive => 'Kovan numarasını söyle: “12 numara…”';
+
+  @override
+  String get voiceTipMany => 'Birden çok işi “bir de” ile ayır';
+
+  @override
+  String get voiceTipCorrect => 'Yanlış anlarsam “hayır, 8 çerçeve” de';
+
+  @override
+  String get voiceTipHeadset =>
+      'Kulaklık düğmesi ya da ses tuşuna uzun basmak beni açar';
+
+  @override
+  String get voiceTipsDismiss => 'Anladım';
 }

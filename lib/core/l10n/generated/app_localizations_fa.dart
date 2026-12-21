@@ -8393,4 +8393,26 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get voiceExampleQuestion => '«آخرین بار کی کندوی ۱۲ بازدید شد؟»';
+
+  @override
+  String get voiceUnderstoodHint => 'کلمات پررنگ را فهمیدم';
+
+  @override
+  String get voiceTipsTitle => 'چطور با من صحبت کنی';
+
+  @override
+  String get voiceTipHive => 'شماره کندو را بگو: «کندوی ۱۲…»';
+
+  @override
+  String get voiceTipMany => 'چند کار را با «بعد هم» جدا کن';
+
+  @override
+  String get voiceTipCorrect => 'اگر اشتباه فهمیدم بگو «نه، ۸ قاب»';
+
+  @override
+  String get voiceTipHeadset =>
+      'دکمه هدست یا نگه‌داشتن دکمه افزایش صدا مرا باز می‌کند';
+
+  @override
+  String get voiceTipsDismiss => 'فهمیدم';
 }

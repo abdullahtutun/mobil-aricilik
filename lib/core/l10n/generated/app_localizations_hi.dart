@@ -8414,4 +8414,26 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get voiceExampleQuestion => '“छत्ता 12 का निरीक्षण कब हुआ था?”';
+
+  @override
+  String get voiceUnderstoodHint => 'मोटे अक्षरों वाले शब्द मैंने समझे';
+
+  @override
+  String get voiceTipsTitle => 'मुझसे कैसे बात करें';
+
+  @override
+  String get voiceTipHive => 'छत्ते का नंबर बोलें: “छत्ता 12…”';
+
+  @override
+  String get voiceTipMany => 'कई काम “और फिर” से अलग करें';
+
+  @override
+  String get voiceTipCorrect => 'गलत समझूँ तो कहें “नहीं, 8 फ्रेम”';
+
+  @override
+  String get voiceTipHeadset =>
+      'हेडसेट बटन या वॉल्यूम-अप देर तक दबाने से मैं खुलता हूँ';
+
+  @override
+  String get voiceTipsDismiss => 'समझ गया';
 }

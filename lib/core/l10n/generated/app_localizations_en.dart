@@ -8420,4 +8420,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voiceExampleQuestion => '“When was hive 12 last inspected?”';
+
+  @override
+  String get voiceUnderstoodHint => 'I understood the words in bold';
+
+  @override
+  String get voiceTipsTitle => 'How to talk to me';
+
+  @override
+  String get voiceTipHive => 'Say the hive number: “hive 12…”';
+
+  @override
+  String get voiceTipMany => 'Separate several jobs with “and then”';
+
+  @override
+  String get voiceTipCorrect => 'If I get it wrong, say “no, 8 frames”';
+
+  @override
+  String get voiceTipHeadset =>
+      'The headset button or a long press on volume up opens me';
+
+  @override
+  String get voiceTipsDismiss => 'Got it';
 }

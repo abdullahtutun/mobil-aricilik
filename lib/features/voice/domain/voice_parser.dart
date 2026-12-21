@@ -16,9 +16,51 @@ VoiceCommand parseVoiceCommand(
   String text,
   VoiceGrammar grammar, {
   required DateTime today,
+}) => _parse(text, grammar, today, null);
+
+/// Söylenen cümlenin sözcükleri ve hangilerinin komuta girdiği; ekranda
+/// anlaşılan sözcükler vurgulanır. Düzeltme sözleri ("hayır") anlaşılan
+/// sayılmaz. Sayı sözcükleri rakamla gelir ("yedi" → "7").
+List<VoiceWord> voiceUnderstoodWords(
+  String text,
+  VoiceGrammar grammar, {
+  required DateTime today,
 }) {
+  final trace = _Trace();
+  _parse(text, grammar, today, trace);
+  return [
+    for (final (i, token) in trace.tokens.indexed)
+      (word: token.word, understood: token.consumed && !trace.skipped(i)),
+  ];
+}
+
+typedef VoiceWord = ({String word, bool understood});
+
+/// Ayrıştırmanın kullandığı sözcükler ve baştaki düzeltme sözleri.
+class _Trace {
+  List<VoiceToken> tokens = const [];
+  Set<int> _skipped = const {};
+
+  bool skipped(int index) => _skipped.contains(index);
+
+  void record(List<VoiceToken> tokens) {
+    this.tokens = tokens;
+    _skipped = {
+      for (final (i, token) in tokens.indexed)
+        if (token.consumed) i,
+    };
+  }
+}
+
+VoiceCommand _parse(
+  String text,
+  VoiceGrammar grammar,
+  DateTime today,
+  _Trace? trace,
+) {
   final tokens = grammar.tokenize(text);
   _skipCorrections(tokens, grammar);
+  trace?.record(tokens);
   if (tokens.every((t) => t.consumed)) return const UnknownVoiceCommand();
 
   // Soru önce: "bugün ne işim var" görev değil, "12 en son ne zaman
@@ -93,6 +135,7 @@ VoiceCommand parseVoiceCommand(
       inspection.values.actions.single == InspectionAction.fed) {
     final fresh = grammar.tokenize(text);
     _skipCorrections(fresh, grammar);
+    trace?.record(fresh);
     return _feeding(
       fresh,
       grammar,

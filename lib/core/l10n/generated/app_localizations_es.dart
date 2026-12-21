@@ -8475,4 +8475,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get voiceExampleQuestion => '“¿Cuándo se inspeccionó la colmena 12?”';
+
+  @override
+  String get voiceUnderstoodHint => 'Entendí las palabras en negrita';
+
+  @override
+  String get voiceTipsTitle => 'Cómo hablarme';
+
+  @override
+  String get voiceTipHive => 'Di el número de colmena: “colmena 12…”';
+
+  @override
+  String get voiceTipMany => 'Separa varias tareas con “y luego”';
+
+  @override
+  String get voiceTipCorrect => 'Si me equivoco, di “no, 8 cuadros”';
+
+  @override
+  String get voiceTipHeadset =>
+      'El botón del auricular o mantener subir volumen me abre';
+
+  @override
+  String get voiceTipsDismiss => 'Entendido';
 }

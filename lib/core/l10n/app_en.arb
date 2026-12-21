@@ -8017,5 +8017,12 @@
     }
   },
   "voiceExampleTreat": "“Treated hive 12”",
-  "voiceExampleQuestion": "“When was hive 12 last inspected?”"
+  "voiceExampleQuestion": "“When was hive 12 last inspected?”",
+  "voiceUnderstoodHint": "I understood the words in bold",
+  "voiceTipsTitle": "How to talk to me",
+  "voiceTipHive": "Say the hive number: “hive 12…”",
+  "voiceTipMany": "Separate several jobs with “and then”",
+  "voiceTipCorrect": "If I get it wrong, say “no, 8 frames”",
+  "voiceTipHeadset": "The headset button or a long press on volume up opens me",
+  "voiceTipsDismiss": "Got it"
 }
