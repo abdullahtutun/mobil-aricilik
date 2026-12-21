@@ -8337,4 +8337,43 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get inspectionVoiceNothing =>
       'Ich habe keine Durchsichtsfelder gehört. Zum Beispiel: „Königin gesehen, 7 Waben mit Bienen, ruhig“.';
+
+  @override
+  String get voiceAskHive => 'Welches Volk? Sag die Nummer.';
+
+  @override
+  String get voiceAskApiary => 'Welcher Bienenstand? Sag den Namen.';
+
+  @override
+  String get voiceAskAgain => 'Das habe ich nicht verstanden. Noch einmal?';
+
+  @override
+  String get voiceCorrect => 'Korrigieren';
+
+  @override
+  String get voiceAnswer => 'Antworten';
+
+  @override
+  String get voiceStartOver => 'Neu beginnen';
+
+  @override
+  String get voiceCorrectionHint =>
+      'Falls etwas falsch ist, tippe auf Korrigieren und sag z. B. „nein, 8 Waben“.';
+
+  @override
+  String get voiceHandsFree => 'Freihändig';
+
+  @override
+  String get voiceHandsFreeHint =>
+      'Hört bei jedem Volk von selbst zu. „Weiter“ speichert, „Stopp“ beendet.';
+
+  @override
+  String get voiceHandsFreeStopped => 'Freihändig ist aus.';
+
+  @override
+  String get voiceHotkey => 'Sprachbefehl per Taste';
+
+  @override
+  String get voiceHotkeyHint =>
+      'Hört zu, wenn du die Headset-Taste drückst oder Lauter gedrückt hältst.';
 }

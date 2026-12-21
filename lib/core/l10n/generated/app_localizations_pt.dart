@@ -8326,4 +8326,43 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get inspectionVoiceNothing =>
       'Não ouvi campos de inspeção. Por exemplo: “vi a rainha, 7 quadros de abelhas, calma”.';
+
+  @override
+  String get voiceAskHive => 'Qual colmeia? Diga o número.';
+
+  @override
+  String get voiceAskApiary => 'Qual apiário? Diga o nome.';
+
+  @override
+  String get voiceAskAgain => 'Não entendi. Pode repetir?';
+
+  @override
+  String get voiceCorrect => 'Corrigir';
+
+  @override
+  String get voiceAnswer => 'Responder';
+
+  @override
+  String get voiceStartOver => 'Recomeçar';
+
+  @override
+  String get voiceCorrectionHint =>
+      'Se algo estiver errado, toque em Corrigir e diga, por exemplo: “não, 8 quadros”.';
+
+  @override
+  String get voiceHandsFree => 'Mãos livres';
+
+  @override
+  String get voiceHandsFreeHint =>
+      'Ouve sozinho em cada colmeia. Diga “próxima” para salvar e seguir, “pare” para desligar.';
+
+  @override
+  String get voiceHandsFreeStopped => 'Mãos livres desligado.';
+
+  @override
+  String get voiceHotkey => 'Comando de voz pelo botão';
+
+  @override
+  String get voiceHotkeyHint =>
+      'Ouve ao apertar o botão do fone ou segurar aumentar volume.';
 }

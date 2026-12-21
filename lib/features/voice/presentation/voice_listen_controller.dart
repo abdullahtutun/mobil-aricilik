@@ -100,10 +100,11 @@ class VoiceListenController extends _$VoiceListenController {
   /// Dinlemeyi bırakır ve başa döner.
   Future<void> cancel() async {
     final listening = _listening;
+    final recognizer = ref.read(speechRecognizerProvider);
     _listening = null;
     state = const VoiceIdle();
     await listening?.cancel();
-    await ref.read(speechRecognizerProvider).cancel();
+    await recognizer.cancel();
   }
 
   /// Sonucu ekran işledi; başa döner.

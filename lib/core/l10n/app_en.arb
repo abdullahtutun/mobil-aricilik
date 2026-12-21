@@ -7882,5 +7882,53 @@
     }
   },
   "inspectionVoiceSuperBlocked": "The hive is in a withdrawal period; the super wasn't added by voice. If needed, add it under actions with a reason.",
-  "inspectionVoiceNothing": "I didn't hear any inspection fields. For example: “saw the queen, 7 frames of bees, calm”."
+  "inspectionVoiceNothing": "I didn't hear any inspection fields. For example: “saw the queen, 7 frames of bees, calm”.",
+  "voiceAskHive": "Which hive? Say its number.",
+  "@voiceAskHive": {
+    "description": "Assistant asks (spoken and shown) which hive the command is for."
+  },
+  "voiceAskApiary": "Which apiary? Say its name.",
+  "@voiceAskApiary": {
+    "description": "Assistant asks which apiary the new hive goes to."
+  },
+  "voiceAskAgain": "I didn't get that. Could you say it again?",
+  "@voiceAskAgain": {
+    "description": "Spoken when the assistant could not understand and listens again."
+  },
+  "voiceCorrect": "Correct",
+  "@voiceCorrect": {
+    "description": "Mic button on the assistant result: speak a correction or addition."
+  },
+  "voiceAnswer": "Answer",
+  "@voiceAnswer": {
+    "description": "Mic button when the assistant needs a missing detail (hive, apiary)."
+  },
+  "voiceStartOver": "Start over",
+  "@voiceStartOver": {
+    "description": "Tooltip: discard the understood command and listen from scratch."
+  },
+  "voiceCorrectionHint": "If something's wrong, tap Correct and say: “no, 8 frames”, “clear the queen”, “hive 12”.",
+  "@voiceCorrectionHint": {
+    "description": "Hint under the assistant result on how to correct by voice."
+  },
+  "voiceHandsFree": "Hands-free",
+  "@voiceHandsFree": {
+    "description": "Tour switch: listen automatically on every hive."
+  },
+  "voiceHandsFreeHint": "Listens on every hive by itself. Say “next” to save and move on, “stop” to turn it off.",
+  "@voiceHandsFreeHint": {
+    "description": "Explains hands-free tour mode."
+  },
+  "voiceHandsFreeStopped": "Hands-free is off.",
+  "@voiceHandsFreeStopped": {
+    "description": "Spoken/shown when hands-free mode turns off."
+  },
+  "voiceHotkey": "Voice command by button",
+  "@voiceHotkey": {
+    "description": "Settings switch: start voice command with headset or volume button."
+  },
+  "voiceHotkeyHint": "Listens when you press the headset button or hold volume up. The phone can stay in your pocket.",
+  "@voiceHotkeyHint": {
+    "description": "Explains the voice hotkey setting."
+  }
 }

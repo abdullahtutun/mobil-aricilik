@@ -6,19 +6,22 @@ import 'package:mobil_arici/features/inspections/domain/inspection_draft.dart';
 part 'voice_command.freezed.dart';
 
 /// Sesle söylenen muayene: yalnız söylenen alanlar [fields]'ta; işlemler
-/// [InspectionValues.actions]'ta. [save] "kaydet" de söylendi.
+/// [InspectionValues.actions]'ta. [cleared] silinmesi söylenen alanlar
+/// ("anayı sil"). [save] "kaydet" ya da "sıradaki" de söylendi.
 @freezed
 abstract class VoiceInspection with _$VoiceInspection {
   const factory({
     @Default(InspectionValues()) InspectionValues values,
     @Default(<InspectionField>{}) Set<InspectionField> fields,
+    @Default(<InspectionField>{}) Set<InspectionField> cleared,
     @Default(false) bool save,
   }) = _VoiceInspection;
 }
 
 extension VoiceInspectionContent on VoiceInspection {
-  /// Ne alan ne işlem söylendi.
-  bool get isEmpty => fields.isEmpty && values.actions.isEmpty;
+  /// Ne alan ne işlem söylendi, silinen de yok.
+  bool get isEmpty =>
+      fields.isEmpty && cleared.isEmpty && values.actions.isEmpty;
 }
 
 /// Söylenenden çıkan komut. Komut kayıt yazmaz: ilgili form, söylenenlerle

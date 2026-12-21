@@ -18,7 +18,8 @@ VoiceCommand parseVoiceCommand(
   required DateTime today,
 }) {
   final tokens = grammar.tokenize(text);
-  if (tokens.isEmpty) return const UnknownVoiceCommand();
+  _skipCorrections(tokens, grammar);
+  if (tokens.every((t) => t.consumed)) return const UnknownVoiceCommand();
 
   final saysInspect = findAny(tokens, grammar.inspect) != null;
   final saysTask =
@@ -62,6 +63,7 @@ VoiceCommand parseVoiceCommand(
 /// Açık muayene formunda söylenen: yalnız muayene alanları ve "kaydet".
 VoiceInspection parseVoiceInspectionText(String text, VoiceGrammar grammar) {
   final tokens = grammar.tokenize(text);
+  _skipCorrections(tokens, grammar);
   _takeHiveNumber(tokens, grammar);
   return parseVoiceInspection(tokens, grammar);
 }
@@ -87,6 +89,7 @@ VoiceInspection parseVoiceInspection(
   values = values.copyWith(actions: actions);
 
   final save = _take(tokens, grammar.save) != null;
+  final cleared = _cleared(tokens, grammar);
 
   // Memeler.
   QueenCells? cells;
@@ -172,8 +175,204 @@ VoiceInspection parseVoiceInspection(
     fields.add(InspectionField.honeyFrames);
   }
 
-  return VoiceInspection(values: values, fields: fields, save: save);
+  return VoiceInspection(
+    values: values,
+    fields: fields.difference(cleared),
+    cleared: cleared,
+    save: save,
+  );
 }
+
+/// Silme sözcüğü ("sil", "kaldır") olan cümle parçalarındaki alanlar:
+/// "anayı sil", "ballı çerçeveyi kaldır". Sözcüklerini kullanır.
+Set<InspectionField> _cleared(List<VoiceToken> tokens, VoiceGrammar grammar) {
+  final cleared = <InspectionField>{};
+  for (
+    var verb = findAny(tokens, grammar.clear);
+    verb != null;
+    verb = findAny(tokens, grammar.clear)
+  ) {
+    consume(tokens, verb);
+    final clause = tokens[verb.start].clause;
+    final inClause = [
+      for (final t in tokens)
+        if (t.clause == clause) t,
+    ];
+    for (final MapEntry(key: field, value: patterns) in _fieldNames(
+      grammar,
+    ).entries) {
+      if (findAny(inClause, patterns) case final match?) {
+        consume(inClause, match);
+        cleared.add(field);
+      }
+    }
+  }
+  return cleared;
+}
+
+/// Alanların adları (sayısız): silmede alanı tanımak için.
+Map<InspectionField, List<VoicePhrase>> _fieldNames(VoiceGrammar grammar) => {
+  InspectionField.queenCells: [
+    for (final kind in grammar.queenCellKinds.values) ...kind,
+    ...grammar.queenCells,
+  ],
+  InspectionField.queenState: [
+    ...grammar.queenless,
+    ...grammar.queen,
+    ...grammar.eggs,
+  ],
+  InspectionField.beeFrames: grammar.beeFrames,
+  InspectionField.broodFrames: grammar.broodFrames,
+  InspectionField.honeyFrames: grammar.honeyFrames,
+  InspectionField.temperament: [
+    ...grammar.temperamentWords,
+    ...grammar.calm,
+    ...grammar.nervous,
+  ],
+  InspectionField.swarmSigns: grammar.swarmSigns,
+  InspectionField.diseaseSuspected: grammar.disease,
+};
+
+/// Cümlenin başındaki "hayır", "yanlış" gibi düzeltme sözcüklerini atlar.
+void _skipCorrections(List<VoiceToken> tokens, VoiceGrammar grammar) {
+  for (final token in tokens.take(2)) {
+    if (grammar.corrections.contains(token.word)) token.consumed = true;
+  }
+}
+
+/// [previous] komutun düzeltmesi ya da eki olarak söylenen [text]:
+/// "hayır, 8 çerçeve", "anayı sil", "12 numara", "cuma". Söylenen başka
+/// türde tam bir komutsa (ör. muayeneden sonra "5'e şurup") o komut
+/// döner; değilse söylenenler [previous]'un üstüne yazılır.
+VoiceCommand refineVoiceCommand(
+  VoiceCommand previous,
+  String text,
+  VoiceGrammar grammar, {
+  required DateTime today,
+}) {
+  final next = parseVoiceCommand(text, grammar, today: today);
+  return switch ((previous, next)) {
+    (final InspectVoiceCommand before, final InspectVoiceCommand after) =>
+      InspectVoiceCommand(
+        inspection: mergeVoiceInspection(before.inspection, after.inspection),
+        hiveNumber: after.hiveNumber ?? before.hiveNumber,
+      ),
+    (final FeedVoiceCommand before, final FeedVoiceCommand after) =>
+      FeedVoiceCommand(
+        hiveNumber: after.hiveNumber ?? before.hiveNumber,
+        kind: after.kind ?? before.kind,
+        amount: after.amount ?? before.amount,
+        wholeApiary: after.wholeApiary || before.wholeApiary,
+      ),
+    (final TaskVoiceCommand before, final TaskVoiceCommand after) =>
+      TaskVoiceCommand(
+        title: after.title.isEmpty ? before.title : after.title,
+        day: after.day ?? before.day,
+        hiveNumber: after.hiveNumber ?? before.hiveNumber,
+      ),
+    (final AddHiveVoiceCommand before, final AddHiveVoiceCommand after) =>
+      AddHiveVoiceCommand(hiveNumber: after.hiveNumber ?? before.hiveNumber),
+    (_, UnknownVoiceCommand()) => _refineFragment(previous, text, grammar),
+    _ => next,
+  };
+}
+
+/// Tek başına komut olmayan düzeltme: sayılar ve birimler önceki komuta
+/// göre okunur ("12" kovan numarası, "3 litre" miktar, "15" yeni kovanın
+/// numarası).
+VoiceCommand _refineFragment(
+  VoiceCommand previous,
+  String text,
+  VoiceGrammar grammar,
+) {
+  final tokens = grammar.tokenize(text);
+  _skipCorrections(tokens, grammar);
+  final marked = _takeHiveNumber(tokens, grammar);
+  String? bareNumber() => tokens
+      .where((t) => t.isNumber && !t.consumed)
+      .map((t) => t.word)
+      .where((w) => !w.contains('.'))
+      .firstOrNull;
+  switch (previous) {
+    case InspectVoiceCommand(:final inspection, :final hiveNumber):
+      final added = parseVoiceInspection(tokens, grammar);
+      return InspectVoiceCommand(
+        inspection: mergeVoiceInspection(inspection, added),
+        hiveNumber:
+            marked ?? (added.isEmpty ? bareNumber() : null) ?? hiveNumber,
+      );
+    case FeedVoiceCommand(:final kind, :final amount, :final wholeApiary):
+      final saidUnit = findAny(tokens, grammar.units) != null;
+      final fragment = _feeding(tokens, grammar, marked);
+      final amountAsHive = fragment.amount;
+      return FeedVoiceCommand(
+        hiveNumber:
+            marked ??
+            (saidUnit || amountAsHive == null
+                ? null
+                : _wholeNumber(amountAsHive)) ??
+            previous.hiveNumber,
+        kind: fragment.kind ?? kind,
+        amount: saidUnit ? fragment.amount ?? amount : amount,
+        wholeApiary: fragment.wholeApiary || wholeApiary,
+      );
+    case AddHiveVoiceCommand(:final hiveNumber):
+      return AddHiveVoiceCommand(
+        hiveNumber: marked ?? bareNumber() ?? hiveNumber,
+      );
+    case TaskVoiceCommand():
+      return previous;
+    case UnknownVoiceCommand():
+      return previous;
+  }
+}
+
+String? _wholeNumber(double value) =>
+    value == value.roundToDouble() && value > 0 ? '${value.toInt()}' : null;
+
+/// [added]'da söylenenler [base]'in üstüne: yeni alanlar yazılır, silinen
+/// alanlar çıkar, işlemler eklenir.
+VoiceInspection mergeVoiceInspection(
+  VoiceInspection base,
+  VoiceInspection added,
+) {
+  var values = base.values;
+  final said = added.values;
+  for (final field in added.fields) {
+    values = _copyField(values, said, field);
+  }
+  for (final field in added.cleared) {
+    values = _copyField(values, const InspectionValues(), field);
+  }
+  return VoiceInspection(
+    values: values.copyWith(actions: {...values.actions, ...said.actions}),
+    fields: {...base.fields.difference(added.cleared), ...added.fields},
+    cleared: {...base.cleared.difference(added.fields), ...added.cleared},
+    save: base.save || added.save,
+  );
+}
+
+/// [from]'daki [field] değerini [to]'ya yazar.
+InspectionValues _copyField(
+  InspectionValues to,
+  InspectionValues from,
+  InspectionField field,
+) => switch (field) {
+  InspectionField.queenState => to.copyWith(queenState: from.queenState),
+  InspectionField.beeFrames => to.copyWith(beeFrames: from.beeFrames),
+  InspectionField.broodFrames => to.copyWith(broodFrames: from.broodFrames),
+  InspectionField.honeyFrames => to.copyWith(honeyFrames: from.honeyFrames),
+  InspectionField.temperament => to.copyWith(temperament: from.temperament),
+  InspectionField.swarmSigns => to.copyWith(swarmSigns: from.swarmSigns),
+  InspectionField.queenCells => to.copyWith(queenCells: from.queenCells),
+  InspectionField.diseaseSuspected => to.copyWith(
+    diseaseSuspected: from.diseaseSuspected,
+  ),
+};
+
+/// Ellerin serbest olduğu dinlemeyi bitirme sözü ("dur", "bitir").
+bool saysStopListening(String text, VoiceGrammar grammar) =>
+    findAny(grammar.tokenize(text), grammar.stopListening) != null;
 
 FeedVoiceCommand _feeding(
   List<VoiceToken> tokens,

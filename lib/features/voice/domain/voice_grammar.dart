@@ -53,6 +53,10 @@ class VoiceGrammar {
     required this.weeksLater,
     required this.weekdays,
     required this.hints,
+    required this.corrections,
+    required this.clear,
+    required this.stopListening,
+    required this.temperamentWords,
   });
 
   final String languageCode;
@@ -140,6 +144,19 @@ class VoiceGrammar {
 
   /// Tanımaya ipucu olarak verilen alan sözcükleri.
   final List<String> hints;
+
+  /// Düzeltmenin başına gelen, anlamı olmayan sözcükler ("hayır",
+  /// "yanlış"); cümlenin ilk iki sözcüğündeyse atlanır.
+  final List<String> corrections;
+
+  /// Aynı cümle parçasındaki alanı siler ("anayı sil", "mizacı kaldır").
+  final List<VoicePhrase> clear;
+
+  /// Ellerin serbest olduğu dinlemeyi bitirir ("dur", "bitir").
+  final List<VoicePhrase> stopListening;
+
+  /// Mizaç alanının adı ("mizaç", "huy"); silmede kullanılır.
+  final List<VoicePhrase> temperamentWords;
 
   /// Uygulamanın dilindeki sözlük; o dilde sesli komut yoksa null.
   static VoiceGrammar? forLanguage(String languageCode) =>
@@ -355,7 +372,13 @@ final turkishVoiceGrammar = VoiceGrammar(
   hiveBefore: const ['kovan*', 'numara*'],
   hiveAfter: const ['numara*', 'nolu', 'no'],
   inspect: _p(['muayene*', 'kontrol*', 'baktım', 'bakım']),
-  save: _p(['kaydet*', 'kayıt et*']),
+  save: _p([
+    'kaydet*',
+    'kayıt et*',
+    'sıradaki*',
+    'sonraki kovan*',
+    'diğer kovan*',
+  ]),
   queen: _p(
     ['ana arı*', 'kraliçe*', 'ana', 'anayı', 'anası', 'anamız*'],
     blockedNext: ['ızgara*', 'meme*', 'değiştir*', 'arı meme*'],
@@ -549,7 +572,26 @@ final turkishVoiceGrammar = VoiceGrammar(
     'kilo',
     'hatırlat',
     'kaydet',
+    'sıradaki',
   ],
+  corrections: const [
+    'hayır',
+    'yanlış',
+    'düzelt',
+    'düzeltme',
+    'pardon',
+    'yani',
+  ],
+  clear: _p(['sil*', 'kaldır*', 'boşalt*', 'temizle*', 'iptal*']),
+  stopListening: _p([
+    'dinlemeyi bitir*',
+    'mikrofonu kapat*',
+    'sesi kapat*',
+    'dur',
+    'bitir',
+    'yeter',
+  ]),
+  temperamentWords: _p(['mizaç*', 'mizac*', 'huy*']),
 );
 
 /// İngilizce sözlük.
@@ -612,7 +654,7 @@ final englishVoiceGrammar = VoiceGrammar(
   hiveBefore: const ['hive*', 'number', 'no', 'colony'],
   hiveAfter: const [],
   inspect: _p(['inspect*', 'check*']),
-  save: _p(['save']),
+  save: _p(['save', 'next hive', 'next']),
   queen: _p(['queen'], blockedNext: ['excluder*', 'cell*', 'cup*']),
   queenless: _p(['queenless', 'queen less']),
   eggs: _p(['fresh egg*', 'egg*']),
@@ -740,5 +782,17 @@ final englishVoiceGrammar = VoiceGrammar(
     'liters',
     'remind me',
     'save',
+    'next',
   ],
+  corrections: const [
+    'no',
+    'wrong',
+    'correction',
+    'actually',
+    'sorry',
+    'i mean',
+  ],
+  clear: _p(['clear', 'remove', 'delete', 'erase', 'undo']),
+  stopListening: _p(['stop listening', 'stop', 'that is all', 'done']),
+  temperamentWords: _p(['temper*', 'mood']),
 );

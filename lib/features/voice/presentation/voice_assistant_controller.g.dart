@@ -72,7 +72,7 @@ final class VoiceAssistantControllerProvider
 }
 
 String _$voiceAssistantControllerHash() =>
-    r'350caf05367e384a84e20e3e702563a20c0c4394';
+    r'1efa43a8b84467ec3e34a860eb648aa7f658c1fb';
 
 /// Sesli asistan: söyleneni anlar, gittiği kovanı ya da arılığı bulur ve
 /// ilgili formu söylenenlerle açacak rotayı verir. Kayıt yazmaz; formu

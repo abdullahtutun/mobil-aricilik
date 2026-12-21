@@ -2219,5 +2219,17 @@
   "inspectionVoiceFill": "Sesle doldur",
   "inspectionVoiceFilled": "Sesle dolduruldu: {fields}. Bakıp kaydet.",
   "inspectionVoiceSuperBlocked": "Kovan ilacın bekleme süresinde; bal katı sesle eklenmedi. Gerekirse işlemlerden gerekçesiyle ekle.",
-  "inspectionVoiceNothing": "Muayene alanı duyamadım. Örneğin: “ana var, 7 arılı çerçeve, sakin”."
+  "inspectionVoiceNothing": "Muayene alanı duyamadım. Örneğin: “ana var, 7 arılı çerçeve, sakin”.",
+  "voiceAskHive": "Hangi kovan? Numarasını söyle.",
+  "voiceAskApiary": "Hangi arılık? Adını söyle.",
+  "voiceAskAgain": "Anlayamadım, bir daha söyler misin?",
+  "voiceCorrect": "Düzelt",
+  "voiceAnswer": "Söyle",
+  "voiceStartOver": "Baştan söyle",
+  "voiceCorrectionHint": "Yanlışsa Düzelt'e basıp söyle: “hayır, 8 çerçeve”, “anayı sil”, “12 numara”.",
+  "voiceHandsFree": "Eller serbest",
+  "voiceHandsFreeHint": "Her kovanda kendiliğinden dinler. “Sıradaki” deyince kaydedip geçer, “dur” deyince kapanır.",
+  "voiceHandsFreeStopped": "Eller serbest kapandı.",
+  "voiceHotkey": "Tuşla sesli komut",
+  "voiceHotkeyHint": "Kulaklığın tuşu ya da ses açma tuşuna uzun basınca dinler. Telefon cepte kalabilir."
 }

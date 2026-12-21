@@ -13168,6 +13168,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I didn\'t hear any inspection fields. For example: “saw the queen, 7 frames of bees, calm”.'**
   String get inspectionVoiceNothing;
+
+  /// Assistant asks (spoken and shown) which hive the command is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Which hive? Say its number.'**
+  String get voiceAskHive;
+
+  /// Assistant asks which apiary the new hive goes to.
+  ///
+  /// In en, this message translates to:
+  /// **'Which apiary? Say its name.'**
+  String get voiceAskApiary;
+
+  /// Spoken when the assistant could not understand and listens again.
+  ///
+  /// In en, this message translates to:
+  /// **'I didn\'t get that. Could you say it again?'**
+  String get voiceAskAgain;
+
+  /// Mic button on the assistant result: speak a correction or addition.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get voiceCorrect;
+
+  /// Mic button when the assistant needs a missing detail (hive, apiary).
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get voiceAnswer;
+
+  /// Tooltip: discard the understood command and listen from scratch.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get voiceStartOver;
+
+  /// Hint under the assistant result on how to correct by voice.
+  ///
+  /// In en, this message translates to:
+  /// **'If something\'s wrong, tap Correct and say: “no, 8 frames”, “clear the queen”, “hive 12”.'**
+  String get voiceCorrectionHint;
+
+  /// Tour switch: listen automatically on every hive.
+  ///
+  /// In en, this message translates to:
+  /// **'Hands-free'**
+  String get voiceHandsFree;
+
+  /// Explains hands-free tour mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Listens on every hive by itself. Say “next” to save and move on, “stop” to turn it off.'**
+  String get voiceHandsFreeHint;
+
+  /// Spoken/shown when hands-free mode turns off.
+  ///
+  /// In en, this message translates to:
+  /// **'Hands-free is off.'**
+  String get voiceHandsFreeStopped;
+
+  /// Settings switch: start voice command with headset or volume button.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice command by button'**
+  String get voiceHotkey;
+
+  /// Explains the voice hotkey setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Listens when you press the headset button or hold volume up. The phone can stay in your pocket.'**
+  String get voiceHotkeyHint;
 }
 
 class _AppLocalizationsDelegate

@@ -80,7 +80,7 @@ final class InspectionFormControllerProvider
 }
 
 String _$inspectionFormControllerHash() =>
-    r'9bf37dc0a75f37cb0f48abce9911d1fa54e809da';
+    r'b78aceda321a5b7941a74bcdd6d4e772fab3af6c';
 
 /// Kovanın hızlı muayene formu (teknik.md §9). Taslak varsa ondan, yoksa
 /// önceki muayenenin değerleriyle (öneri olarak) açılır. Her değişiklik

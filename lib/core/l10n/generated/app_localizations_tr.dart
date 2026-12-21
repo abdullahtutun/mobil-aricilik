@@ -8028,4 +8028,43 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get inspectionVoiceNothing =>
       'Muayene alanı duyamadım. Örneğin: “ana var, 7 arılı çerçeve, sakin”.';
+
+  @override
+  String get voiceAskHive => 'Hangi kovan? Numarasını söyle.';
+
+  @override
+  String get voiceAskApiary => 'Hangi arılık? Adını söyle.';
+
+  @override
+  String get voiceAskAgain => 'Anlayamadım, bir daha söyler misin?';
+
+  @override
+  String get voiceCorrect => 'Düzelt';
+
+  @override
+  String get voiceAnswer => 'Söyle';
+
+  @override
+  String get voiceStartOver => 'Baştan söyle';
+
+  @override
+  String get voiceCorrectionHint =>
+      'Yanlışsa Düzelt\'e basıp söyle: “hayır, 8 çerçeve”, “anayı sil”, “12 numara”.';
+
+  @override
+  String get voiceHandsFree => 'Eller serbest';
+
+  @override
+  String get voiceHandsFreeHint =>
+      'Her kovanda kendiliğinden dinler. “Sıradaki” deyince kaydedip geçer, “dur” deyince kapanır.';
+
+  @override
+  String get voiceHandsFreeStopped => 'Eller serbest kapandı.';
+
+  @override
+  String get voiceHotkey => 'Tuşla sesli komut';
+
+  @override
+  String get voiceHotkeyHint =>
+      'Kulaklığın tuşu ya da ses açma tuşuna uzun basınca dinler. Telefon cepte kalabilir.';
 }

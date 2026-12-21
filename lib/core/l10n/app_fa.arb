@@ -2174,5 +2174,17 @@
   "inspectionVoiceFill": "پر کردن با صدا",
   "inspectionVoiceFilled": "با صدا پر شد: {fields}. بررسی و ذخیره کنید.",
   "inspectionVoiceSuperBlocked": "کندو در دورهٔ انتظار است؛ طبقهٔ عسل با صدا اضافه نشد. در صورت نیاز آن را در اقدامات با دلیل اضافه کنید.",
-  "inspectionVoiceNothing": "فیلد بازدیدی نشنیدم. مثلاً: «ملکه را دیدم، ۷ قاب زنبور، آرام»."
+  "inspectionVoiceNothing": "فیلد بازدیدی نشنیدم. مثلاً: «ملکه را دیدم، ۷ قاب زنبور، آرام».",
+  "voiceAskHive": "کدام کندو؟ شماره‌اش را بگو.",
+  "voiceAskApiary": "کدام زنبورستان؟ نامش را بگو.",
+  "voiceAskAgain": "متوجه نشدم. دوباره بگو؟",
+  "voiceCorrect": "اصلاح",
+  "voiceAnswer": "پاسخ",
+  "voiceStartOver": "از نو",
+  "voiceCorrectionHint": "اگر اشتباه است، اصلاح را بزن و بگو؛ مثلاً «نه، ۸ قاب».",
+  "voiceHandsFree": "بدون دست",
+  "voiceHandsFreeHint": "در هر کندو خودش گوش می‌دهد. «بعدی» ذخیره و رد می‌کند، «توقف» خاموش می‌کند.",
+  "voiceHandsFreeStopped": "حالت بدون دست خاموش شد.",
+  "voiceHotkey": "فرمان صوتی با دکمه",
+  "voiceHotkeyHint": "با دکمه هدست یا نگه‌داشتن افزایش صدا گوش می‌دهد."
 }

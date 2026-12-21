@@ -24,6 +24,7 @@ import 'package:mobil_arici/features/inspections/presentation/widgets/inspection
 import 'package:mobil_arici/features/inspections/presentation/widgets/inspection_reminder_choice.dart';
 import 'package:mobil_arici/features/media/domain/media_item.dart';
 import 'package:mobil_arici/features/media/presentation/widgets/media_action_row.dart';
+import 'package:mobil_arici/features/voice/presentation/voice_session_providers.dart';
 import 'package:mobil_arici/features/voice/presentation/widgets/voice_fill_bar.dart';
 import 'package:mobil_arici/features/voice/presentation/widgets/voice_labels.dart';
 
@@ -103,6 +104,8 @@ class _InspectionForm extends ConsumerWidget {
                   VoiceFillBar(
                     hiveId: hiveId,
                     onSave: () => _save(context, ref),
+                    announce: l10n.hiveLabel(form.hive.number),
+                    handsFree: tourApiaryId != null,
                   ),
                   gap,
                   if (form.voiceFill case final fill?) ...[
@@ -374,6 +377,8 @@ class _InspectionForm extends ConsumerWidget {
     ));
     if (!context.mounted) return;
     if (next == null) {
+      // Tur bitti; eller serbest dinleme de biter.
+      ref.read(voiceHandsFreeProvider.notifier).setEnabled(enabled: false);
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(inspectionSavedSnackBar(context, ref, saved, number));

@@ -8512,4 +8512,43 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get inspectionVoiceNothing =>
       'Я не почув полів огляду. Наприклад: «бачив матку, 7 рамок бджіл, спокійні».';
+
+  @override
+  String get voiceAskHive => 'Який вулик? Назвіть номер.';
+
+  @override
+  String get voiceAskApiary => 'Яка пасіка? Назвіть її.';
+
+  @override
+  String get voiceAskAgain => 'Не зрозумів. Повторіть, будь ласка.';
+
+  @override
+  String get voiceCorrect => 'Виправити';
+
+  @override
+  String get voiceAnswer => 'Відповісти';
+
+  @override
+  String get voiceStartOver => 'Почати знову';
+
+  @override
+  String get voiceCorrectionHint =>
+      'Якщо щось не так, натисніть «Виправити» і скажіть, наприклад: «ні, 8 рамок».';
+
+  @override
+  String get voiceHandsFree => 'Без рук';
+
+  @override
+  String get voiceHandsFreeHint =>
+      'Слухає на кожному вулику сам. «Наступний» — зберегти й далі, «стоп» — вимкнути.';
+
+  @override
+  String get voiceHandsFreeStopped => 'Режим «без рук» вимкнено.';
+
+  @override
+  String get voiceHotkey => 'Голосова команда кнопкою';
+
+  @override
+  String get voiceHotkeyHint =>
+      'Слухає за кнопкою гарнітури або при утриманні «гучніше».';
 }

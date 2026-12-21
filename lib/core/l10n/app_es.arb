@@ -2174,5 +2174,17 @@
   "inspectionVoiceFill": "Rellenar por voz",
   "inspectionVoiceFilled": "Rellenado por voz: {fields}. Revisa y guarda.",
   "inspectionVoiceSuperBlocked": "La colmena está en periodo de espera; el alza no se añadió por voz. Si hace falta, añádela en acciones con un motivo.",
-  "inspectionVoiceNothing": "No oí campos de revisión. Por ejemplo: «vi la reina, 7 cuadros de abejas, tranquila»."
+  "inspectionVoiceNothing": "No oí campos de revisión. Por ejemplo: «vi la reina, 7 cuadros de abejas, tranquila».",
+  "voiceAskHive": "¿Qué colmena? Di su número.",
+  "voiceAskApiary": "¿Qué apiario? Di su nombre.",
+  "voiceAskAgain": "No lo entendí. ¿Puedes repetirlo?",
+  "voiceCorrect": "Corregir",
+  "voiceAnswer": "Responder",
+  "voiceStartOver": "Empezar de nuevo",
+  "voiceCorrectionHint": "Si algo está mal, toca Corregir y di, por ejemplo: “no, 8 cuadros”.",
+  "voiceHandsFree": "Manos libres",
+  "voiceHandsFreeHint": "Escucha sola en cada colmena. Di “siguiente” para guardar y seguir, “para” para apagar.",
+  "voiceHandsFreeStopped": "Manos libres desactivado.",
+  "voiceHotkey": "Comando de voz con botón",
+  "voiceHotkeyHint": "Escucha al pulsar el botón del auricular o mantener subir volumen."
 }

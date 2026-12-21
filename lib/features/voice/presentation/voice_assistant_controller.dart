@@ -25,6 +25,9 @@ abstract class VoiceAssistantResult with _$VoiceAssistantResult {
     required String transcript,
     required VoiceCommand command,
 
+    /// Sonradan söylenen düzeltmeler ve cevaplar ("hayır, 8 çerçeve").
+    @Default(<String>[]) List<String> corrections,
+
     /// Komutun kovanı; seçilene kadar null.
     Hive? hive,
 
@@ -43,7 +46,18 @@ abstract class VoiceAssistantResult with _$VoiceAssistantResult {
   }) = _VoiceAssistantResult;
 }
 
+/// Asistanın sesle sorduğu: komutu tamamlamak için eksik olan.
+enum VoiceQuestion { hive, apiary }
+
 extension VoiceAssistantReadiness on VoiceAssistantResult {
+  /// Formu açmak için eksik olan; arıcıya sesle sorulur, cevabı dinlenir.
+  VoiceQuestion? get question => switch (command) {
+    InspectVoiceCommand() ||
+    FeedVoiceCommand() when this.hive == null => VoiceQuestion.hive,
+    AddHiveVoiceCommand() when apiaryId == null => VoiceQuestion.apiary,
+    _ => null,
+  };
+
   /// Form açılabilir: komutun gereken kovanı ya da arılığı belli.
   bool get ready => switch (command) {
     InspectVoiceCommand() || FeedVoiceCommand() => this.hive != null,
@@ -62,17 +76,79 @@ class VoiceAssistantController extends _$VoiceAssistantController {
   @override
   VoiceAssistantResult? build({String? apiaryId, String? hiveId}) => null;
 
+  static DateTime get _today {
+    final now = clock.now();
+    return DateTime(now.year, now.month, now.day);
+  }
+
   /// [transcript]'i anlar; sonuç [state].
   Future<VoiceAssistantResult> interpret(
     String transcript,
     VoiceGrammar grammar,
   ) async {
-    final now = clock.now();
-    final command = parseVoiceCommand(
+    final command = parseVoiceCommand(transcript, grammar, today: _today);
+    final (:hives, :apiaries) = await _records();
+    final result = _resolve(
       transcript,
+      command,
       grammar,
-      today: DateTime(now.year, now.month, now.day),
+      hives: hives,
+      apiaries: apiaries,
     );
+    if (ref.mounted) state = result;
+    return result;
+  }
+
+  /// Anlaşılan komuta düzeltme ya da cevap: "hayır, 8 çerçeve", "anayı
+  /// sil", "12" (hangi kovan sorusuna), "Çamlık" (hangi arılık). Önceden
+  /// seçilen kovan ve arılık, düzeltme başkasını söylemedikçe kalır.
+  /// Anlaşılan komut yoksa [interpret].
+  Future<VoiceAssistantResult> refine(String text, VoiceGrammar grammar) async {
+    final previous = state;
+    if (previous == null || previous.command is UnknownVoiceCommand) {
+      return await interpret(text, grammar);
+    }
+    final command = refineVoiceCommand(
+      previous.command,
+      text,
+      grammar,
+      today: _today,
+    );
+    final (:hives, :apiaries) = await _records();
+    var result =
+        _resolve(
+          text,
+          command,
+          grammar,
+          hives: hives,
+          apiaries: apiaries,
+        ).copyWith(
+          transcript: previous.transcript,
+          corrections: [...previous.corrections, text],
+        );
+    final sameKind = command.runtimeType == previous.command.runtimeType;
+    if (sameKind &&
+        previous.hive != null &&
+        command.hiveNumber == previous.command.hiveNumber) {
+      result = result.copyWith(
+        hive: previous.hive,
+        hiveOptions: const [],
+        hiveMissing: false,
+      );
+    }
+    if (sameKind &&
+        previous.apiaryId != null &&
+        apiariesNamedIn(text, apiaries, grammar).isEmpty) {
+      result = result.copyWith(
+        apiaryId: previous.apiaryId,
+        apiaryOptions: const [],
+      );
+    }
+    if (ref.mounted) state = result;
+    return result;
+  }
+
+  Future<({List<Hive> hives, List<Apiary> apiaries})> _records() async {
     final orgId = ref.read(currentOrgIdProvider);
     final hives = orgId == null
         ? const <Hive>[]
@@ -80,15 +156,10 @@ class VoiceAssistantController extends _$VoiceAssistantController {
     final apiaries = orgId == null
         ? const <Apiary>[]
         : await ref.read(apiaryRepositoryProvider).findAll(orgId);
-    final result = _resolve(
-      transcript,
-      command,
-      grammar,
+    return (
       hives: [...hives]..sort((a, b) => compareNatural(a.number, b.number)),
       apiaries: [...apiaries]..sort((a, b) => compareNatural(a.name, b.name)),
     );
-    if (ref.mounted) state = result;
-    return result;
   }
 
   VoiceAssistantResult _resolve(

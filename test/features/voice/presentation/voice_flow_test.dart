@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobil_arici/app/app.dart';
 import 'package:mobil_arici/app/router.dart';
 import 'package:mobil_arici/app/routes.dart';
 import 'package:mobil_arici/core/db/app_database.dart';
+import 'package:mobil_arici/core/db/local_settings_repository.dart';
 import 'package:mobil_arici/core/design_system/design_system.dart';
 import 'package:mobil_arici/core/l10n/app_language.dart';
 import 'package:mobil_arici/core/l10n/language_provider.dart';
@@ -20,8 +22,10 @@ import 'package:mobil_arici/features/inspections/data/inspection_draft_repositor
 import 'package:mobil_arici/features/inspections/data/inspection_repository.dart';
 import 'package:mobil_arici/features/inspections/domain/inspection.dart';
 import 'package:mobil_arici/features/inspections/presentation/inspection_sheet.dart';
+import 'package:mobil_arici/features/inspections/presentation/tour_providers.dart';
 import 'package:mobil_arici/features/tasks/presentation/task_form_screen.dart';
 import 'package:mobil_arici/features/voice/presentation/voice_assistant_sheet.dart';
+import 'package:mobil_arici/features/voice/presentation/voice_session_providers.dart';
 
 import '../../../helpers/fake_auth_service.dart';
 import '../../../helpers/fake_organization_service.dart';
@@ -181,6 +185,95 @@ void main() {
     });
   });
 
+  group('Eller serbest tur ve tuş', () {
+    testWidgets(
+      'turda kendiliğinden dinler, "next" ile geçer, "stop" kapatır',
+      (tester) async {
+        final second = await HiveRepository(db).create(
+          orgId: _orgId,
+          number: '102',
+          type: HiveType.langstroth,
+          apiaryId: yayla.id,
+        );
+        final container = await open(tester, AppRoutes.apiary(yayla.id));
+        await container.read(tourActionsProvider.notifier).start(yayla.id);
+        container
+            .read(routerProvider)
+            .go(AppRoutes.apiaryTourInspect(yayla.id, hive.id));
+        await tester.pumpAndSettle();
+
+        await tap(tester, find.text('Hands-free'));
+        expect(speech.recognizer.listening, isTrue);
+        await say(tester, 'queen seen 7 frames of bees next');
+
+        expect(
+          (await InspectionRepository(db).latestByHive(hive.id))?.beeFrames,
+          7,
+        );
+        expect(
+          location(container),
+          AppRoutes.apiaryTourInspect(yayla.id, second.id),
+        );
+        // Yeni kovanı söyler ve kendiliğinden dinler.
+        expect(speech.synthesizer.spoken.last, 'Hive 102');
+        expect(speech.recognizer.listening, isTrue);
+
+        await say(tester, 'calm');
+        expect(speech.recognizer.listening, isTrue);
+        await say(tester, 'stop');
+        expect(speech.recognizer.listening, isFalse);
+        expect(container.read(voiceHandsFreeProvider), isFalse);
+        expect(await InspectionRepository(db).latestByHive(second.id), isNull);
+      },
+    );
+
+    testWidgets('tuş: ekranda form yoksa asistanı açar, formda dinler', (
+      tester,
+    ) async {
+      await LocalSettingsRepository(db).setVoiceHotkey(enabled: true);
+      await open(tester, AppRoutes.today);
+
+      await simulateKeyDownEvent(LogicalKeyboardKey.mediaPlayPause);
+      await tester.pumpAndSettle();
+      expect(find.byType(VoiceAssistantSheet), findsOneWidget);
+      await say(tester, 'inspect hive 101');
+      await tap(tester, find.widgetWithText(BigButton, 'Open inspection'));
+      expect(speech.recognizer.listening, isFalse);
+
+      await simulateKeyDownEvent(
+        LogicalKeyboardKey.headsetHook,
+        physicalKey: PhysicalKeyboardKey.mediaPlayPause,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(VoiceAssistantSheet), findsNothing);
+      expect(speech.recognizer.listening, isTrue);
+      await say(tester, '5 frames of brood');
+      expect(stepper(tester, 'With brood'), 5);
+    });
+
+    testWidgets('Ayarlar: tuş ayarı açılır ve kalıcı', (tester) async {
+      await open(tester, AppRoutes.settings);
+      await tester.scrollUntilVisible(
+        find.text('Voice command by button'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tap(tester, find.text('Voice command by button'));
+      expect(
+        await LocalSettingsRepository(db)
+            .readValue(LocalSettingsRepository.voiceHotkeyKey),
+        'true',
+      );
+    });
+
+    testWidgets('tuş ayarı kapalıyken bir şey yapmaz', (tester) async {
+      await open(tester, AppRoutes.today);
+      await simulateKeyDownEvent(LogicalKeyboardKey.mediaPlayPause);
+      await tester.pumpAndSettle();
+      expect(find.byType(VoiceAssistantSheet), findsNothing);
+    });
+  });
+
   group('Sesli asistan', () {
     testWidgets('kovan kartından: açılınca dinler, muayeneyi dolu açar', (
       tester,
@@ -269,7 +362,68 @@ void main() {
         find.text('No hive number 999 that can be inspected.'),
         findsOneWidget,
       );
-      expect(find.widgetWithText(BigButton, 'Say again'), findsOneWidget);
+      // Asistan sorar ve cevabı dinler.
+      expect(
+        speech.synthesizer.spoken.last,
+        endsWith('Which hive? Say its number.'),
+      );
+      await say(tester, '101');
+      expect(find.text('Hive 101 · Yayla'), findsOneWidget);
+      expect(find.text('101'), findsOneWidget);
+      await tap(tester, find.widgetWithText(BigButton, 'Open inspection'));
+      expect(
+        tester.widget<InspectionSheet>(find.byType(InspectionSheet)).hiveId,
+        hive.id,
+      );
+    });
+
+    testWidgets('kovansız komutta sorar; cevap vermezse iki kez sonra susar', (
+      tester,
+    ) async {
+      await open(tester, AppRoutes.today);
+
+      await tap(tester, find.byTooltip('Voice assistant'));
+      await say(tester, 'queen seen');
+      expect(speech.recognizer.listening, isTrue);
+      await say(tester, 'hello');
+      expect(speech.recognizer.listening, isTrue);
+      await say(tester, 'hello');
+      expect(speech.recognizer.listening, isFalse);
+      expect(find.widgetWithText(BigButton, 'Answer'), findsOneWidget);
+    });
+
+    testWidgets('sesle düzeltme: alan değişir, silinir, kovan kalır', (
+      tester,
+    ) async {
+      await open(tester, AppRoutes.hive(yayla.id, hive.id));
+
+      await tap(tester, find.byTooltip('Voice assistant'));
+      await say(tester, 'queen seen 6 frames of bees calm');
+      expect(speech.recognizer.listening, isFalse);
+
+      await tap(tester, find.byTooltip('Correct'));
+      await say(tester, 'no, 8 frames of bees');
+      await tap(tester, find.byTooltip('Correct'));
+      await say(tester, 'clear the temper');
+      expect(find.text('no, 8 frames of bees'), findsOneWidget);
+      expect(find.text('Hive 101 · Yayla'), findsOneWidget);
+
+      await tap(tester, find.widgetWithText(BigButton, 'Open inspection'));
+      expect(stepper(tester, 'With bees'), 8);
+      final draft = await InspectionDraftRepository(db).find(hive.id);
+      expect(draft?.values.queenState, QueenState.seen);
+      expect(draft?.values.temperament, isNull);
+    });
+
+    testWidgets('Baştan söyle anlaşılanı atar', (tester) async {
+      await open(tester, AppRoutes.hive(yayla.id, hive.id));
+
+      await tap(tester, find.byTooltip('Voice assistant'));
+      await say(tester, 'queen seen');
+      await tap(tester, find.byTooltip('Start over'));
+      expect(find.text('queen seen'), findsNothing);
+      await say(tester, 'new hive 300');
+      expect(find.text('New hive'), findsOneWidget);
     });
 
     testWidgets('arılıktan: yeni kovan formunu numarayla açar', (tester) async {
@@ -307,8 +461,9 @@ void main() {
       await tap(tester, find.byTooltip('Voice assistant'));
       await say(tester, 'good morning');
       expect(find.text("I didn't get that"), findsOneWidget);
-
-      await tap(tester, find.widgetWithText(BigButton, 'Say again'));
+      // Bir daha söylemesini ister ve dinler.
+      expect(speech.synthesizer.spoken.last, contains('say it again'));
+      expect(speech.recognizer.listening, isTrue);
       speech.recognizer.fail(SpeechFailure.unavailable);
       await tester.pumpAndSettle();
       expect(

@@ -8271,4 +8271,43 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get inspectionVoiceNothing =>
       'मुझे निरीक्षण का कोई फ़ील्ड नहीं सुनाई दिया। जैसे: “रानी देखी, 7 फ्रेम मधुमक्खी, शांत”।';
+
+  @override
+  String get voiceAskHive => 'कौन सा छत्ता? उसका नंबर बोलें।';
+
+  @override
+  String get voiceAskApiary => 'कौन सा मधुवन? उसका नाम बोलें।';
+
+  @override
+  String get voiceAskAgain => 'समझ नहीं आया। फिर से बोलेंगे?';
+
+  @override
+  String get voiceCorrect => 'सुधारें';
+
+  @override
+  String get voiceAnswer => 'जवाब दें';
+
+  @override
+  String get voiceStartOver => 'फिर से शुरू करें';
+
+  @override
+  String get voiceCorrectionHint =>
+      'कुछ गलत हो तो सुधारें दबाकर बोलें, जैसे: “नहीं, 8 फ्रेम”।';
+
+  @override
+  String get voiceHandsFree => 'हैंड्स-फ़्री';
+
+  @override
+  String get voiceHandsFreeHint =>
+      'हर छत्ते पर अपने आप सुनता है। “अगला” कहें तो सहेजकर आगे, “रुको” कहें तो बंद।';
+
+  @override
+  String get voiceHandsFreeStopped => 'हैंड्स-फ़्री बंद हो गया।';
+
+  @override
+  String get voiceHotkey => 'बटन से वॉइस कमांड';
+
+  @override
+  String get voiceHotkeyHint =>
+      'हेडसेट बटन दबाने या वॉल्यूम-अप दबाए रखने पर सुनता है।';
 }

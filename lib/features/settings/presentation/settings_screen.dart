@@ -31,6 +31,8 @@ import 'package:mobil_arici/features/plans/presentation/plan_providers.dart';
 import 'package:mobil_arici/features/tasks/presentation/task_push.dart';
 import 'package:mobil_arici/features/tasks/presentation/task_reminders.dart';
 import 'package:mobil_arici/features/team/presentation/team_providers.dart';
+import 'package:mobil_arici/features/voice/domain/voice_grammar.dart';
+import 'package:mobil_arici/features/voice/presentation/widgets/voice_settings_group.dart';
 import 'package:mobil_arici/features/weather/domain/weather_rules.dart';
 import 'package:mobil_arici/features/weather/presentation/widgets/weather_labels.dart';
 
@@ -171,6 +173,15 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ],
             ),
+          ],
+          if (VoiceGrammar.forLanguage(
+                Localizations.localeOf(context).languageCode,
+              ) !=
+              null) ...[
+            sectionGap,
+            SectionLabel(l10n.voiceAssistantTitle),
+            labelGap,
+            const VoiceSettingsGroup(),
           ],
           sectionGap,
           SectionLabel(l10n.settingsAccount),

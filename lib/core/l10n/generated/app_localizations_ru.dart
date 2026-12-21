@@ -8506,4 +8506,43 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get inspectionVoiceNothing =>
       'Я не услышал полей осмотра. Например: «видел матку, 7 рамок пчёл, спокойные».';
+
+  @override
+  String get voiceAskHive => 'Какой улей? Назовите номер.';
+
+  @override
+  String get voiceAskApiary => 'Какая пасека? Назовите её.';
+
+  @override
+  String get voiceAskAgain => 'Не понял. Повторите, пожалуйста.';
+
+  @override
+  String get voiceCorrect => 'Исправить';
+
+  @override
+  String get voiceAnswer => 'Ответить';
+
+  @override
+  String get voiceStartOver => 'Начать заново';
+
+  @override
+  String get voiceCorrectionHint =>
+      'Если что-то не так, нажмите «Исправить» и скажите, например: «нет, 8 рамок».';
+
+  @override
+  String get voiceHandsFree => 'Без рук';
+
+  @override
+  String get voiceHandsFreeHint =>
+      'Слушает на каждом улье сам. «Следующий» — сохранить и дальше, «стоп» — выключить.';
+
+  @override
+  String get voiceHandsFreeStopped => 'Режим «без рук» выключен.';
+
+  @override
+  String get voiceHotkey => 'Голосовая команда кнопкой';
+
+  @override
+  String get voiceHotkeyHint =>
+      'Слушает по кнопке гарнитуры или при удержании «громче».';
 }

@@ -8275,4 +8275,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get inspectionVoiceNothing =>
       'I didn\'t hear any inspection fields. For example: “saw the queen, 7 frames of bees, calm”.';
+
+  @override
+  String get voiceAskHive => 'Which hive? Say its number.';
+
+  @override
+  String get voiceAskApiary => 'Which apiary? Say its name.';
+
+  @override
+  String get voiceAskAgain => 'I didn\'t get that. Could you say it again?';
+
+  @override
+  String get voiceCorrect => 'Correct';
+
+  @override
+  String get voiceAnswer => 'Answer';
+
+  @override
+  String get voiceStartOver => 'Start over';
+
+  @override
+  String get voiceCorrectionHint =>
+      'If something\'s wrong, tap Correct and say: “no, 8 frames”, “clear the queen”, “hive 12”.';
+
+  @override
+  String get voiceHandsFree => 'Hands-free';
+
+  @override
+  String get voiceHandsFreeHint =>
+      'Listens on every hive by itself. Say “next” to save and move on, “stop” to turn it off.';
+
+  @override
+  String get voiceHandsFreeStopped => 'Hands-free is off.';
+
+  @override
+  String get voiceHotkey => 'Voice command by button';
+
+  @override
+  String get voiceHotkeyHint =>
+      'Listens when you press the headset button or hold volume up. The phone can stay in your pocket.';
 }

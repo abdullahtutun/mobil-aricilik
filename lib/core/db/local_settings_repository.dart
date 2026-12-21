@@ -25,6 +25,28 @@ class LocalSettingsRepository {
   Future<void> setMapWifiOnly({required bool enabled}) =>
       writeValue(mapWifiOnlyKey, '$enabled');
 
+  /// Sesli asistan kulaklık tuşu ya da ses açma tuşuna uzun basınca
+  /// açılsın; varsayılan kapalı (ses tuşunu başka işe almamak için).
+  static const voiceHotkeyKey = 'voice_hotkey';
+
+  Stream<bool> watchVoiceHotkey() =>
+      watchValue(voiceHotkeyKey).map((value) => value == 'true');
+
+  Future<void> setVoiceHotkey({required bool enabled}) =>
+      writeValue(voiceHotkeyKey, '$enabled');
+
+  /// Sesli asistanın ilk açılış ipuçları gösterildi.
+  static const voiceTipsSeenKey = 'voice_tips_seen';
+
+  Stream<bool> watchVoiceTipsSeen() =>
+      watchValue(voiceTipsSeenKey).map((value) => value == 'true');
+
+  Future<void> setVoiceTipsSeen() => writeValue(voiceTipsSeenKey, 'true');
+
+  /// Asistanın anlayamadığı son cümleler (JSON metin listesi). Yalnız bu
+  /// telefonda; arıcı isterse geri bildirimle gönderir. Çıkışta silinir.
+  static const voiceMissesKey = 'voice_misses';
+
   /// Tam zamanlı alarm izninin neden gerektiği bu telefonda bir kez
   /// anlatıldı; sonra yalnız Ayarlar'dan istenir.
   static const exactAlarmPromptedKey = 'exact_alarm_prompted';
@@ -176,6 +198,8 @@ class LocalSettingsRepository {
     analyticsInstallIdKey,
     pushEnabledKey,
     pushPermissionAskedKey,
+    voiceHotkeyKey,
+    voiceTipsSeenKey,
     varroaPercentKey,
     varroaPerDayKey,
     hiveOpeningTemperatureKey,

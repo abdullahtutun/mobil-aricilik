@@ -8251,4 +8251,43 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get inspectionVoiceNothing =>
       'فیلد بازدیدی نشنیدم. مثلاً: «ملکه را دیدم، ۷ قاب زنبور، آرام».';
+
+  @override
+  String get voiceAskHive => 'کدام کندو؟ شماره‌اش را بگو.';
+
+  @override
+  String get voiceAskApiary => 'کدام زنبورستان؟ نامش را بگو.';
+
+  @override
+  String get voiceAskAgain => 'متوجه نشدم. دوباره بگو؟';
+
+  @override
+  String get voiceCorrect => 'اصلاح';
+
+  @override
+  String get voiceAnswer => 'پاسخ';
+
+  @override
+  String get voiceStartOver => 'از نو';
+
+  @override
+  String get voiceCorrectionHint =>
+      'اگر اشتباه است، اصلاح را بزن و بگو؛ مثلاً «نه، ۸ قاب».';
+
+  @override
+  String get voiceHandsFree => 'بدون دست';
+
+  @override
+  String get voiceHandsFreeHint =>
+      'در هر کندو خودش گوش می‌دهد. «بعدی» ذخیره و رد می‌کند، «توقف» خاموش می‌کند.';
+
+  @override
+  String get voiceHandsFreeStopped => 'حالت بدون دست خاموش شد.';
+
+  @override
+  String get voiceHotkey => 'فرمان صوتی با دکمه';
+
+  @override
+  String get voiceHotkeyHint =>
+      'با دکمه هدست یا نگه‌داشتن افزایش صدا گوش می‌دهد.';
 }

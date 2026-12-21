@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$VoiceInspection {
 
- InspectionValues get values; Set<InspectionField> get fields; bool get save;
+ InspectionValues get values; Set<InspectionField> get fields; Set<InspectionField> get cleared; bool get save;
 /// Create a copy of VoiceInspection
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $VoiceInspectionCopyWith<VoiceInspection> get copyWith => _$VoiceInspectionCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as VoiceInspection;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VoiceInspection&&(identical(other.values, _this.values) || other.values == _this.values)&&const DeepCollectionEquality().equals(other.fields, _this.fields)&&(identical(other.save, _this.save) || other.save == _this.save));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VoiceInspection&&(identical(other.values, _this.values) || other.values == _this.values)&&const DeepCollectionEquality().equals(other.fields, _this.fields)&&const DeepCollectionEquality().equals(other.cleared, _this.cleared)&&(identical(other.save, _this.save) || other.save == _this.save));
 }
 
 
 @override
 int get hashCode {
   final _this = this as VoiceInspection;
-  return Object.hash(runtimeType,_this.values,const DeepCollectionEquality().hash(_this.fields),_this.save);
+  return Object.hash(runtimeType,_this.values,const DeepCollectionEquality().hash(_this.fields),const DeepCollectionEquality().hash(_this.cleared),_this.save);
 }
 
 @override
 String toString() {
   final _this = this as VoiceInspection;
-  return 'VoiceInspection(values: ${_this.values}, fields: ${_this.fields}, save: ${_this.save})';
+  return 'VoiceInspection(values: ${_this.values}, fields: ${_this.fields}, cleared: ${_this.cleared}, save: ${_this.save})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $VoiceInspectionCopyWith<$Res>  {
   factory $VoiceInspectionCopyWith(VoiceInspection value, $Res Function(VoiceInspection) _then) = _$VoiceInspectionCopyWithImpl;
 @useResult
 $Res call({
- InspectionValues values, Set<InspectionField> fields, bool save
+ InspectionValues values, Set<InspectionField> fields, Set<InspectionField> cleared, bool save
 });
 
 
@@ -68,10 +68,11 @@ class _$VoiceInspectionCopyWithImpl<$Res>
 
 /// Create a copy of VoiceInspection
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? values = null,Object? fields = null,Object? save = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? values = null,Object? fields = null,Object? cleared = null,Object? save = null,}) {
   return _then(VoiceInspection(
 values: null == values ? _self.values : values // ignore: cast_nullable_to_non_nullable
 as InspectionValues,fields: null == fields ? _self.fields : fields // ignore: cast_nullable_to_non_nullable
+as Set<InspectionField>,cleared: null == cleared ? _self.cleared : cleared // ignore: cast_nullable_to_non_nullable
 as Set<InspectionField>,save: null == save ? _self.save : save // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -167,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( InspectionValues values,  Set<InspectionField> fields,  bool save)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( InspectionValues values,  Set<InspectionField> fields,  Set<InspectionField> cleared,  bool save)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VoiceInspection() when $default != null:
-return $default(_that.values,_that.fields,_that.save);case _:
+return $default(_that.values,_that.fields,_that.cleared,_that.save);case _:
   return orElse();
 
 }
@@ -188,10 +189,10 @@ return $default(_that.values,_that.fields,_that.save);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( InspectionValues values,  Set<InspectionField> fields,  bool save)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( InspectionValues values,  Set<InspectionField> fields,  Set<InspectionField> cleared,  bool save)  $default,) {final _that = this;
 switch (_that) {
 case _VoiceInspection():
-return $default(_that.values,_that.fields,_that.save);case _:
+return $default(_that.values,_that.fields,_that.cleared,_that.save);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +209,10 @@ return $default(_that.values,_that.fields,_that.save);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( InspectionValues values,  Set<InspectionField> fields,  bool save)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( InspectionValues values,  Set<InspectionField> fields,  Set<InspectionField> cleared,  bool save)?  $default,) {final _that = this;
 switch (_that) {
 case _VoiceInspection() when $default != null:
-return $default(_that.values,_that.fields,_that.save);case _:
+return $default(_that.values,_that.fields,_that.cleared,_that.save);case _:
   return null;
 
 }
@@ -223,7 +224,7 @@ return $default(_that.values,_that.fields,_that.save);case _:
 
 
 class _VoiceInspection implements VoiceInspection {
-  const _VoiceInspection({this.values = const InspectionValues(),  Set<InspectionField> fields = const <InspectionField>{}, this.save = false}): _fields = fields;
+  const _VoiceInspection({this.values = const InspectionValues(),  Set<InspectionField> fields = const <InspectionField>{},  Set<InspectionField> cleared = const <InspectionField>{}, this.save = false}): _fields = fields,_cleared = cleared;
   
 
 @override@JsonKey() final  InspectionValues values;
@@ -232,6 +233,13 @@ class _VoiceInspection implements VoiceInspection {
   if (_fields is EqualUnmodifiableSetView) return _fields;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableSetView(_fields);
+}
+
+ final  Set<InspectionField> _cleared;
+@override@JsonKey() Set<InspectionField> get cleared {
+  if (_cleared is EqualUnmodifiableSetView) return _cleared;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_cleared);
 }
 
 @override@JsonKey() final  bool save;
@@ -246,18 +254,18 @@ _$VoiceInspectionCopyWith<_VoiceInspection> get copyWith => __$VoiceInspectionCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VoiceInspection&&(identical(other.values, values) || other.values == values)&&const DeepCollectionEquality().equals(other.fields, _fields)&&(identical(other.save, save) || other.save == save));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VoiceInspection&&(identical(other.values, values) || other.values == values)&&const DeepCollectionEquality().equals(other.fields, _fields)&&const DeepCollectionEquality().equals(other.cleared, _cleared)&&(identical(other.save, save) || other.save == save));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,values,const DeepCollectionEquality().hash(_fields),save);
+    return Object.hash(runtimeType,values,const DeepCollectionEquality().hash(_fields),const DeepCollectionEquality().hash(_cleared),save);
 }
 
 @override
 String toString() {
-    return 'VoiceInspection(values: $values, fields: $fields, save: $save)';
+    return 'VoiceInspection(values: $values, fields: $fields, cleared: $cleared, save: $save)';
 }
 
 
@@ -268,7 +276,7 @@ abstract mixin class _$VoiceInspectionCopyWith<$Res> implements $VoiceInspection
   factory _$VoiceInspectionCopyWith(_VoiceInspection value, $Res Function(_VoiceInspection) _then) = __$VoiceInspectionCopyWithImpl;
 @override @useResult
 $Res call({
- InspectionValues values, Set<InspectionField> fields, bool save
+ InspectionValues values, Set<InspectionField> fields, Set<InspectionField> cleared, bool save
 });
 
 
@@ -285,10 +293,11 @@ class __$VoiceInspectionCopyWithImpl<$Res>
 
 /// Create a copy of VoiceInspection
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? values = null,Object? fields = null,Object? save = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? values = null,Object? fields = null,Object? cleared = null,Object? save = null,}) {
   return _then(_VoiceInspection(
 values: null == values ? _self.values : values // ignore: cast_nullable_to_non_nullable
 as InspectionValues,fields: null == fields ? _self._fields : fields // ignore: cast_nullable_to_non_nullable
+as Set<InspectionField>,cleared: null == cleared ? _self._cleared : cleared // ignore: cast_nullable_to_non_nullable
 as Set<InspectionField>,save: null == save ? _self.save : save // ignore: cast_nullable_to_non_nullable
 as bool,
   ));

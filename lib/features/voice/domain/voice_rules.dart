@@ -7,6 +7,7 @@ import 'package:mobil_arici/features/inspections/domain/inspection_draft.dart';
 import 'package:mobil_arici/features/inspections/domain/inspection_rules.dart';
 import 'package:mobil_arici/features/voice/domain/voice_command.dart';
 import 'package:mobil_arici/features/voice/domain/voice_grammar.dart';
+import 'package:mobil_arici/features/voice/domain/voice_parser.dart';
 
 /// Sesle doldurulan muayenede ne oldu: yazılan alanlar ve işlemler;
 /// `superBlocked`: bal katı söylendi ama kovan ilacın bekleme süresinde,
@@ -26,33 +27,11 @@ typedef VoiceFill = ({
   required bool withdrawalLocked,
 }) {
   final said = voice.values;
-  var values = draft.values;
-  for (final field in voice.fields) {
-    values = switch (field) {
-      InspectionField.queenState => values.copyWith(
-        queenState: said.queenState,
-      ),
-      InspectionField.beeFrames => values.copyWith(beeFrames: said.beeFrames),
-      InspectionField.broodFrames => values.copyWith(
-        broodFrames: said.broodFrames,
-      ),
-      InspectionField.honeyFrames => values.copyWith(
-        honeyFrames: said.honeyFrames,
-      ),
-      InspectionField.temperament => values.copyWith(
-        temperament: said.temperament,
-      ),
-      InspectionField.swarmSigns => values.copyWith(
-        swarmSigns: said.swarmSigns,
-      ),
-      InspectionField.queenCells => values.copyWith(
-        queenCells: said.queenCells,
-      ),
-      InspectionField.diseaseSuspected => values.copyWith(
-        diseaseSuspected: said.diseaseSuspected,
-      ),
-    };
-  }
+  // Söylenenler ve silinenler, taslağın üstüne.
+  var values = mergeVoiceInspection(
+    VoiceInspection(values: draft.values),
+    voice.copyWith(values: said.copyWith(actions: const {})),
+  ).values;
   final superBlocked =
       withdrawalLocked &&
       said.actions.contains(InspectionAction.superAdded) &&
@@ -65,9 +44,15 @@ typedef VoiceFill = ({
   return (
     draft: draft.copyWith(
       values: values,
-      suggested: draft.suggested.difference(voice.fields),
+      suggested: draft.suggested
+          .difference(voice.fields)
+          .difference(voice.cleared),
     ),
-    fill: (fields: voice.fields, actions: actions, superBlocked: superBlocked),
+    fill: (
+      fields: {...voice.fields, ...voice.cleared},
+      actions: actions,
+      superBlocked: superBlocked,
+    ),
   );
 }
 

@@ -2174,5 +2174,17 @@
   "inspectionVoiceFill": "Per Sprache ausfüllen",
   "inspectionVoiceFilled": "Per Sprache ausgefüllt: {fields}. Prüfen und speichern.",
   "inspectionVoiceSuperBlocked": "Die Beute ist in einer Wartezeit; der Honigraum wurde nicht per Sprache hinzugefügt. Füge ihn bei Bedarf unter Maßnahmen mit Begründung hinzu.",
-  "inspectionVoiceNothing": "Ich habe keine Durchsichtsfelder gehört. Zum Beispiel: „Königin gesehen, 7 Waben mit Bienen, ruhig“."
+  "inspectionVoiceNothing": "Ich habe keine Durchsichtsfelder gehört. Zum Beispiel: „Königin gesehen, 7 Waben mit Bienen, ruhig“.",
+  "voiceAskHive": "Welches Volk? Sag die Nummer.",
+  "voiceAskApiary": "Welcher Bienenstand? Sag den Namen.",
+  "voiceAskAgain": "Das habe ich nicht verstanden. Noch einmal?",
+  "voiceCorrect": "Korrigieren",
+  "voiceAnswer": "Antworten",
+  "voiceStartOver": "Neu beginnen",
+  "voiceCorrectionHint": "Falls etwas falsch ist, tippe auf Korrigieren und sag z. B. „nein, 8 Waben“.",
+  "voiceHandsFree": "Freihändig",
+  "voiceHandsFreeHint": "Hört bei jedem Volk von selbst zu. „Weiter“ speichert, „Stopp“ beendet.",
+  "voiceHandsFreeStopped": "Freihändig ist aus.",
+  "voiceHotkey": "Sprachbefehl per Taste",
+  "voiceHotkeyHint": "Hört zu, wenn du die Headset-Taste drückst oder Lauter gedrückt hältst."
 }
