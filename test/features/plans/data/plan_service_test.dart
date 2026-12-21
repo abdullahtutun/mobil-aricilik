@@ -141,12 +141,5 @@ void main() {
           );
       expect(await saved(), isNull);
     });
-
-    test('beta notu kapatılınca kapalı kalır', () async {
-      final repository = PlanRepository(db);
-      expect(await repository.watchBetaNoticeDismissed().first, isFalse);
-      await repository.dismissBetaNotice();
-      expect(await repository.watchBetaNoticeDismissed().first, isTrue);
-    });
   });
 }

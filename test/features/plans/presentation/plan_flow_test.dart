@@ -117,41 +117,6 @@ bool _enabled(WidgetTester tester, String label) =>
     null;
 
 void main() {
-  group('beta notu', () {
-    testWidgets('Bugün en altta; Anladım deyince kalkar, Ayarlar’da durur', (
-      tester,
-    ) async {
-      final db = openTestDatabase();
-      await _open(tester, db: db, location: AppRoutes.today);
-
-      final title = find.text('Mobil Arıcı beta sürecinde');
-      await tester.scrollUntilVisible(title, 200);
-      expect(title, findsOneWidget);
-      expect(
-        find.textContaining('yıllık ücreti çok cüzi olacak Pro planına'),
-        findsOneWidget,
-      );
-      expect(
-        find.textContaining('neredeyse bütün özellikleri açık kalacak'),
-        findsOneWidget,
-      );
-      expect(find.textContaining('indirimden yararlanır'), findsOneWidget);
-
-      await _tap(tester, find.text('Anladım'));
-      expect(title, findsNothing);
-
-      // Ayarlar'da kapatılamaz biçimde durur.
-      final container = ProviderScope.containerOf(
-        tester.element(find.byType(Scaffold).first),
-      );
-      container.read(routerProvider).go(AppRoutes.settings);
-      await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(title, 300);
-      expect(title, findsOneWidget);
-      expect(find.text('Anladım'), findsNothing);
-    });
-  });
-
   group('planlar kapalı (şimdiki durum)', () {
     testWidgets('sınır yok: Plan satırı yok, 30 kovandan sonra da eklenir', (
       tester,

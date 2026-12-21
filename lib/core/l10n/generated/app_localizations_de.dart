@@ -8090,16 +8090,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickRecordNoApiary => 'Lege zuerst einen Bienenstand an.';
 
   @override
-  String get planBetaTitle => 'Mobil Arıcı ist in der Beta';
-
-  @override
-  String get planBetaBody =>
-      'Gerade sind alle Funktionen für alle kostenlos. Später wandern nur unbegrenzt viele Völker, die Nutzung im Team und die 7-Tage-Vorhersage in einen Pro-Tarif mit einer sehr kleinen Jahresgebühr; die kostenlose Version behält fast alle Funktionen der App. Unser Versprechen: Deine Einträge werden nie gelöscht oder gesperrt, du kannst deine Daten jederzeit kostenlos exportieren, und wer die App in der Beta aktiv nutzt, bekommt einen Rabatt auf Pro.';
-
-  @override
-  String get planBetaDismiss => 'Verstanden';
-
-  @override
   String get planLimitHivesTitle =>
       'Völker-Grenze des kostenlosen Tarifs erreicht';
 

@@ -2151,9 +2151,6 @@
   "todayHiveConflictsMessage": "{count, plural, other{{count} kovanın durumu iki kişi tarafından farklı kaydedildi. Doğru olanı seçmek için dokun.}}",
   "quickRecordNoApiary": "Kayıt için önce bir arılık ekle.",
 
-  "planBetaTitle": "Mobil Arıcı beta sürecinde",
-  "planBetaBody": "Şu an bütün özellikler herkese ücretsiz. İleride yalnız sınırsız kovan, ekip kullanımı ve 7 günlük hava tahmini, yıllık ücreti çok cüzi olacak Pro planına geçecek; ücretsiz sürümde uygulamanın neredeyse bütün özellikleri açık kalacak. Sözümüz: Girdiğin kayıtlar hiçbir zaman silinmez ya da kilitlenmez, verini her zaman ücretsiz dışa aktarabilirsin ve beta döneminde uygulamayı aktif kullananlar Pro'ya geçişte indirimden yararlanır.",
-  "planBetaDismiss": "Anladım",
   "planLimitHivesTitle": "Ücretsiz planın kovan sınırı doldu",
   "planLimitHivesMessage": "Ücretsiz planda aktif kovan sınırı: {limit}. Kayıtlı kovanların olduğu gibi kalır; yeni kovan eklemek için Pro'ya geçebilirsin.",
   "planLimitHivesBulk": "{count, plural, other{Ücretsiz planda {count} kovan daha ekleyebilirsin.}}",

@@ -17,7 +17,6 @@ import 'package:mobil_arici/core/utils/app_format.dart';
 import 'package:mobil_arici/features/hives/presentation/hive_providers.dart';
 import 'package:mobil_arici/features/organization/presentation/organization_providers.dart';
 import 'package:mobil_arici/features/plans/presentation/plan_providers.dart';
-import 'package:mobil_arici/features/plans/presentation/plan_widgets.dart';
 import 'package:mobil_arici/features/tasks/domain/task.dart';
 import 'package:mobil_arici/features/tasks/domain/task_rules.dart';
 import 'package:mobil_arici/features/tasks/presentation/widgets/task_list.dart';
@@ -170,14 +169,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             SizedBox(height: spacing.xl),
             Padding(padding: padded, child: const _TodayTasks()),
           ],
-          // En altta: saha işinin önüne geçmesin; "Anladım" deyince kalkar.
-          TodayBetaNotice(
-            padding: EdgeInsetsDirectional.only(
-              start: spacing.lg,
-              end: spacing.lg,
-              top: spacing.xl,
-            ),
-          ),
         ],
       ),
     );

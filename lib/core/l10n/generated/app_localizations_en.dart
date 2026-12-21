@@ -8032,16 +8032,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickRecordNoApiary => 'Add an apiary first to record.';
 
   @override
-  String get planBetaTitle => 'Mobil Arıcı is in beta';
-
-  @override
-  String get planBetaBody =>
-      'Right now every feature is free for everyone. Later, only unlimited hives, team use and the 7-day forecast will move to a Pro plan with a very small yearly fee; the free version keeps almost every feature of the app. Our promise: your records are never deleted or locked, you can always export your data for free, and people who actively use the app during the beta get a discount on Pro.';
-
-  @override
-  String get planBetaDismiss => 'Got it';
-
-  @override
   String get planLimitHivesTitle => 'Free plan hive limit reached';
 
   @override

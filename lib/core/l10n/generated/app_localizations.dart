@@ -12755,24 +12755,6 @@ abstract class AppLocalizations {
   /// **'Add an apiary first to record.'**
   String get quickRecordNoApiary;
 
-  /// Title of the beta notice on Today and in Settings.
-  ///
-  /// In en, this message translates to:
-  /// **'Mobil Arıcı is in beta'**
-  String get planBetaTitle;
-
-  /// Beta notice: everything free now; later only unlimited hives, team use and the 7-day forecast become Pro with a very small yearly fee; promises (no deletion or lock, free export, beta users get a discount).
-  ///
-  /// In en, this message translates to:
-  /// **'Right now every feature is free for everyone. Later, only unlimited hives, team use and the 7-day forecast will move to a Pro plan with a very small yearly fee; the free version keeps almost every feature of the app. Our promise: your records are never deleted or locked, you can always export your data for free, and people who actively use the app during the beta get a discount on Pro.'**
-  String get planBetaBody;
-
-  /// Button that hides the beta notice on Today.
-  ///
-  /// In en, this message translates to:
-  /// **'Got it'**
-  String get planBetaDismiss;
-
   /// Hive form when the free plan's active hive limit is reached.
   ///
   /// In en, this message translates to:

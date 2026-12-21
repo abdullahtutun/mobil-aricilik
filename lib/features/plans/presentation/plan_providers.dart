@@ -42,11 +42,6 @@ Stream<StoredPlanStatus?> storedPlan(Ref ref) {
 PlanStatus currentPlan(Ref ref) =>
     effectivePlan(ref.watch(storedPlanProvider).value, clock.now());
 
-/// Bugün'deki beta notu kapatıldı mı.
-@riverpod
-Stream<bool> betaNoticeDismissed(Ref ref) =>
-    ref.watch(planRepositoryProvider).watchBetaNoticeDismissed();
-
 /// Mağazadaki Pro paketleri; satın alma kurulu değilse ya da işletme yoksa
 /// boş. Hata [PurchaseException] olarak gelir.
 @riverpod

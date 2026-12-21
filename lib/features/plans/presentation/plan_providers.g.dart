@@ -240,45 +240,6 @@ final class CurrentPlanProvider
 
 String _$currentPlanHash() => r'cecec85bc3727a78220471fe8c0ea69a8b2c7698';
 
-/// Bugün'deki beta notu kapatıldı mı.
-
-@ProviderFor(betaNoticeDismissed)
-final betaNoticeDismissedProvider = BetaNoticeDismissedProvider._();
-
-/// Bugün'deki beta notu kapatıldı mı.
-
-final class BetaNoticeDismissedProvider
-    extends $FunctionalProvider<AsyncValue<bool>, bool, Stream<bool>>
-    with $FutureModifier<bool>, $StreamProvider<bool> {
-  /// Bugün'deki beta notu kapatıldı mı.
-  BetaNoticeDismissedProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'betaNoticeDismissedProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$betaNoticeDismissedHash();
-
-  @$internal
-  @override
-  $StreamProviderElement<bool> $createElement($ProviderPointer pointer) =>
-      $StreamProviderElement(pointer);
-
-  @override
-  Stream<bool> create(Ref ref) {
-    return betaNoticeDismissed(ref);
-  }
-}
-
-String _$betaNoticeDismissedHash() =>
-    r'c2d7b862a28ac8f6412059fa403bf08ad035d8d6';
-
 /// Mağazadaki Pro paketleri; satın alma kurulu değilse ya da işletme yoksa
 /// boş. Hata [PurchaseException] olarak gelir.
 
@@ -324,7 +285,7 @@ final class PlanOffersProvider
   }
 }
 
-String _$planOffersHash() => r'4c73c612ece5266309f86e4b3c434be76b703b9b';
+String _$planOffersHash() => r'7ead34dc29a1bd93f485a4f27bc03e28703582d4';
 
 /// Planlar açık mı: Pro ekranı ve satın alma yalnız o zaman görünür.
 

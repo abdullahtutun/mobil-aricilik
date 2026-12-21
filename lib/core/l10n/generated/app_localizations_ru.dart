@@ -8260,16 +8260,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickRecordNoApiary => 'Сначала добавьте пасеку.';
 
   @override
-  String get planBetaTitle => 'Mobil Arıcı в бета-версии';
-
-  @override
-  String get planBetaBody =>
-      'Сейчас все функции бесплатны для всех. Позже только неограниченное число ульев, работа в команде и прогноз на 7 дней перейдут в тариф Pro с очень небольшой годовой платой; в бесплатной версии остаются почти все функции приложения. Наше обещание: ваши записи никогда не удаляются и не блокируются, вы всегда можете бесплатно выгрузить свои данные, а те, кто активно пользуется приложением во время беты, получат скидку на Pro.';
-
-  @override
-  String get planBetaDismiss => 'Понятно';
-
-  @override
   String get planLimitHivesTitle => 'Достигнут лимит ульев бесплатного тарифа';
 
   @override

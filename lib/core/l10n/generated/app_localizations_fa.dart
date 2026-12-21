@@ -8011,16 +8011,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get quickRecordNoApiary => 'ابتدا یک زنبورستان اضافه کنید.';
 
   @override
-  String get planBetaTitle => 'Mobil Arıcı در مرحله بتا است';
-
-  @override
-  String get planBetaBody =>
-      'در حال حاضر همه امکانات برای همه رایگان است. بعدها فقط کندوی نامحدود، کار تیمی و پیش‌بینی 7 روزه به طرح Pro با هزینه سالانه بسیار ناچیز منتقل می‌شود؛ نسخه رایگان تقریباً همه امکانات برنامه را حفظ می‌کند. قول ما: سوابق شما هرگز حذف یا قفل نمی‌شود، همیشه می‌توانید داده‌هایتان را رایگان خروجی بگیرید و کسانی که در دوره بتا فعالانه از برنامه استفاده می‌کنند، برای Pro تخفیف می‌گیرند.';
-
-  @override
-  String get planBetaDismiss => 'متوجه شدم';
-
-  @override
   String get planLimitHivesTitle => 'سقف کندوی طرح رایگان پر شد';
 
   @override

@@ -12,10 +12,9 @@ import 'package:mobil_arici/features/organization/presentation/organization_prov
 import 'package:mobil_arici/features/plans/data/purchase_service.dart';
 import 'package:mobil_arici/features/plans/domain/plan_status.dart';
 import 'package:mobil_arici/features/plans/presentation/plan_providers.dart';
-import 'package:mobil_arici/features/plans/presentation/plan_widgets.dart';
 import 'package:mobil_arici/features/team/presentation/team_providers.dart';
 
-/// Plan: işletmenin planı, beta notu, Pro ile gelen üç özellik ve geri
+/// Plan: işletmenin planı, Pro ile gelen üç özellik ve geri
 /// kalan her şeyin ücretsiz olduğu. Planlar açıksa ve bu yapıda satın alma
 /// kuruluysa işletme sahibi mağazadaki paketleri görür ve satın alır;
 /// abonelik işletmeye aittir, ekipteki herkes Pro'yu kullanır.
@@ -65,8 +64,6 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
               ),
             ],
           ),
-          SizedBox(height: spacing.xl),
-          const BetaNoticeCard(),
           SizedBox(height: spacing.xl),
           SectionCard(
             title: l10n.planProFeaturesTitle,

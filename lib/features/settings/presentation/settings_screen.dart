@@ -28,7 +28,6 @@ import 'package:mobil_arici/features/offline_maps/presentation/offline_maps_prov
 import 'package:mobil_arici/features/organization/domain/role_permissions.dart';
 import 'package:mobil_arici/features/plans/domain/plan_status.dart';
 import 'package:mobil_arici/features/plans/presentation/plan_providers.dart';
-import 'package:mobil_arici/features/plans/presentation/plan_widgets.dart';
 import 'package:mobil_arici/features/tasks/presentation/task_push.dart';
 import 'package:mobil_arici/features/tasks/presentation/task_reminders.dart';
 import 'package:mobil_arici/features/team/presentation/team_providers.dart';
@@ -40,7 +39,7 @@ import 'package:mobil_arici/features/weather/presentation/widgets/weather_labels
 /// verisi paylaş", offline haritalar, Excel'e dışa aktarma), varroa ve kovan
 /// açma eşikleri, Android'de hatırlatıcıların tam saatinde çalması (kapalıysa
 /// dokununca sistem ayarı açılır), hesap (planlar açıksa plan satırı, çıkış,
-/// Hesabımı sil) ve en altta beta notu. Bütün seçimler bu telefonun yerel
+/// Hesabımı sil). Bütün seçimler bu telefonun yerel
 /// DB'sinde kalıcı ve çıkışta silinmez. Ülke burada seçilmez, yalnız
 /// gösterilir.
 class SettingsScreen extends ConsumerWidget {
@@ -209,8 +208,6 @@ class SettingsScreen extends ConsumerWidget {
             label: l10n.settingsDeleteAccount,
             onPressed: () => unawaited(_openAccountDeletion(context, ref)),
           ),
-          sectionGap,
-          const BetaNoticeCard(),
           if (ref.watch(appVersionProvider).value case (
             :final version,
             :final patch,

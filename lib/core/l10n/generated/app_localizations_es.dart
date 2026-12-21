@@ -8086,16 +8086,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quickRecordNoApiary => 'Primero añade un colmenar.';
 
   @override
-  String get planBetaTitle => 'Mobil Arıcı está en beta';
-
-  @override
-  String get planBetaBody =>
-      'Ahora mismo todas las funciones son gratis para todos. Más adelante, solo las colmenas ilimitadas, el uso en equipo y el pronóstico de 7 días pasarán a un plan Pro con una cuota anual muy pequeña; la versión gratuita mantiene casi todas las funciones de la app. Nuestra promesa: tus registros nunca se borran ni se bloquean, siempre puedes exportar tus datos gratis y quienes usen la app activamente durante la beta tendrán un descuento en Pro.';
-
-  @override
-  String get planBetaDismiss => 'Entendido';
-
-  @override
   String get planLimitHivesTitle =>
       'Llegaste al límite de colmenas del plan gratuito';
 

@@ -7787,16 +7787,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get quickRecordNoApiary => 'Kayıt için önce bir arılık ekle.';
 
   @override
-  String get planBetaTitle => 'Mobil Arıcı beta sürecinde';
-
-  @override
-  String get planBetaBody =>
-      'Şu an bütün özellikler herkese ücretsiz. İleride yalnız sınırsız kovan, ekip kullanımı ve 7 günlük hava tahmini, yıllık ücreti çok cüzi olacak Pro planına geçecek; ücretsiz sürümde uygulamanın neredeyse bütün özellikleri açık kalacak. Sözümüz: Girdiğin kayıtlar hiçbir zaman silinmez ya da kilitlenmez, verini her zaman ücretsiz dışa aktarabilirsin ve beta döneminde uygulamayı aktif kullananlar Pro\'ya geçişte indirimden yararlanır.';
-
-  @override
-  String get planBetaDismiss => 'Anladım';
-
-  @override
   String get planLimitHivesTitle => 'Ücretsiz planın kovan sınırı doldu';
 
   @override

@@ -1393,3 +1393,9 @@ Kullanıcıyla kararlaştırıldı: bu işler en sona bırakıldı.
 - `core/utils/legal_links.dart`: `privacyPolicyUri` ve `termsOfUseUri` (kaynaklar `docs/legal/privacy-policy.html`, `docs/legal/terms-of-service.html`); ayarlardaki yerel tanım kaldırıldı.
 - Ayarlar → Veri'de "Kullanım koşulları" satırı (`settingsTermsOfUse`, 9 dil) gizlilik politikasının altında; Plan ekranının altında ikisi de `ListGroup` ile açılıyor. Testler: ayarlar ve plan ekranı link testleri.
 - **Kullanıcı yapacak:** `terms-of-service.html` şu an `https://www.tutunsoft.com/mobil-arici/terms-of-service.html` adresinde 404; uygulama içi linkin çalışması için sayfayı siteye yükle (privacy-policy.html gibi). App Store açıklamalarına EULA linki de eklenmeli.
+
+## Beta notu kaldırıldı (2026-12-21)
+
+- Kullanıcı isteğiyle beta notu (Bugün, Ayarlar, Plan ekranı) kaldırıldı: `BetaNoticeCard`, `TodayBetaNotice`, `betaNoticeDismissed` provider'ı, `PlanRepository`'deki kapatma anahtarı, `planBeta*` ARB anahtarları (9 dil) ve testleri.
+- Not: prod'da `PLANS_ENABLED` hâlâ kapalıysa herkes sınırsız kullanmaya devam eder, ama artık uygulamada bunu söyleyen bir not yok. Planları açmak için Coolify'da `PLANS_ENABLED=true`.
+- Bilinen sorun: `components_golden_test.dart` goldenları bu değişiklikten önce de kırıktı (17 test); `failures/` görselleri depoda izleniyor.

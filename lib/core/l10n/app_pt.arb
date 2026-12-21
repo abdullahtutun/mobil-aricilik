@@ -2106,9 +2106,6 @@
   "todayHiveConflictsMessage": "{count, plural, =1{Duas pessoas registraram de forma diferente o status de 1 colmeia. Toque para escolher o certo.} other{Duas pessoas registraram de forma diferente o status de {count} colmeias. Toque para escolher os certos.}}",
   "quickRecordNoApiary": "Primeiro adicione um apiário.",
 
-  "planBetaTitle": "O Mobil Arıcı está em beta",
-  "planBetaBody": "No momento, todos os recursos são gratuitos para todos. Mais adiante, apenas colmeias ilimitadas, o uso em equipe e a previsão de 7 dias passarão para um plano Pro com uma taxa anual bem pequena; a versão gratuita mantém quase todos os recursos do app. Nossa promessa: seus registros nunca são apagados nem bloqueados, você sempre pode exportar seus dados de graça e quem usar o app ativamente durante a beta terá desconto no Pro.",
-  "planBetaDismiss": "Entendi",
   "planLimitHivesTitle": "Limite de colmeias do plano gratuito atingido",
   "planLimitHivesMessage": "Limite de colmeias ativas no plano gratuito: {limit}. Suas colmeias continuam como estão; para adicionar novas, você pode mudar para o Pro.",
   "planLimitHivesBulk": "{count, plural, =1{No plano gratuito você pode adicionar mais 1 colmeia.} other{No plano gratuito você pode adicionar mais {count} colmeias.}}",

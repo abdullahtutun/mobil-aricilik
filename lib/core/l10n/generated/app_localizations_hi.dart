@@ -8029,16 +8029,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get quickRecordNoApiary => 'रिकॉर्ड के लिए पहले एक फार्म जोड़ें।';
 
   @override
-  String get planBetaTitle => 'Mobil Arıcı बीटा में है';
-
-  @override
-  String get planBetaBody =>
-      'अभी सभी सुविधाएँ सबके लिए मुफ़्त हैं। आगे चलकर केवल असीमित छत्ते, टीम में उपयोग और 7 दिन का मौसम पूर्वानुमान बहुत कम सालाना शुल्क वाले Pro प्लान में जाएँगे; मुफ़्त संस्करण में ऐप की लगभग सभी सुविधाएँ बनी रहती हैं। हमारा वादा: आपके रिकॉर्ड कभी हटाए या लॉक नहीं किए जाते, आप अपना डेटा हमेशा मुफ़्त में निर्यात कर सकते हैं, और बीटा के दौरान ऐप का सक्रिय उपयोग करने वालों को Pro पर छूट मिलेगी।';
-
-  @override
-  String get planBetaDismiss => 'समझ गया';
-
-  @override
   String get planLimitHivesTitle => 'मुफ़्त प्लान की छत्तों की सीमा पूरी हुई';
 
   @override
