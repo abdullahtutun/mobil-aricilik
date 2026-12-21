@@ -68,6 +68,14 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
   var _lastText = '';
   var _onDevice = true;
 
+  /// Bu oturumda tanıyıcı "dinliyorum" dedi mi. Önceki oturumun geç gelen
+  /// "bitti" durumu ve zaman aşımı hatası yeni oturumu kapatmasın diye,
+  /// dinleme başlamadan gelen bu sinyaller yok sayılır.
+  var _active = false;
+
+  /// Tanıyıcı hiç sonuç vermezse dinleme bu süre sonunda biter.
+  Timer? _watchdog;
+
   @override
   Stream<SpeechTranscript> listen({
     required String languageCode,
@@ -78,6 +86,14 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
     _current = controller;
     _lastText = '';
     _onDevice = true;
+    _active = false;
+    _watchdog?.cancel();
+    _watchdog = Timer(listenFor + pauseFor * 2, () {
+      if (identical(_current, controller)) {
+        _fail(controller, SpeechFailure.noMatch);
+        unawaited(_speech.cancel());
+      }
+    });
     unawaited(_start(controller, languageCode, phrases));
     return controller.stream;
   }
@@ -100,6 +116,8 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
               : SpeechFailure.permissionDenied,
         );
       }
+      // Önceki oturum (ör. zaman aşımıyla biten) hâlâ açıksa kapat.
+      if (_speech.isListening) await _speech.cancel();
       final locale = await _localeFor(languageCode);
       if (locale == null) {
         return _fail(controller, SpeechFailure.unavailable);
@@ -120,6 +138,7 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
   ) async {
     _localeId = localeId;
     _phrases = phrases;
+    _active = false;
     await _speech.listen(
       onResult: _onResult,
       listenOptions: SpeechListenOptions(
@@ -156,9 +175,13 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
   }
 
   void _onStatus(String status) {
+    if (status == SpeechToText.listeningStatus) {
+      if (_current != null) _active = true;
+      return;
+    }
     // Bazı cihazlar son sonucu vermeden "done" der; o ana kadarki metin
     // son sonuç olur.
-    if (status != SpeechToText.doneStatus) return;
+    if (status != SpeechToText.doneStatus || !_active) return;
     final controller = _current;
     if (controller == null || controller.isClosed) return;
     if (_lastText.trim().isEmpty) {
@@ -173,6 +196,8 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
     final controller = _current;
     if (controller == null || controller.isClosed) return;
     final failure = speechFailureFor(error.errorMsg);
+    // Önceki oturumdan kalan zaman aşımı.
+    if (failure == SpeechFailure.noMatch && !_active) return;
     // İnternetsiz tanıma bu dilde yoksa bir kez sistemin tanımasıyla.
     final localeId = _localeId;
     if (_onDevice && failure == SpeechFailure.unavailable && localeId != null) {
@@ -204,6 +229,9 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
   Future<void> _close() async {
     final controller = _current;
     _current = null;
+    _active = false;
+    _watchdog?.cancel();
+    _watchdog = null;
     if (controller != null && !controller.isClosed) await controller.close();
   }
 
