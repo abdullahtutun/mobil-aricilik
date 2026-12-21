@@ -8370,4 +8370,109 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get voiceHotkeyHint =>
       'Escucha al pulsar el botón del auricular o mantener subir volumen.';
+
+  @override
+  String get voiceMissesTitle => 'Frases no entendidas';
+
+  @override
+  String get voiceMissesIntro =>
+      'Las últimas frases que el asistente no entendió quedan solo en este teléfono. Envíalas y lo mejoraremos.';
+
+  @override
+  String get voiceMissesEmpty => 'No hay nada';
+
+  @override
+  String get voiceMissesEmptyHint => 'Las frases no entendidas aparecen aquí.';
+
+  @override
+  String get voiceMissesSend => 'Enviar';
+
+  @override
+  String get voiceMissesClear => 'Borrar';
+
+  @override
+  String get voiceMissesSent =>
+      'Enviado, gracias. Sin internet se envía al conectar.';
+
+  @override
+  String get voiceMissesFeedbackHeader =>
+      'Frases que el asistente de voz no entendió';
+
+  @override
+  String voicePendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Quedan $count comandos más',
+      one: 'Queda 1 comando más',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceUnderstoodOnline =>
+      'Lo entendí en línea; revisa bien el formulario.';
+
+  @override
+  String get voiceCommandTreat => 'Tratamiento';
+
+  @override
+  String get voiceCommandVarroa => 'Conteo de varroa';
+
+  @override
+  String get voiceCommandQueen => 'Nueva reina';
+
+  @override
+  String get voiceCommandHarvest => 'Cosecha';
+
+  @override
+  String get voiceCommandLastInspection => 'Última inspección';
+
+  @override
+  String get voiceCommandToday => 'Tareas de hoy';
+
+  @override
+  String get voiceOpenTreatment => 'Abrir tratamiento';
+
+  @override
+  String get voiceOpenVarroa => 'Abrir conteo';
+
+  @override
+  String get voiceOpenQueen => 'Abrir reina';
+
+  @override
+  String get voiceOpenHarvest => 'Abrir cosecha';
+
+  @override
+  String get voiceDone => 'Listo';
+
+  @override
+  String voiceAnswerLastInspection(String hive, String date) {
+    return '$hive se inspeccionó por última vez el $date';
+  }
+
+  @override
+  String voiceAnswerNeverInspected(String hive) {
+    return '$hive aún no se ha inspeccionado';
+  }
+
+  @override
+  String get voiceAnswerNoTasks => 'No tienes tareas pendientes hoy';
+
+  @override
+  String voiceAnswerTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hoy tienes $count tareas',
+      one: 'Hoy tienes 1 tarea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceExampleTreat => '“Traté la colmena 12”';
+
+  @override
+  String get voiceExampleQuestion => '“¿Cuándo se inspeccionó la colmena 12?”';
 }

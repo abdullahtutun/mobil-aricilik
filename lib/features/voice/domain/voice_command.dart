@@ -82,10 +82,52 @@ final class TaskVoiceCommand extends VoiceCommand {
   final String? hiveNumber;
 }
 
+/// Sesle açılan kayıt formu: alanları formda seçilir, asistan yalnız
+/// kovanı (hasatta arılığı) bulur.
+enum VoiceRecordKind { treat, varroa, queen, harvest }
+
+/// Kovana (ya da [wholeApiary] ile arılığın tümüne) ilaç, varroa ölçümü,
+/// yeni ana ya da arılığa hasat formu.
+final class RecordVoiceCommand extends VoiceCommand {
+  const new({required this.kind, this.hiveNumber, this.wholeApiary = false});
+
+  final VoiceRecordKind kind;
+  final bool wholeApiary;
+
+  @override
+  final String? hiveNumber;
+}
+
+/// Sesle sorulan: kayıt açmaz, cevabı sesle okunur.
+enum VoiceQueryKind {
+  /// "12 en son ne zaman muayene edildi?"
+  lastInspection,
+
+  /// "Bugün ne işim var?"
+  today,
+}
+
+final class QueryVoiceCommand extends VoiceCommand {
+  const new({required this.kind, this.hiveNumber});
+
+  final VoiceQueryKind kind;
+
+  @override
+  final String? hiveNumber;
+}
+
 /// Söylenenden komut çıkmadı.
 final class UnknownVoiceCommand extends VoiceCommand {
   const new();
 
   @override
   String? get hiveNumber => null;
+}
+
+/// Bir cümleden çıkan komutlardan biri ve onun söylendiği parça.
+final class VoiceUtterance {
+  const new({required this.text, required this.command});
+
+  final String text;
+  final VoiceCommand command;
 }

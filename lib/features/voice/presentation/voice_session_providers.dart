@@ -1,4 +1,8 @@
 import 'package:mobil_arici/core/db/local_settings_provider.dart';
+import 'package:mobil_arici/core/services/pocketbase_client_provider.dart';
+import 'package:mobil_arici/features/voice/data/voice_interpreter_service.dart';
+import 'package:mobil_arici/features/voice/data/voice_miss_repository.dart';
+import 'package:mobil_arici/features/voice/domain/voice_command.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'voice_session_providers.g.dart';
@@ -49,3 +53,38 @@ Stream<bool> voiceHotkeyEnabled(Ref ref) =>
 @Riverpod(keepAlive: true)
 Stream<bool> voiceTipsSeen(Ref ref) =>
     ref.watch(localSettingsRepositoryProvider).watchVoiceTipsSeen();
+
+@Riverpod(keepAlive: true)
+VoiceMissRepository voiceMissRepository(Ref ref) =>
+    VoiceMissRepository(ref.watch(localSettingsRepositoryProvider));
+
+/// Asistanın anlayamadığı cümleler (bu telefonda, en yeni önce).
+@riverpod
+Stream<List<String>> voiceMisses(Ref ref) =>
+    ref.watch(voiceMissRepositoryProvider).watch();
+
+/// Bir cümlede söylenen komutlardan henüz açılmayanlar ("5'e şurup, bir de
+/// yarın ilaç hatırlat"da görev). İlki açılınca burada bekler; asistan
+/// yeniden açılınca sıradakiyle başlar. Uygulama açık kaldığı sürece yaşar.
+@Riverpod(keepAlive: true)
+class VoicePendingCommands extends _$VoicePendingCommands {
+  @override
+  List<VoiceUtterance> build() => const [];
+
+  // Notifier'da setter yerine yöntem: çağıran yer okunaklı kalsın.
+  // ignore: use_setters_to_change_properties
+  void replace(List<VoiceUtterance> commands) => state = commands;
+
+  /// Sıradakini verir ve listeden çıkarır; yoksa null.
+  VoiceUtterance? take() {
+    if (state.isEmpty) return null;
+    final next = state.first;
+    state = state.skip(1).toList();
+    return next;
+  }
+}
+
+/// İnternetle anlama (telefonun kuralları anlamayınca).
+@Riverpod(keepAlive: true)
+VoiceInterpreterService voiceInterpreterService(Ref ref) =>
+    PocketBaseVoiceInterpreterService(ref.watch(pocketbaseClientProvider));

@@ -123,4 +123,159 @@ void main() {
     expect(saysStopListening('dur', tr), isTrue);
     expect(saysStopListening('7 arılı', tr), isFalse);
   });
+
+  group('eşanlamlılar ve yöresel söyleyiş', () {
+    test('ballık, kurtlu, sırlı, yüksük, kireç', () {
+      final voice = parseVoiceInspectionText(
+        'ballık koydum, 4 kurtlu, 3 sırlı, yüksük yok, kireç var',
+        tr,
+      );
+      expect(voice.values.actions, {InspectionAction.superAdded});
+      expect(voice.values.broodFrames, 4);
+      expect(voice.values.honeyFrames, 3);
+      expect(voice.values.queenCells, QueenCells.none);
+      expect(voice.values.diseaseSuspected, isTrue);
+    });
+
+    test('"kovanlara mama verdim" besleme; "şeker suyu" şurup', () {
+      final feed = parse('hepsine mama verdim') as FeedVoiceCommand;
+      expect(feed.wholeApiary, isTrue);
+      final syrup = parse('5 numaraya 2 litre şeker suyu') as FeedVoiceCommand;
+      expect(syrup.hiveNumber, '5');
+      expect(syrup.amount, 2);
+    });
+
+    test('muayene denince besleme işlem olarak kalır', () {
+      final command = parse('12 numarayı muayene ettim mama verdim');
+      expect(command, isA<InspectVoiceCommand>());
+    });
+
+    test('İngilizce: honey box, sugar water, chalkbrood', () {
+      final voice = parseVoiceInspectionText(
+        'added a honey box, chalkbrood seen',
+        en,
+      );
+      expect(voice.values.actions, {InspectionAction.superAdded});
+      expect(voice.values.diseaseSuspected, isTrue);
+      expect(parse('feed hive 3 sugar water', en), isA<FeedVoiceCommand>());
+    });
+  });
+
+  group('bir cümlede birden çok komut', () {
+    List<VoiceUtterance> many(String text, [VoiceGrammar? g]) =>
+        parseVoiceCommands(text, g ?? tr, today: today);
+
+    test('"5\'e şurup verdim, yarın da ilaç hatırlat" besleme ve görev', () {
+      final commands = many("5'e 2 litre şurup verdim, yarın da ilaç hatırlat");
+      expect(commands.map((c) => c.command.runtimeType), [
+        FeedVoiceCommand,
+        TaskVoiceCommand,
+      ]);
+      expect(commands.first.command.hiveNumber, '5');
+      expect((commands.last.command as TaskVoiceCommand).day, isNotNull);
+    });
+
+    test('virgüllü muayene tek komut', () {
+      final commands = many('12 numara, ana var, 7 arılı, sakin');
+      expect(commands, hasLength(1));
+      final inspect = commands.single.command as InspectVoiceCommand;
+      expect(inspect.hiveNumber, '12');
+      expect(inspect.inspection.values.beeFrames, 7);
+    });
+
+    test('"bir de" aynı türde iki komutu da ayırır', () {
+      final commands = many("5'e şurup ver bir de 7'ye kek ver");
+      expect(commands, hasLength(2));
+      expect(commands.last.command.hiveNumber, '7');
+      expect(
+        (commands.last.command as FeedVoiceCommand).kind,
+        FeedingKind.beeCake,
+      );
+    });
+
+    test('"5. kovan" sıra sayısı bölünmez', () {
+      expect(many('5. kovanı muayene ettim. ana var'), hasLength(1));
+    });
+
+    test('İngilizce "and then"', () {
+      final commands = many(
+        'inspect hive 3 queen seen and then remind me tomorrow to add supers',
+        en,
+      );
+      expect(commands.map((c) => c.command.runtimeType), [
+        InspectVoiceCommand,
+        TaskVoiceCommand,
+      ]);
+    });
+  });
+
+  group('yeni komutlar', () {
+    test('ilaç: kovan numarası ve arılığın tümü', () {
+      final one = parse("12'ye ilaç verdim") as RecordVoiceCommand;
+      expect(one.kind, VoiceRecordKind.treat);
+      expect(one.hiveNumber, '12');
+      final all = parse('bütün kovanlara okzalik attım') as RecordVoiceCommand;
+      expect(all.wholeApiary, isTrue);
+    });
+
+    test('varroa, ana ve hasat', () {
+      expect(
+        (parse('5 numarada varroa saydım') as RecordVoiceCommand).kind,
+        VoiceRecordKind.varroa,
+      );
+      final queen = parse('7 numaralı kovana ana verdim') as RecordVoiceCommand;
+      expect(queen.kind, VoiceRecordKind.queen);
+      expect(queen.hiveNumber, '7');
+      final harvest = parse('bugün bal sağdık') as RecordVoiceCommand;
+      expect(harvest.kind, VoiceRecordKind.harvest);
+      expect(harvest.hiveNumber, isNull);
+      expect(
+        (parse('requeened hive 4', en) as RecordVoiceCommand).kind,
+        VoiceRecordKind.queen,
+      );
+    });
+
+    test('"ana ızgarası taktım" ana vermek değil, muayene işlemi', () {
+      expect(parse('ana ızgarası taktım'), isA<InspectVoiceCommand>());
+    });
+
+    test('muayene denince kayıt formu açılmaz', () {
+      expect(parse('12 muayene, ilaç verdim'), isA<InspectVoiceCommand>());
+    });
+
+    test('ilaç hatırlatması görevdir', () {
+      expect(parse('yarın ilaç vermeyi hatırlat'), isA<TaskVoiceCommand>());
+    });
+
+    test('sorular', () {
+      final last =
+          parse('12 en son ne zaman muayene edildi') as QueryVoiceCommand;
+      expect(last.kind, VoiceQueryKind.lastInspection);
+      expect(last.hiveNumber, '12');
+      expect(
+        (parse('bugün ne işim var') as QueryVoiceCommand).kind,
+        VoiceQueryKind.today,
+      );
+      expect(
+        (parse(
+          'when was hive 3 last inspected',
+          en,
+        ) as QueryVoiceCommand).hiveNumber,
+        '3',
+      );
+      expect(
+        (parse('what do i have today', en) as QueryVoiceCommand).kind,
+        VoiceQueryKind.today,
+      );
+    });
+
+    test('düzeltme: kovan numarası kayda yazılır', () {
+      final command = refine(
+        const RecordVoiceCommand(kind: VoiceRecordKind.treat),
+        '9',
+      ) as RecordVoiceCommand;
+      expect(command.kind, VoiceRecordKind.treat);
+      expect(command.hiveNumber, '9');
+    });
+  });
 }

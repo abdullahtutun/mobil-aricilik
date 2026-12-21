@@ -8067,4 +8067,109 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get voiceHotkeyHint =>
       'Kulaklığın tuşu ya da ses açma tuşuna uzun basınca dinler. Telefon cepte kalabilir.';
+
+  @override
+  String get voiceMissesTitle => 'Anlaşılamayan cümleler';
+
+  @override
+  String get voiceMissesIntro =>
+      'Asistanın anlayamadığı son cümleler yalnız bu telefonda durur. Gönderirsen sözlüğe senin söyleyişlerini ekleriz.';
+
+  @override
+  String get voiceMissesEmpty => 'Anlaşılamayan cümle yok';
+
+  @override
+  String get voiceMissesEmptyHint =>
+      'Asistan bir cümleyi anlayamazsa burada görünür.';
+
+  @override
+  String get voiceMissesSend => 'Gönder';
+
+  @override
+  String get voiceMissesClear => 'Temizle';
+
+  @override
+  String get voiceMissesSent =>
+      'Gönderildi, teşekkürler. İnternet yoksa bağlanınca gider.';
+
+  @override
+  String get voiceMissesFeedbackHeader =>
+      'Sesli asistanın anlayamadığı cümleler';
+
+  @override
+  String voicePendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sırada $count komut daha var',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceUnderstoodOnline =>
+      'Bunu internetle anladım; formda dikkatle bak.';
+
+  @override
+  String get voiceCommandTreat => 'İlaç uygulaması';
+
+  @override
+  String get voiceCommandVarroa => 'Varroa ölçümü';
+
+  @override
+  String get voiceCommandQueen => 'Yeni ana arı';
+
+  @override
+  String get voiceCommandHarvest => 'Hasat';
+
+  @override
+  String get voiceCommandLastInspection => 'Son muayene';
+
+  @override
+  String get voiceCommandToday => 'Bugünkü işler';
+
+  @override
+  String get voiceOpenTreatment => 'İlaç formunu aç';
+
+  @override
+  String get voiceOpenVarroa => 'Varroa ölçümünü aç';
+
+  @override
+  String get voiceOpenQueen => 'Ana arı formunu aç';
+
+  @override
+  String get voiceOpenHarvest => 'Hasadı aç';
+
+  @override
+  String get voiceDone => 'Tamam';
+
+  @override
+  String voiceAnswerLastInspection(String hive, String date) {
+    return '$hive en son $date muayene edildi';
+  }
+
+  @override
+  String voiceAnswerNeverInspected(String hive) {
+    return '$hive henüz hiç muayene edilmedi';
+  }
+
+  @override
+  String get voiceAnswerNoTasks => 'Bugün için açık işin yok';
+
+  @override
+  String voiceAnswerTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bugün $count işin var',
+      one: 'Bugün 1 işin var',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceExampleTreat => '“12\'ye ilaç verdim”';
+
+  @override
+  String get voiceExampleQuestion => '“12 en son ne zaman muayene edildi?”';
 }

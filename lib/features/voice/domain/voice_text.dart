@@ -1,7 +1,7 @@
 /// Tanınan metnin sözcükleri. Ayrıştırıcı sözcükleri okurken kullananları
 /// [consumed] işaretler; aynı sözcük iki alana gitmez.
 class VoiceToken {
-  new(this.word, {this.number, this.clause = 0});
+  new(this.word, {this.number, this.clause = 0, this.suffix = ''});
 
   /// Küçük harfli, noktalamasız sözcük; sayıysa rakamla ("12", "1.5").
   final String word;
@@ -12,6 +12,9 @@ class VoiceToken {
   /// Sözcüğün bulunduğu cümle parçası; "ve", "ama" ve noktalama yeni parça
   /// açar. Olumsuzluk ("yok") yalnız kendi parçasında geçerli.
   final int clause;
+
+  /// Sayıya gelen ek ("5'e", "beşe" → `e`); yoksa boş.
+  final String suffix;
 
   bool consumed = false;
 

@@ -8290,4 +8290,107 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get voiceHotkeyHint =>
       'با دکمه هدست یا نگه‌داشتن افزایش صدا گوش می‌دهد.';
+
+  @override
+  String get voiceMissesTitle => 'جمله‌های نامفهوم';
+
+  @override
+  String get voiceMissesIntro =>
+      'آخرین جمله‌هایی که دستیار نفهمید فقط روی این گوشی می‌ماند. بفرست تا بهترش کنیم.';
+
+  @override
+  String get voiceMissesEmpty => 'چیزی نیست';
+
+  @override
+  String get voiceMissesEmptyHint => 'جمله‌های نامفهوم اینجا می‌آیند.';
+
+  @override
+  String get voiceMissesSend => 'ارسال';
+
+  @override
+  String get voiceMissesClear => 'پاک کردن';
+
+  @override
+  String get voiceMissesSent => 'ارسال شد، ممنون. بدون اینترنت بعداً می‌رود.';
+
+  @override
+  String get voiceMissesFeedbackHeader => 'جمله‌هایی که دستیار صوتی نفهمید';
+
+  @override
+  String voicePendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فرمان دیگر در صف است',
+      one: '۱ فرمان دیگر در صف است',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceUnderstoodOnline =>
+      'این را با اینترنت فهمیدم؛ فرم را دقیق بررسی کن.';
+
+  @override
+  String get voiceCommandTreat => 'درمان';
+
+  @override
+  String get voiceCommandVarroa => 'شمارش واروآ';
+
+  @override
+  String get voiceCommandQueen => 'ملکه جدید';
+
+  @override
+  String get voiceCommandHarvest => 'برداشت';
+
+  @override
+  String get voiceCommandLastInspection => 'آخرین بازدید';
+
+  @override
+  String get voiceCommandToday => 'کارهای امروز';
+
+  @override
+  String get voiceOpenTreatment => 'باز کردن درمان';
+
+  @override
+  String get voiceOpenVarroa => 'باز کردن شمارش';
+
+  @override
+  String get voiceOpenQueen => 'باز کردن ملکه';
+
+  @override
+  String get voiceOpenHarvest => 'باز کردن برداشت';
+
+  @override
+  String get voiceDone => 'تمام';
+
+  @override
+  String voiceAnswerLastInspection(String hive, String date) {
+    return 'آخرین بازدید $hive: $date';
+  }
+
+  @override
+  String voiceAnswerNeverInspected(String hive) {
+    return '$hive هنوز بازدید نشده است';
+  }
+
+  @override
+  String get voiceAnswerNoTasks => 'امروز کار بازی نداری';
+
+  @override
+  String voiceAnswerTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'امروز $count کار داری',
+      one: 'امروز ۱ کار داری',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceExampleTreat => '«کندوی ۱۲ را درمان کردم»';
+
+  @override
+  String get voiceExampleQuestion => '«آخرین بار کی کندوی ۱۲ بازدید شد؟»';
 }

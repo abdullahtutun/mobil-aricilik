@@ -71,7 +71,7 @@ final class VoiceListenControllerProvider
 }
 
 String _$voiceListenControllerHash() =>
-    r'd7d3a7aeea8e2999505b663ae1050a42b43e7971';
+    r'2ee55469ae6d17256d03be42f6a1fd10883be2f9';
 
 /// Bir ekranın ([target]) dinlemesi: mikrofona basınca başlar, konuşmacı
 /// susunca ya da [stop] ile biter, söylenen [VoiceHeard] olur. Ekran

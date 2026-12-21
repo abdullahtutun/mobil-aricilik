@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:mobil_arici/core/services/speech_recognizer.dart';
 import 'package:mobil_arici/core/services/speech_services_provider.dart';
 import 'package:mobil_arici/core/services/speech_synthesizer.dart';
+import 'package:mobil_arici/features/voice/data/voice_interpreter_service.dart';
+import 'package:mobil_arici/features/voice/domain/voice_command.dart';
+import 'package:mobil_arici/features/voice/presentation/voice_session_providers.dart';
 
 /// Sahte konuşma tanıma: [listen] açık kalır; test [say] ile duyulanı,
 /// [fail] ile hatayı verir. [stop] o ana kadar duyulanı son sonuç yapar.
@@ -69,12 +72,31 @@ class FakeSpeechSynthesizer implements SpeechSynthesizer {
   Future<void> stop() async {}
 }
 
+/// Sahte internetle anlama: [answer] döner (varsayılan null: anlamadı);
+/// sorulan cümleler [asked]'da.
+class FakeVoiceInterpreter implements VoiceInterpreterService {
+  VoiceCommand? answer;
+  final asked = <String>[];
+
+  @override
+  Future<VoiceCommand?> interpret({
+    required String text,
+    required String languageCode,
+    required DateTime today,
+  }) async {
+    asked.add(text);
+    return answer;
+  }
+}
+
 class FakeSpeech {
   final recognizer = FakeSpeechRecognizer();
   final synthesizer = FakeSpeechSynthesizer();
+  final interpreter = FakeVoiceInterpreter();
 
   List<Override> get overrides => [
     speechRecognizerProvider.overrideWithValue(recognizer),
     speechSynthesizerProvider.overrideWithValue(synthesizer),
+    voiceInterpreterServiceProvider.overrideWithValue(interpreter),
   ];
 }

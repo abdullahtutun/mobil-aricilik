@@ -10,6 +10,7 @@ import 'package:mobil_arici/core/utils/app_format.dart';
 import 'package:mobil_arici/features/apiaries/domain/apiary_summary.dart';
 import 'package:mobil_arici/features/apiaries/presentation/apiary_providers.dart';
 import 'package:mobil_arici/features/feeding/presentation/widgets/feeding_labels.dart';
+import 'package:mobil_arici/features/tasks/presentation/widgets/task_labels.dart';
 import 'package:mobil_arici/features/voice/domain/voice_command.dart';
 import 'package:mobil_arici/features/voice/domain/voice_grammar.dart';
 import 'package:mobil_arici/features/voice/domain/voice_rules.dart';
@@ -58,7 +59,14 @@ class _VoiceAssistantSheetState extends ConsumerState<VoiceAssistantSheet> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) unawaited(_start());
+      if (!mounted) return;
+      // Önceki cümlede söylenip sırada bekleyen komut varsa onunla başlar.
+      final pending = ref.read(voicePendingCommandsProvider.notifier);
+      if (pending.take() case final next?) {
+        unawaited(_resume(next, ref.read(voicePendingCommandsProvider)));
+      } else {
+        unawaited(_start());
+      }
     });
   }
 
@@ -66,6 +74,19 @@ class _VoiceAssistantSheetState extends ConsumerState<VoiceAssistantSheet> {
   /// vermezse soru döngüye girmesin.
   var _autoAsks = 0;
   static const _maxAutoAsks = 2;
+
+  Future<void> _resume(VoiceUtterance next, List<VoiceUtterance> rest) async {
+    final grammar = _grammar;
+    if (grammar == null) return;
+    // Sırada kalanlar artık bu sonucun; açılınca yeniden sıraya girer.
+    ref.read(voicePendingCommandsProvider.notifier).replace(const []);
+    final result = await ref
+        .read(_assistant.notifier)
+        .resume(next, rest, grammar);
+    if (!mounted || _answers(result)) return;
+    final l10n = AppLocalizations.of(context);
+    await ref.read(_listen.notifier).speak(_readback(l10n, result), grammar);
+  }
 
   /// Baştan dinler: anlaşılan komut atılır.
   Future<void> _start() async {
@@ -94,7 +115,8 @@ class _VoiceAssistantSheetState extends ConsumerState<VoiceAssistantSheet> {
     final result = ref.read(_assistant) == null
         ? await assistant.interpret(text, grammar)
         : await assistant.refine(text, grammar);
-    if (!mounted) return;
+    // Hazır soruyu cevap okur ([_answerQuery]).
+    if (!mounted || _answers(result)) return;
     final ask = _question(l10n, result);
     final listen = ref.read(_listen.notifier);
     await listen.speak([_readback(l10n, result), ?ask].join('. '), grammar);
@@ -104,6 +126,42 @@ class _VoiceAssistantSheetState extends ConsumerState<VoiceAssistantSheet> {
       await _listenAgain();
     }
   }
+
+  /// Sorunun ekranda yazan ve sesli okunan cevabı; soru değilse null.
+  String? _answer;
+  VoiceAssistantResult? _answered;
+
+  static bool _answers(VoiceAssistantResult result) =>
+      result.command is QueryVoiceCommand && result.ready;
+
+  /// Hazır sorunun cevabını yerel kayıtlardan bulur, yazar ve okur.
+  Future<void> _answerQuery(VoiceAssistantResult result) async {
+    if (identical(_answered, result)) return;
+    _answered = result;
+    final grammar = _grammar;
+    final answer = await ref.read(_assistant.notifier).answer();
+    if (!mounted || answer == null || grammar == null) return;
+    final text = _answerText(AppLocalizations.of(context), answer);
+    setState(() => _answer = text);
+    await ref.read(_listen.notifier).speak(text, grammar);
+  }
+
+  String _answerText(AppLocalizations l10n, VoiceQueryAnswer answer) =>
+      switch (answer) {
+        LastInspectionAnswer(:final hive, at: null) =>
+          l10n.voiceAnswerNeverInspected(l10n.hiveLabel(hive.number)),
+        LastInspectionAnswer(:final hive, :final at?) =>
+          l10n.voiceAnswerLastInspection(
+            l10n.hiveLabel(hive.number),
+            AppFormat.of(context).weekdayDate(at.toLocal()),
+          ),
+        TodayTasksAnswer(:final tasks) when tasks.isEmpty =>
+          l10n.voiceAnswerNoTasks,
+        TodayTasksAnswer(:final tasks) => [
+          l10n.voiceAnswerTasks(tasks.length),
+          for (final view in tasks) taskTitle(l10n, view),
+        ].join('. '),
+      };
 
   /// Sesli okunacak: komut, kovan ve anlaşılan alanlar.
   String _readback(AppLocalizations l10n, VoiceAssistantResult result) {
@@ -117,6 +175,8 @@ class _VoiceAssistantSheetState extends ConsumerState<VoiceAssistantSheet> {
       if (command case TaskVoiceCommand(:final title) when title.isNotEmpty)
         title,
       if (result.hiveMissing) l10n.voiceHiveMissing(command.hiveNumber ?? ''),
+      if (result.pending.isNotEmpty)
+        l10n.voicePendingCount(result.pending.length),
     ].join('. ');
   }
 
@@ -144,9 +204,18 @@ class _VoiceAssistantSheetState extends ConsumerState<VoiceAssistantSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final spacing = context.spacing;
-    ref.listen(_listen, (_, next) {
-      if (next is VoiceHeard) unawaited(_understand(next.text));
-    });
+    ref
+      ..listen(_listen, (_, next) {
+        if (next is VoiceHeard) unawaited(_understand(next.text));
+      })
+      // Soru hazır olunca (kovanı söylendi ya da seçildi) cevaplanır.
+      ..listen(_assistant, (_, next) {
+        if (next != null && _answers(next)) {
+          unawaited(_answerQuery(next));
+        } else if (_answer != null) {
+          setState(() => _answer = null);
+        }
+      });
     // Kulaklık ya da ses tuşu: dinlemiyorsa dinler.
     ref.listen(voiceHotkeyPressesProvider, (_, _) {
       if (ref.read(_listen) is! VoiceListening) {
@@ -160,7 +229,12 @@ class _VoiceAssistantSheetState extends ConsumerState<VoiceAssistantSheet> {
     final Widget content;
     final Widget action;
     if (result != null) {
-      content = _Result(result, assistant: _assistant, listening: listen);
+      content = _Result(
+        result,
+        assistant: _assistant,
+        listening: listen,
+        answer: _answer,
+      );
       final correct = BigIconButton(
         icon: listening ? Icons.stop_rounded : Icons.mic_rounded,
         label: listening ? l10n.voiceStop : l10n.voiceCorrect,
@@ -174,7 +248,9 @@ class _VoiceAssistantSheetState extends ConsumerState<VoiceAssistantSheet> {
                 Expanded(
                   child: BigButton(
                     label: result.command.openLabel(l10n),
-                    onPressed: _open,
+                    onPressed: result.command is QueryVoiceCommand
+                        ? () => context.pop()
+                        : _open,
                   ),
                 ),
               ],
@@ -362,8 +438,10 @@ class _Examples extends StatelessWidget {
           for (final example in [
             l10n.voiceExampleInspect,
             l10n.voiceExampleFeed,
+            l10n.voiceExampleTreat,
             l10n.voiceExampleAddHive,
             l10n.voiceExampleTask,
+            l10n.voiceExampleQuestion,
           ])
             Padding(
               padding: EdgeInsetsDirectional.only(top: spacing.xs),
@@ -378,7 +456,15 @@ class _Examples extends StatelessWidget {
 /// Anlaşılan komut: duyulan cümle, komutun kartı ve gerekiyorsa kovan ya
 /// da arılık seçimi.
 class _Result extends ConsumerWidget {
-  const new(this.result, {required this.assistant, required this.listening});
+  const new(
+    this.result, {
+    required this.assistant,
+    required this.listening,
+    this.answer,
+  });
+
+  /// Sorunun cevabı; soru değilse ya da henüz bulunmadıysa null.
+  final String? answer;
 
   final VoiceAssistantResult result;
   final VoiceAssistantControllerProvider assistant;
@@ -449,6 +535,13 @@ class _Result extends ConsumerWidget {
               _ => null,
             },
           ),
+          if (result.online) ...[
+            SizedBox(height: spacing.sm),
+            StatusMessage(
+              status: AppStatus.info,
+              message: l10n.voiceUnderstoodOnline,
+            ),
+          ],
           SizedBox(height: spacing.md),
           ..._details(context, ref, command),
           if (result.hiveMissing) ...[
@@ -472,7 +565,9 @@ class _Result extends ConsumerWidget {
                   ),
               ],
             ),
-          ] else if (_needsHive(result)) ...[
+          ] else if (result.needsHive &&
+              result.hive == null &&
+              !result.hiveMissing) ...[
             gap,
             StatusMessage(
               status: AppStatus.info,
@@ -493,6 +588,17 @@ class _Result extends ConsumerWidget {
               ],
             ),
           ],
+          if (result.pending.isNotEmpty) ...[
+            gap,
+            NoteCard(
+              icon: Icons.playlist_add_check_rounded,
+              title: l10n.voicePendingCount(result.pending.length),
+              message: [
+                for (final next in result.pending)
+                  '${next.command.title(l10n)}: “${next.text}”',
+              ].join('\n'),
+            ),
+          ],
           if (command is! UnknownVoiceCommand) ...[
             gap,
             Text(
@@ -502,7 +608,7 @@ class _Result extends ConsumerWidget {
               ),
             ),
           ],
-          if (result.ready) ...[
+          if (result.ready && command is! QueryVoiceCommand) ...[
             SizedBox(height: spacing.sm),
             Text(
               l10n.voiceConfirmNote,
@@ -516,14 +622,6 @@ class _Result extends ConsumerWidget {
       ],
     );
   }
-
-  /// Kovanı gereken komutta kovan yok, seçenek de yok, numara da yanlış
-  /// değil: numarayı söylemesi istenir.
-  static bool _needsHive(VoiceAssistantResult result) =>
-      (result.command is InspectVoiceCommand ||
-          result.command is FeedVoiceCommand) &&
-      result.hive == null &&
-      !result.hiveMissing;
 
   /// Komutun anlaşılan alanları.
   List<Widget> _details(
@@ -593,6 +691,25 @@ class _Result extends ConsumerWidget {
                   value: AppFormat.of(context).weekdayDate(day),
                 ),
             ],
+          ),
+        ];
+      case RecordVoiceCommand(:final wholeApiary):
+        return [
+          NoteCard(
+            icon: Icons.edit_note_rounded,
+            message: [
+              if (wholeApiary) l10n.voiceWholeApiary,
+              l10n.voiceAskInForm,
+            ].join(l10n.titleSeparator),
+          ),
+        ];
+      case QueryVoiceCommand():
+        final answer = this.answer;
+        if (answer == null) return const [];
+        return [
+          Semantics(
+            liveRegion: true,
+            child: Text(answer, style: context.typography.title),
           ),
         ];
       case UnknownVoiceCommand():

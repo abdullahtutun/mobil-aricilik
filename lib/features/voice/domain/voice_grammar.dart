@@ -1,5 +1,6 @@
 import 'package:mobil_arici/features/feeding/domain/feeding.dart';
 import 'package:mobil_arici/features/inspections/domain/inspection.dart';
+import 'package:mobil_arici/features/voice/domain/voice_command.dart';
 import 'package:mobil_arici/features/voice/domain/voice_text.dart';
 
 /// Bir dilin sesli komut sözlüğü: sayı sözcükleri, olumsuzluk, alan ve
@@ -57,7 +58,17 @@ class VoiceGrammar {
     required this.clear,
     required this.stopListening,
     required this.temperamentWords,
+    required this.commandBreaks,
+    this.dativeSuffixes = const [],
+    this.records = const {},
+    this.queries = const {},
   });
+
+  /// Kayıt formu açan sözler ("ilaç verdim", "varroa saydım").
+  final Map<VoiceRecordKind, List<VoicePhrase>> records;
+
+  /// Soru sözleri ("en son ne zaman", "bugün ne işim var").
+  final Map<VoiceQueryKind, List<VoicePhrase>> queries;
 
   final String languageCode;
 
@@ -158,6 +169,13 @@ class VoiceGrammar {
   /// Mizaç alanının adı ("mizaç", "huy"); silmede kullanılır.
   final List<VoicePhrase> temperamentWords;
 
+  /// Bir cümledeki ayrı komutları bölen sözler ("bir de", "ondan sonra");
+  /// küçük harf, tam söyleyiş.
+  final List<String> commandBreaks;
+
+  /// Sayıya gelince "kovana" anlamı veren ekler ("5'e", "beşe").
+  final List<String> dativeSuffixes;
+
   /// Uygulamanın dilindeki sözlük; o dilde sesli komut yoksa null.
   static VoiceGrammar? forLanguage(String languageCode) =>
       switch (languageCode) {
@@ -198,12 +216,21 @@ class VoiceGrammar {
     final words = normalized.split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
     double? pending;
     int? lastPart;
+    var pendingSuffix = '';
     void flush() {
       if (pending case final value?) {
-        tokens.add(VoiceToken(_format(value), number: value, clause: clause));
+        tokens.add(
+          VoiceToken(
+            _format(value),
+            number: value,
+            clause: clause,
+            suffix: pendingSuffix,
+          ),
+        );
       }
       pending = null;
       lastPart = null;
+      pendingSuffix = '';
     }
 
     for (final word in words) {
@@ -237,13 +264,21 @@ class VoiceGrammar {
           pending = part.toDouble();
           lastPart = part;
         }
+        pendingSuffix = numberWords.containsKey(word) ? '' : _suffixOf(word);
         continue;
       }
       flush();
       final digits = RegExp(r'^(\d+(?:\.\d+)?)([^\dx]*)$').firstMatch(word);
       if (digits != null && (digits[2]!.length) <= 5) {
         final value = double.parse(digits[1]!);
-        tokens.add(VoiceToken(_format(value), number: value, clause: clause));
+        tokens.add(
+          VoiceToken(
+            _format(value),
+            number: value,
+            clause: clause,
+            suffix: digits[2]!,
+          ),
+        );
       } else {
         tokens.add(VoiceToken(word, clause: clause));
       }
@@ -268,6 +303,17 @@ class VoiceGrammar {
     }
     return null;
   }
+
+  /// Ekli sayı sözcüğünün eki ("beşe" → `e`, "dördüncü" → `üncü`).
+  String _suffixOf(String word) {
+    for (final suffix in numberSuffixes) {
+      if (word.endsWith(suffix)) return suffix;
+    }
+    return '';
+  }
+
+  /// Kovana yönelme eki ("5'e", "yediye"): beslemede kovan numarası.
+  bool isDative(String suffix) => dativeSuffixes.contains(suffix);
 
   /// [next] sayısı [last]'ın ardından aynı sayıya eklenir mi.
   static bool _joins(int last, int next) {
@@ -371,7 +417,7 @@ final turkishVoiceGrammar = VoiceGrammar(
   negationAfter: 2,
   hiveBefore: const ['kovan*', 'numara*'],
   hiveAfter: const ['numara*', 'nolu', 'no'],
-  inspect: _p(['muayene*', 'kontrol*', 'baktım', 'bakım']),
+  inspect: _p(['muayene*', 'kontrol*', 'baktım', 'bakım', 'açtım', 'yokladım']),
   save: _p([
     'kaydet*',
     'kayıt et*',
@@ -384,11 +430,20 @@ final turkishVoiceGrammar = VoiceGrammar(
     blockedNext: ['ızgara*', 'meme*', 'değiştir*', 'arı meme*'],
   ),
   queenless: _p(['anasız*']),
-  eggs: _p(['taze yumurta*', 'yumurta*']),
+  eggs: _p(['taze yumurta*', 'yumurta*', 'dölüt*']),
   beeFrames: _p(['arılı*', 'arı']),
-  broodFrames: _p(['yavrulu*', 'yavru*']),
-  honeyFrames: _p(['ballı*', 'bal'], blockedNext: ['kat*']),
-  calm: _p(['sakin*', 'uysal*', 'yumuşak*', 'uslu']),
+  broodFrames: _p([
+    'kapalı yavru*',
+    'açık yavru*',
+    'yavrulu*',
+    'yavru*',
+    'kurtlu*',
+  ]),
+  honeyFrames: _p(
+    ['ballı*', 'sırlı*', 'bal dolu*', 'bal'],
+    blockedNext: ['kat*'],
+  ),
+  calm: _p(['sakin*', 'uysal*', 'yumuşak*', 'uslu', 'rahat*', 'munis*']),
   nervous: _p([
     'sinirli*',
     'saldırgan*',
@@ -399,6 +454,9 @@ final turkishVoiceGrammar = VoiceGrammar(
     'sokuyor*',
     'sokucu*',
     'gergin*',
+    'öfkeli*',
+    'kızgın*',
+    'deli',
   ]),
   swarmSigns: _p(
     [
@@ -407,6 +465,7 @@ final turkishVoiceGrammar = VoiceGrammar(
       'oğul hazırlı*',
       'oğul atma*',
       'oğul verme*',
+      'oğul verece*',
       'oğul',
     ],
     blockedNext: ['meme*'],
@@ -420,8 +479,24 @@ final turkishVoiceGrammar = VoiceGrammar(
     ]),
     QueenCells.emergency: _p(['acil meme*', 'acil ana meme*']),
   },
-  queenCells: _p(['ana arı meme*', 'ana meme*', 'meme*']),
-  disease: _p(['hastalık*', 'hasta', 'hastalan*']),
+  queenCells: _p([
+    'ana arı meme*',
+    'ana meme*',
+    'ana yüksü*',
+    'kraliçe hücre*',
+    'meme*',
+    'yüksük*',
+  ]),
+  disease: _p([
+    'hastalık*',
+    'hasta',
+    'hastalan*',
+    'kireç*',
+    'yavru çürük*',
+    'çürüklük*',
+    'nosema*',
+    'ishal*',
+  ]),
   actions: {
     InspectionAction.superAdded: _p([
       'bal katı ekle*',
@@ -432,6 +507,12 @@ final turkishVoiceGrammar = VoiceGrammar(
       'kat koy*',
       'kat attı*',
       'kat bastı*',
+      'ballık ekle*',
+      'ballık koy*',
+      'ballık verdi*',
+      'ballık bastı*',
+      'ballık attı*',
+      'üst kat*',
     ]),
     InspectionAction.superRemoved: _p([
       'bal katı al*',
@@ -442,11 +523,17 @@ final turkishVoiceGrammar = VoiceGrammar(
       'kat indir*',
       'katı aldı*',
       'katı çıkar*',
+      'ballık al*',
+      'ballığı al*',
+      'ballık çıkar*',
+      'ballığı çıkar*',
+      'ballık indir*',
     ]),
     InspectionAction.framesAdded: _p([
       'çerçeve ekle*',
       'çerçeve verdi*',
       'çerçeve koy*',
+      'boş çerçeve*',
     ]),
     InspectionAction.foundationAdded: _p([
       'temel petek*',
@@ -454,12 +541,16 @@ final turkishVoiceGrammar = VoiceGrammar(
       'petek verdi*',
       'petek koy*',
       'kabartma*',
+      'mum levha*',
+      'petek levha*',
     ]),
     InspectionAction.fed: _p([
       'besledi*',
       'besleme yaptı*',
       'şurup verdi*',
       'kek verdi*',
+      'mama verdi*',
+      'şeker verdi*',
     ]),
     InspectionAction.excluderFitted: _p(['ana ızgara*', 'ızgara*']),
     InspectionAction.entranceReduced: _p([
@@ -467,10 +558,11 @@ final turkishVoiceGrammar = VoiceGrammar(
       'uçuş delik* daralt*',
       'kapı* daralt*',
       'daralttı*',
+      'uçma delik* daralt*',
     ]),
     InspectionAction.pollenTrapFitted: _p(['polen tuza*']),
   },
-  feed: _p(['besle*', 'besleme*', 'ver']),
+  feed: _p(['besle*', 'besleme*', 'mama*', 'yemle*', 'ver']),
   feedingKinds: {
     FeedingKind.syrup1to1: _p([
       '1x1',
@@ -489,9 +581,15 @@ final turkishVoiceGrammar = VoiceGrammar(
       ['polen ikame*', 'polenli kek*', 'polen yerine*', 'polen'],
       blockedNext: ['tuza*'],
     ),
-    FeedingKind.beeCake: _p(['arı keki*', 'şeker hamuru*', 'fondan*', 'kek*']),
+    FeedingKind.beeCake: _p([
+      'arı keki*',
+      'şeker hamuru*',
+      'fondan*',
+      'kek*',
+      'pasta*',
+    ]),
   },
-  syrup: _p(['şurup*']),
+  syrup: _p(['şurup*', 'şeker suyu*', 'şekerli su*', 'şerbet*']),
   units: _p(['litre*', 'lt', 'kilo*', 'kg', 'kilogram*']),
   wholeApiary: _p([
     'arılığın tamamı*',
@@ -502,10 +600,19 @@ final turkishVoiceGrammar = VoiceGrammar(
     'hepsine',
     'tümü*',
     'tümüne',
+    'hepsini',
+    'bütün arılı*',
     'bütün*',
     'tüm',
   ]),
-  addHive: _p(['yeni kovan*', 'kovan ekle*', 'kovan oluştur*', 'kovan aç*']),
+  addHive: _p([
+    'yeni kovan*',
+    'kovan ekle*',
+    'kovan oluştur*',
+    'kovan aç*',
+    'kovan kur*',
+    'kovan kaydet*',
+  ]),
   task: _p([
     'hatırlat*',
     'görev*',
@@ -564,6 +671,9 @@ final turkishVoiceGrammar = VoiceGrammar(
     'hastalık',
     'bal katı',
     'ızgara',
+    'ballık',
+    'kurtlu',
+    'sırlı',
     'temel petek',
     'şurup',
     'kek',
@@ -592,6 +702,80 @@ final turkishVoiceGrammar = VoiceGrammar(
     'yeter',
   ]),
   temperamentWords: _p(['mizaç*', 'mizac*', 'huy*']),
+  commandBreaks: const [
+    'bir de',
+    'ayrıca',
+    'ardından',
+    'ondan sonra',
+    'sonra da',
+    'bunun dışında',
+  ],
+  dativeSuffixes: const ['e', 'a', 'ye', 'ya', 'ne', 'na'],
+  records: {
+    VoiceRecordKind.treat: _p([
+      'ilaçla*',
+      'ilaç ver*',
+      'ilaç uygula*',
+      'ilaç at*',
+      'ilaç koy*',
+      'ilaç as*',
+      'şerit as*',
+      'şerit koy*',
+      'okzalik*',
+      'oksalik*',
+      'amitraz*',
+      'tedavi*',
+    ]),
+    VoiceRecordKind.varroa: _p([
+      'varroa say*',
+      'varroa ölç*',
+      'varroa test*',
+      'akar say*',
+      'şeker testi*',
+      'pudra şeker*',
+      'alkol testi*',
+    ]),
+    // Arada sözcük yok: "ana ızgarası taktım" ana vermek değil.
+    VoiceRecordKind.queen: [
+      for (final pattern in [
+        'ana ver*',
+        'ana koy*',
+        'ana tak*',
+        'ana değiştir*',
+        'anayı değiştir*',
+        'ana kafes*',
+        'yeni ana',
+      ])
+        VoicePhrase(pattern, gap: 0),
+    ],
+    VoiceRecordKind.harvest: _p([
+      'hasat*',
+      'bal sağ*',
+      'bal al*',
+      'bal çek*',
+      'bal süz*',
+    ]),
+  },
+  queries: {
+    VoiceQueryKind.lastInspection: _p([
+      'en son ne zaman',
+      'son muayene*',
+      'ne zaman muayene*',
+      'ne zaman bak*',
+      'son bakım*',
+    ]),
+    VoiceQueryKind.today: _p([
+      'ne işim var',
+      'işim ne*',
+      'ne yapacağ*',
+      'neler yapacağ*',
+      'ne yapmam*',
+      'bugünkü görev*',
+      'görevlerim*',
+      'bugün ne var',
+      'yapılacaklar ne*',
+    ]),
+  },
 );
 
 /// İngilizce sözlük.
@@ -659,8 +843,8 @@ final englishVoiceGrammar = VoiceGrammar(
   queenless: _p(['queenless', 'queen less']),
   eggs: _p(['fresh egg*', 'egg*']),
   beeFrames: _p(['bee*']),
-  broodFrames: _p(['brood']),
-  honeyFrames: _p(['honey'], blockedNext: ['super*']),
+  broodFrames: _p(['capped brood', 'open brood', 'brood', 'larva*']),
+  honeyFrames: _p(['capped honey', 'honey'], blockedNext: ['super*', 'box*']),
   calm: _p(['calm', 'gentle', 'docile', 'quiet']),
   nervous: _p([
     'nervous',
@@ -679,7 +863,14 @@ final englishVoiceGrammar = VoiceGrammar(
     QueenCells.emergency: _p(['emergency cell*', 'emergency']),
   },
   queenCells: _p(['queen cell*', 'queen cup*', 'cell*']),
-  disease: _p(['disease*', 'sick*']),
+  disease: _p([
+    'disease*',
+    'sick*',
+    'chalkbrood',
+    'foulbrood',
+    'nosema',
+    'dysentery',
+  ]),
   actions: {
     InspectionAction.superAdded: _p([
       'add* honey super*',
@@ -687,6 +878,9 @@ final englishVoiceGrammar = VoiceGrammar(
       'super* added',
       'put on super*',
       'put super*',
+      'add* honey box*',
+      'add* a box',
+      'put on a box',
     ]),
     InspectionAction.superRemoved: _p([
       'remov* honey super*',
@@ -722,7 +916,7 @@ final englishVoiceGrammar = VoiceGrammar(
       'cake*',
     ]),
   },
-  syrup: _p(['syrup']),
+  syrup: _p(['syrup', 'sugar water']),
   units: _p(['liter*', 'litre*', 'l', 'kilo*', 'kg', 'kilogram*']),
   wholeApiary: _p([
     'whole apiary',
@@ -795,4 +989,45 @@ final englishVoiceGrammar = VoiceGrammar(
   clear: _p(['clear', 'remove', 'delete', 'erase', 'undo']),
   stopListening: _p(['stop listening', 'stop', 'that is all', 'done']),
   temperamentWords: _p(['temper*', 'mood']),
+  commandBreaks: const ['and then', 'after that', 'also', 'then'],
+  records: {
+    VoiceRecordKind.treat: _p([
+      'treat*',
+      'appl* treatment',
+      'oxalic*',
+      'amitraz*',
+      'medicat*',
+    ]),
+    VoiceRecordKind.varroa: _p([
+      'mite count*',
+      'varroa count*',
+      'count* mites',
+      'count* varroa',
+      'sugar roll*',
+      'alcohol wash*',
+      'varroa test*',
+    ]),
+    VoiceRecordKind.queen: _p([
+      'new queen',
+      'introduc* queen',
+      'requeen*',
+      'replac* queen',
+    ]),
+    VoiceRecordKind.harvest: _p(['harvest*', 'extract* honey', 'pull* honey']),
+  },
+  queries: {
+    VoiceQueryKind.lastInspection: _p([
+      'when was',
+      'when did',
+      'last inspect*',
+      'last check*',
+    ]),
+    VoiceQueryKind.today: _p([
+      'what do i have',
+      'my tasks',
+      'what should i do',
+      'what is on today',
+      'what to do today',
+    ]),
+  },
 );

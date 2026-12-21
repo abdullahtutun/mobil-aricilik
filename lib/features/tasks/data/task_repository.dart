@@ -26,6 +26,18 @@ class TaskRepository extends BaseRepository<$TasksTable, Task> {
   /// son tarih sırasıyla. Görev, arılık ya da kovan değişince yeniden
   /// yayar. Silinmiş arılığın ya da kovanın adı gösterilmez.
   Stream<List<TaskView>> watchOpen(String orgId) {
+    final (query, read) = _openQuery(orgId);
+    return query.watch().map((rows) => rows.map(read).toList());
+  }
+
+  /// [watchOpen]'ın bir kerelik hâli (sesli asistanın "bugün ne var"ı).
+  Future<List<TaskView>> findOpen(String orgId) async {
+    final (query, read) = _openQuery(orgId);
+    return (await query.get()).map(read).toList();
+  }
+
+  (JoinedSelectStatement<HasResultSet, dynamic>, TaskView Function(TypedResult))
+  _openQuery(String orgId) {
     final apiaries = db.apiaries;
     final hives = db.hives;
     final query =
@@ -49,15 +61,13 @@ class TaskRepository extends BaseRepository<$TasksTable, Task> {
             OrderingTerm.asc(table.dueAt),
             OrderingTerm.asc(table.id),
           ]);
-    return query.watch().map(
-      (rows) => [
-        for (final row in rows)
-          (
-            task: row.readTable(table),
-            apiaryName: row.readTableOrNull(apiaries)?.name,
-            hiveNumber: row.readTableOrNull(hives)?.number,
-          ),
-      ],
+    return (
+      query,
+      (row) => (
+        task: row.readTable(table),
+        apiaryName: row.readTableOrNull(apiaries)?.name,
+        hiveNumber: row.readTableOrNull(hives)?.number,
+      ),
     );
   }
 

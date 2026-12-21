@@ -8551,4 +8551,113 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get voiceHotkeyHint =>
       'Слухає за кнопкою гарнітури або при утриманні «гучніше».';
+
+  @override
+  String get voiceMissesTitle => 'Незрозумілі фрази';
+
+  @override
+  String get voiceMissesIntro =>
+      'Останні незрозумілі фрази зберігаються лише на цьому телефоні. Надішліть їх, і ми навчимо помічника.';
+
+  @override
+  String get voiceMissesEmpty => 'Порожньо';
+
+  @override
+  String get voiceMissesEmptyHint => 'Тут з\'являться незрозумілі фрази.';
+
+  @override
+  String get voiceMissesSend => 'Надіслати';
+
+  @override
+  String get voiceMissesClear => 'Очистити';
+
+  @override
+  String get voiceMissesSent =>
+      'Надіслано, дякуємо. Без інтернету піде пізніше.';
+
+  @override
+  String get voiceMissesFeedbackHeader =>
+      'Фрази, які голосовий помічник не зрозумів';
+
+  @override
+  String voicePendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Чекають ще $count команди',
+      many: 'Чекають ще $count команд',
+      few: 'Чекають ще $count команди',
+      one: 'Чекає ще $count команда',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceUnderstoodOnline =>
+      'Зрозумів через інтернет; уважно перевірте форму.';
+
+  @override
+  String get voiceCommandTreat => 'Обробка';
+
+  @override
+  String get voiceCommandVarroa => 'Підрахунок вароа';
+
+  @override
+  String get voiceCommandQueen => 'Нова матка';
+
+  @override
+  String get voiceCommandHarvest => 'Збір меду';
+
+  @override
+  String get voiceCommandLastInspection => 'Останній огляд';
+
+  @override
+  String get voiceCommandToday => 'Справи на сьогодні';
+
+  @override
+  String get voiceOpenTreatment => 'Відкрити обробку';
+
+  @override
+  String get voiceOpenVarroa => 'Відкрити підрахунок';
+
+  @override
+  String get voiceOpenQueen => 'Відкрити матку';
+
+  @override
+  String get voiceOpenHarvest => 'Відкрити збір';
+
+  @override
+  String get voiceDone => 'Готово';
+
+  @override
+  String voiceAnswerLastInspection(String hive, String date) {
+    return '$hive: останній огляд $date';
+  }
+
+  @override
+  String voiceAnswerNeverInspected(String hive) {
+    return '$hive ще не оглядали';
+  }
+
+  @override
+  String get voiceAnswerNoTasks => 'На сьогодні відкритих справ немає';
+
+  @override
+  String voiceAnswerTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сьогодні $count справи',
+      many: 'Сьогодні $count справ',
+      few: 'Сьогодні $count справи',
+      one: 'Сьогодні $count справа',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceExampleTreat => '“Обробив вулик 12”';
+
+  @override
+  String get voiceExampleQuestion => '“Коли востаннє оглядали вулик 12?”';
 }

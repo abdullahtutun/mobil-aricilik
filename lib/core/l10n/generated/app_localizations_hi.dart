@@ -8310,4 +8310,108 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get voiceHotkeyHint =>
       'हेडसेट बटन दबाने या वॉल्यूम-अप दबाए रखने पर सुनता है।';
+
+  @override
+  String get voiceMissesTitle => 'न समझे गए वाक्य';
+
+  @override
+  String get voiceMissesIntro =>
+      'जो वाक्य सहायक नहीं समझ पाया, वे केवल इसी फ़ोन पर रहते हैं। भेजें तो हम इसे सुधारेंगे।';
+
+  @override
+  String get voiceMissesEmpty => 'कुछ नहीं';
+
+  @override
+  String get voiceMissesEmptyHint => 'न समझे गए वाक्य यहाँ दिखेंगे।';
+
+  @override
+  String get voiceMissesSend => 'भेजें';
+
+  @override
+  String get voiceMissesClear => 'साफ़ करें';
+
+  @override
+  String get voiceMissesSent =>
+      'भेज दिया, धन्यवाद। इंटरनेट न हो तो बाद में जाएगा।';
+
+  @override
+  String get voiceMissesFeedbackHeader => 'वॉइस सहायक द्वारा न समझे गए वाक्य';
+
+  @override
+  String voicePendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count और कमांड बाकी हैं',
+      one: '1 और कमांड बाकी है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceUnderstoodOnline =>
+      'यह इंटरनेट से समझा; फ़ॉर्म ध्यान से देखें।';
+
+  @override
+  String get voiceCommandTreat => 'उपचार';
+
+  @override
+  String get voiceCommandVarroa => 'वरोआ गिनती';
+
+  @override
+  String get voiceCommandQueen => 'नई रानी';
+
+  @override
+  String get voiceCommandHarvest => 'शहद निकासी';
+
+  @override
+  String get voiceCommandLastInspection => 'पिछला निरीक्षण';
+
+  @override
+  String get voiceCommandToday => 'आज के काम';
+
+  @override
+  String get voiceOpenTreatment => 'उपचार खोलें';
+
+  @override
+  String get voiceOpenVarroa => 'गिनती खोलें';
+
+  @override
+  String get voiceOpenQueen => 'रानी खोलें';
+
+  @override
+  String get voiceOpenHarvest => 'निकासी खोलें';
+
+  @override
+  String get voiceDone => 'ठीक है';
+
+  @override
+  String voiceAnswerLastInspection(String hive, String date) {
+    return '$hive का पिछला निरीक्षण $date को हुआ';
+  }
+
+  @override
+  String voiceAnswerNeverInspected(String hive) {
+    return '$hive का अभी तक निरीक्षण नहीं हुआ';
+  }
+
+  @override
+  String get voiceAnswerNoTasks => 'आज कोई खुला काम नहीं है';
+
+  @override
+  String voiceAnswerTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'आज $count काम हैं',
+      one: 'आज 1 काम है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceExampleTreat => '“छत्ता 12 का उपचार किया”';
+
+  @override
+  String get voiceExampleQuestion => '“छत्ता 12 का निरीक्षण कब हुआ था?”';
 }

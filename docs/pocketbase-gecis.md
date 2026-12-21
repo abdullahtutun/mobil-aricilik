@@ -240,6 +240,7 @@ server/
 | `MAIL_FEEDBACK_USER`, `MAIL_FEEDBACK_PASS`, `FEEDBACK_TO_EMAIL` | Görüş e-postası |
 | `WEATHERAPI_KEY`, `WEATHERAPI_DAYS` | Hava durumu |
 | `FCM_SERVICE_ACCOUNT_B64` | Firebase servis hesabı JSON'u, base64 |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_VOICE_MODEL` | Sesli asistanın internetle anlama yedeği (`/api/app/voice/interpret`); model boşsa `claude-opus-5-5` |
 | `BACKUPS_CRON`, `BACKUPS_MAX_KEEP` | `0 3 * * *`, `7` |
 | `BACKUPS_S3_ENDPOINT`, `…_BUCKET`, `…_REGION`, `…_ACCESS_KEY`, `…_SECRET` | Boşsa S3 kapalı (K-15) |
 | `TRUSTED_PROXY_HEADERS` | `X-Forwarded-For` (gerçek istemci IP'si) |

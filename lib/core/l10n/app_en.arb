@@ -7930,5 +7930,92 @@
   "voiceHotkeyHint": "Listens when you press the headset button or hold volume up. The phone can stay in your pocket.",
   "@voiceHotkeyHint": {
     "description": "Explains the voice hotkey setting."
-  }
+  },
+  "voiceMissesTitle": "Sentences not understood",
+  "@voiceMissesTitle": {
+    "description": "Settings row and screen: voice assistant sentences it could not understand."
+  },
+  "voiceMissesIntro": "The last sentences the assistant didn't understand stay on this phone only. Send them and we'll teach it the way you say things.",
+  "@voiceMissesIntro": {
+    "description": "Intro on the not-understood sentences screen."
+  },
+  "voiceMissesEmpty": "Nothing here",
+  "@voiceMissesEmpty": {
+    "description": "Empty state title."
+  },
+  "voiceMissesEmptyHint": "When the assistant can't understand a sentence, it shows up here.",
+  "@voiceMissesEmptyHint": {
+    "description": "Empty state message."
+  },
+  "voiceMissesSend": "Send",
+  "@voiceMissesSend": {
+    "description": "Send not-understood sentences as feedback."
+  },
+  "voiceMissesClear": "Clear",
+  "@voiceMissesClear": {
+    "description": "Clear the list."
+  },
+  "voiceMissesSent": "Sent, thank you. Without internet it goes when you're online.",
+  "@voiceMissesSent": {
+    "description": "Snackbar after sending."
+  },
+  "voiceMissesFeedbackHeader": "Sentences the voice assistant didn't understand",
+  "@voiceMissesFeedbackHeader": {
+    "description": "First line of the feedback message with the sentences."
+  },
+  "voicePendingCount": "{count, plural, =1{1 more command is waiting} other{{count} more commands are waiting}}",
+  "@voicePendingCount": {
+    "description": "More commands from the same sentence are waiting.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "voiceUnderstoodOnline": "I understood this online; check the form carefully.",
+  "@voiceUnderstoodOnline": {
+    "description": "Note when the command was understood by the online fallback."
+  },
+  "voiceCommandTreat": "Treatment",
+  "voiceCommandVarroa": "Mite count",
+  "voiceCommandQueen": "New queen",
+  "voiceCommandHarvest": "Harvest",
+  "voiceCommandLastInspection": "Last inspection",
+  "voiceCommandToday": "Today's work",
+  "voiceOpenTreatment": "Open treatment",
+  "voiceOpenVarroa": "Open mite count",
+  "voiceOpenQueen": "Open queen form",
+  "voiceOpenHarvest": "Open harvest",
+  "voiceDone": "Done",
+  "voiceAnswerLastInspection": "{hive} was last inspected on {date}",
+  "@voiceAnswerLastInspection": {
+    "placeholders": {
+      "hive": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceAnswerNeverInspected": "{hive} has not been inspected yet",
+  "@voiceAnswerNeverInspected": {
+    "placeholders": {
+      "hive": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceAnswerNoTasks": "You have no open tasks for today",
+  "voiceAnswerTasks": "{count, plural, =1{You have 1 task today} other{You have {count} tasks today}}",
+  "@voiceAnswerTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceExampleTreat": "“Treated hive 12”",
+  "voiceExampleQuestion": "“When was hive 12 last inspected?”"
 }

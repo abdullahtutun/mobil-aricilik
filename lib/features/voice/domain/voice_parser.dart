@@ -21,23 +21,51 @@ VoiceCommand parseVoiceCommand(
   _skipCorrections(tokens, grammar);
   if (tokens.every((t) => t.consumed)) return const UnknownVoiceCommand();
 
+  // Soru önce: "bugün ne işim var" görev değil, "12 en son ne zaman
+  // muayene" muayene değil.
+  for (final MapEntry(key: kind, value: phrases) in grammar.queries.entries) {
+    if (findAny(tokens, phrases) case final match?) {
+      consume(tokens, match);
+      return QueryVoiceCommand(
+        kind: kind,
+        hiveNumber: kind == VoiceQueryKind.lastInspection
+            ? _takeHiveNumber(tokens, grammar) ?? _bareNumber(tokens)
+            : null,
+      );
+    }
+  }
+
   final saysInspect = findAny(tokens, grammar.inspect) != null;
   final saysTask =
       findAny(tokens, grammar.task) != null ||
       _laterDayMentioned(tokens, grammar);
   if (saysTask) return _task(tokens, grammar, today);
 
+  // "12'ye ilaç verdim", "varroa saydım": formu açılır, alanlar orada.
+  // Muayene dendiyse muayene kalır.
+  if (!saysInspect) {
+    for (final MapEntry(key: kind, value: phrases) in grammar.records.entries) {
+      if (findAny(tokens, phrases) case final match?) {
+        consume(tokens, match);
+        final wholeApiary = findAny(tokens, grammar.wholeApiary) != null;
+        return RecordVoiceCommand(
+          kind: kind,
+          wholeApiary: wholeApiary && kind == VoiceRecordKind.treat,
+          hiveNumber: kind == VoiceRecordKind.harvest
+              ? null
+              : _takeHiveNumber(tokens, grammar) ??
+                    _takeDativeNumber(tokens, grammar) ??
+                    _bareNumber(tokens),
+        );
+      }
+    }
+  }
+
   if (findAny(tokens, grammar.addHive) case final match?) {
     consume(tokens, match);
     // "yeni kovan 14": "kovan" kalıpta kaldı; tek sayı kovan numarası.
     return AddHiveVoiceCommand(
-      hiveNumber:
-          _takeHiveNumber(tokens, grammar) ??
-          tokens
-              .where((t) => t.isNumber && !t.consumed)
-              .map((t) => t.word)
-              .where((w) => !w.contains('.'))
-              .firstOrNull,
+      hiveNumber: _takeHiveNumber(tokens, grammar) ?? _bareNumber(tokens),
     );
   }
 
@@ -48,9 +76,29 @@ VoiceCommand parseVoiceCommand(
           (findAny(tokens, grammar.feed) != null &&
               findAny(tokens, grammar.units) != null));
   final hiveNumber = _takeHiveNumber(tokens, grammar);
-  if (saysFeeding) return _feeding(tokens, grammar, hiveNumber);
+  if (saysFeeding) {
+    return _feeding(
+      tokens,
+      grammar,
+      hiveNumber ?? _takeDativeNumber(tokens, grammar),
+    );
+  }
 
   final inspection = parseVoiceInspection(tokens, grammar);
+  // "kovanlara mama verdim": muayene denmedi, tek işlem besleme; besleme.
+  if (!saysInspect &&
+      inspection.fields.isEmpty &&
+      inspection.cleared.isEmpty &&
+      inspection.values.actions.length == 1 &&
+      inspection.values.actions.single == InspectionAction.fed) {
+    final fresh = grammar.tokenize(text);
+    _skipCorrections(fresh, grammar);
+    return _feeding(
+      fresh,
+      grammar,
+      _takeHiveNumber(fresh, grammar) ?? _takeDativeNumber(fresh, grammar),
+    );
+  }
   if (!inspection.isEmpty || saysInspect || inspection.save) {
     return InspectVoiceCommand(inspection: inspection, hiveNumber: hiveNumber);
   }
@@ -59,6 +107,80 @@ VoiceCommand parseVoiceCommand(
   }
   return const UnknownVoiceCommand();
 }
+
+/// Bir cümlede birden çok komut: "5'e şurup verdim, yarın da ilaç
+/// hatırlat" besleme ve görev. Cümle "bir de", "ondan sonra" gibi sözlerde
+/// ve virgülde bölünür. Sözle ayrılan parça kendi başına bir komutsa ayrı
+/// komut olur; virgülle ayrılan parça ise ancak öncekinden başka türde ve
+/// kendi başına bir komutsa ayrılır ("ana var, 7 arılı" tek muayene). Ayrı
+/// sayılmayan parça öncekine eklenir. Sırayla, her biri söylendiği metinle.
+List<VoiceUtterance> parseVoiceCommands(
+  String text,
+  VoiceGrammar grammar, {
+  required DateTime today,
+}) {
+  VoiceCommand parse(String part) =>
+      parseVoiceCommand(part, grammar, today: today);
+  final parts = _splitCommands(text, grammar);
+  final result = <VoiceUtterance>[];
+  for (final (:part, :spokenBreak) in parts) {
+    if (result.isEmpty) {
+      result.add(VoiceUtterance(text: part, command: parse(part)));
+      continue;
+    }
+    final previous = result.last;
+    final alone = parse(part);
+    final separate =
+        _standalone(alone, part, grammar) &&
+        (spokenBreak || alone.runtimeType != previous.command.runtimeType);
+    if (separate) {
+      result.add(VoiceUtterance(text: part, command: alone));
+    } else {
+      final joined = '${previous.text}, $part';
+      result.last = VoiceUtterance(text: joined, command: parse(joined));
+    }
+  }
+  return result.isEmpty
+      ? [VoiceUtterance(text: text, command: parse(text))]
+      : result;
+}
+
+/// Metnin parçaları; `spokenBreak` parçanın önünde "bir de" gibi söz var
+/// (virgül değil).
+List<({String part, bool spokenBreak})> _splitCommands(
+  String text,
+  VoiceGrammar grammar,
+) {
+  final breaks = grammar.commandBreaks.map(RegExp.escape).join('|');
+  final pattern = RegExp(
+    '(,|;|(?<!\\d)\\.\\s|\\b(?:$breaks)\\b)',
+    caseSensitive: false,
+    unicode: true,
+  );
+  final result = <({String part, bool spokenBreak})>[];
+  var start = 0;
+  var spoken = false;
+  for (final match in pattern.allMatches(text)) {
+    final part = text.substring(start, match.start).trim();
+    if (part.isNotEmpty) result.add((part: part, spokenBreak: spoken));
+    spoken = match[0]!.trim().length > 1;
+    start = match.end;
+  }
+  final last = text.substring(start).trim();
+  if (last.isNotEmpty) result.add((part: last, spokenBreak: spoken));
+  return result;
+}
+
+/// Parça kendi başına bir komut: muayene ancak kovan numarası ya da
+/// "muayene" sözüyle; anlaşılmayan değil.
+bool _standalone(VoiceCommand command, String text, VoiceGrammar grammar) =>
+    switch (command) {
+      UnknownVoiceCommand() => false,
+      InspectVoiceCommand(:final hiveNumber) =>
+        hiveNumber != null ||
+            findAny(grammar.tokenize(text), grammar.inspect) != null,
+      _ => true,
+    };
 
 /// Açık muayene formunda söylenen: yalnız muayene alanları ve "kaydet".
 VoiceInspection parseVoiceInspectionText(String text, VoiceGrammar grammar) {
@@ -272,6 +394,13 @@ VoiceCommand refineVoiceCommand(
       ),
     (final AddHiveVoiceCommand before, final AddHiveVoiceCommand after) =>
       AddHiveVoiceCommand(hiveNumber: after.hiveNumber ?? before.hiveNumber),
+    (final RecordVoiceCommand before, final RecordVoiceCommand after)
+        when before.kind == after.kind =>
+      RecordVoiceCommand(
+        kind: after.kind,
+        hiveNumber: after.hiveNumber ?? before.hiveNumber,
+        wholeApiary: after.wholeApiary || before.wholeApiary,
+      ),
     (_, UnknownVoiceCommand()) => _refineFragment(previous, text, grammar),
     _ => next,
   };
@@ -288,11 +417,7 @@ VoiceCommand _refineFragment(
   final tokens = grammar.tokenize(text);
   _skipCorrections(tokens, grammar);
   final marked = _takeHiveNumber(tokens, grammar);
-  String? bareNumber() => tokens
-      .where((t) => t.isNumber && !t.consumed)
-      .map((t) => t.word)
-      .where((w) => !w.contains('.'))
-      .firstOrNull;
+  String? bareNumber() => _bareNumber(tokens);
   switch (previous) {
     case InspectVoiceCommand(:final inspection, :final hiveNumber):
       final added = parseVoiceInspection(tokens, grammar);
@@ -320,12 +445,35 @@ VoiceCommand _refineFragment(
       return AddHiveVoiceCommand(
         hiveNumber: marked ?? bareNumber() ?? hiveNumber,
       );
+    case RecordVoiceCommand(:final kind, :final wholeApiary):
+      return RecordVoiceCommand(
+        kind: kind,
+        wholeApiary:
+            wholeApiary || findAny(tokens, grammar.wholeApiary) != null,
+        hiveNumber:
+            marked ??
+            _takeDativeNumber(tokens, grammar) ??
+            bareNumber() ??
+            previous.hiveNumber,
+      );
+    case QueryVoiceCommand(:final kind):
+      return QueryVoiceCommand(
+        kind: kind,
+        hiveNumber: marked ?? bareNumber() ?? previous.hiveNumber,
+      );
     case TaskVoiceCommand():
       return previous;
     case UnknownVoiceCommand():
       return previous;
   }
 }
+
+/// Kullanılmamış ilk tam sayı ("yeni kovan 14"); yoksa null.
+String? _bareNumber(List<VoiceToken> tokens) => tokens
+    .where((t) => t.isNumber && !t.consumed)
+    .map((t) => t.word)
+    .where((w) => !w.contains('.'))
+    .firstOrNull;
 
 String? _wholeNumber(double value) =>
     value == value.roundToDouble() && value > 0 ? '${value.toInt()}' : null;
@@ -513,6 +661,23 @@ String? _takeHiveNumber(List<VoiceToken> tokens, VoiceGrammar grammar) {
     token.consumed = true;
     if (after) tokens[i + 1].consumed = true;
     if (before) tokens[i - 1].consumed = true;
+    return token.word;
+  }
+  return null;
+}
+
+/// Yönelme ekli tam sayı ("5'e şurup", "yediye kek"): kovan numarası.
+/// Sözcüğü kullanır; yoksa null.
+String? _takeDativeNumber(List<VoiceToken> tokens, VoiceGrammar grammar) {
+  for (final token in tokens) {
+    final value = token.number;
+    if (token.consumed ||
+        value == null ||
+        value != value.roundToDouble() ||
+        !grammar.isDative(token.suffix)) {
+      continue;
+    }
+    token.consumed = true;
     return token.word;
   }
   return null;

@@ -15,6 +15,9 @@ import 'package:mobil_arici/features/apiaries/data/apiary_repository.dart';
 import 'package:mobil_arici/features/apiaries/domain/apiary.dart';
 import 'package:mobil_arici/features/feeding/domain/feeding.dart';
 import 'package:mobil_arici/features/feeding/presentation/feeding_form_screen.dart';
+import 'package:mobil_arici/features/harvest/presentation/harvest_form_screen.dart';
+import 'package:mobil_arici/features/health/presentation/treatment_form_screen.dart';
+import 'package:mobil_arici/features/health/presentation/varroa_form_screen.dart';
 import 'package:mobil_arici/features/hives/data/hive_repository.dart';
 import 'package:mobil_arici/features/hives/domain/hive.dart';
 import 'package:mobil_arici/features/hives/presentation/hive_form_screen.dart';
@@ -24,10 +27,12 @@ import 'package:mobil_arici/features/inspections/domain/inspection.dart';
 import 'package:mobil_arici/features/inspections/presentation/inspection_sheet.dart';
 import 'package:mobil_arici/features/inspections/presentation/tour_providers.dart';
 import 'package:mobil_arici/features/tasks/presentation/task_form_screen.dart';
+import 'package:mobil_arici/features/voice/domain/voice_command.dart';
 import 'package:mobil_arici/features/voice/presentation/voice_assistant_sheet.dart';
 import 'package:mobil_arici/features/voice/presentation/voice_session_providers.dart';
 
 import '../../../helpers/fake_auth_service.dart';
+import '../../../helpers/fake_connectivity_service.dart';
 import '../../../helpers/fake_organization_service.dart';
 import '../../../helpers/fake_speech.dart';
 import '../../../helpers/test_database.dart';
@@ -90,6 +95,9 @@ void main() {
     speech.recognizer.say(text);
     await tester.pumpAndSettle();
   }
+
+  ProviderContainer container(WidgetTester tester) =>
+      ProviderScope.containerOf(tester.element(find.byType(MaterialApp).first));
 
   String location(ProviderContainer container) => container
       .read(routerProvider)
@@ -271,6 +279,103 @@ void main() {
       await simulateKeyDownEvent(LogicalKeyboardKey.mediaPlayPause);
       await tester.pumpAndSettle();
       expect(find.byType(VoiceAssistantSheet), findsNothing);
+    });
+  });
+
+  group('Anlama', () {
+    testWidgets('bir cümlede iki komut: ilki açılır, ikincisi sırada bekler', (
+      tester,
+    ) async {
+      await open(tester, AppRoutes.today, language: AppLanguage.turkish);
+
+      await tap(tester, find.byTooltip('Sesli asistan'));
+      await say(
+        tester,
+        '101 numaraya 2 litre şurup ver, yarın da ilaç hatırlat',
+      );
+      expect(find.text('Besleme'), findsOneWidget);
+      expect(find.text('Sırada 1 komut daha var'), findsOneWidget);
+      expect(speech.synthesizer.spoken.last, contains('Sırada 1 komut'));
+
+      await tap(tester, find.widgetWithText(BigButton, 'Beslemeyi aç'));
+      expect(find.byType(FeedingFormScreen), findsOneWidget);
+      container(tester).read(routerProvider).go(AppRoutes.today);
+      await tester.pumpAndSettle();
+      expect(
+        find.byTooltip('Sesli asistan · Sırada 1 komut daha var'),
+        findsOneWidget,
+      );
+
+      await tap(
+        tester,
+        find.byTooltip('Sesli asistan · Sırada 1 komut daha var'),
+      );
+      expect(find.text('Görev'), findsOneWidget);
+      expect(speech.recognizer.listening, isFalse);
+      await tap(tester, find.widgetWithText(BigButton, 'Görevi aç'));
+      expect(find.byType(TaskFormScreen), findsOneWidget);
+    });
+
+    testWidgets('telefon anlamazsa internete sorar; anlaşılmayan saklanır', (
+      tester,
+    ) async {
+      speech.interpreter.answer = const FeedVoiceCommand(
+        hiveNumber: '101',
+        kind: FeedingKind.beeCake,
+      );
+      await open(tester, AppRoutes.today);
+
+      await tap(tester, find.byTooltip('Voice assistant'));
+      await say(tester, 'gave the girls some grub');
+      expect(speech.interpreter.asked, ['gave the girls some grub']);
+      expect(find.text('Feeding'), findsOneWidget);
+      expect(find.textContaining('understood this online'), findsOneWidget);
+      expect(
+        await LocalSettingsRepository(db)
+            .readValue(LocalSettingsRepository.voiceMissesKey),
+        contains('gave the girls some grub'),
+      );
+    });
+
+    testWidgets('çevrimdışıyken internete sormaz', (tester) async {
+      final connectivity = FakeConnectivityService()..online = false;
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      final c = ProviderContainer.test(
+        overrides: signedIn(db: db, speech: speech, connectivity: connectivity),
+      );
+      await tester.pumpWidget(
+        UncontrolledProviderScope(container: c, child: const App()),
+      );
+      await tester.pumpAndSettle();
+      c.read(routerProvider).go(AppRoutes.voiceAssistant());
+      await tester.pumpAndSettle();
+      await say(tester, 'good morning');
+      expect(speech.interpreter.asked, isEmpty);
+      expect(find.text("I didn't get that"), findsOneWidget);
+    });
+
+    testWidgets('Ayarlar: anlaşılamayanlar gönderilir ve liste boşalır', (
+      tester,
+    ) async {
+      await LocalSettingsRepository(db)
+          .writeJson(LocalSettingsRepository.voiceMissesKey, {
+            'items': ['kovanları yokladım hepsi iyi'],
+          });
+      await open(tester, AppRoutes.voiceMisses);
+      expect(find.text('kovanları yokladım hepsi iyi'), findsOneWidget);
+
+      await tap(tester, find.widgetWithText(BigButton, 'Send'));
+      final queued = await db.select(db.feedbackQueue).get();
+      expect(queued.single.message, contains('kovanları yokladım hepsi iyi'));
+      expect(
+        await LocalSettingsRepository(db)
+            .readValue(LocalSettingsRepository.voiceMissesKey),
+        isNull,
+      );
     });
   });
 
@@ -507,6 +612,49 @@ void main() {
       await tap(tester, find.widgetWithText(BigButton, 'Muayeneyi aç'));
       expect(tester.takeException(), isNull);
       expect(find.textContaining('Sesle dolduruldu'), findsOneWidget);
+    });
+  });
+
+  group('Yeni komutlar', () {
+    testWidgets('"101e ilaç verdim" ilaç formunu açar', (tester) async {
+      await open(tester, AppRoutes.today, language: AppLanguage.turkish);
+      await tap(tester, find.byTooltip('Sesli asistan'));
+      await say(tester, "101'e ilaç verdim");
+      expect(find.text('İlaç uygulaması'), findsOneWidget);
+      await tap(tester, find.widgetWithText(BigButton, 'İlaç formunu aç'));
+      expect(find.byType(TreatmentFormScreen), findsOneWidget);
+    });
+
+    testWidgets('varroa ve hasat formları', (tester) async {
+      await open(tester, AppRoutes.apiary(yayla.id));
+      await tap(tester, find.byTooltip('Voice assistant'));
+      await say(tester, 'harvested honey');
+      await tap(tester, find.widgetWithText(BigButton, 'Open harvest'));
+      expect(find.byType(HarvestFormScreen), findsOneWidget);
+
+      container(tester).read(routerProvider).go(AppRoutes.today);
+      await tester.pumpAndSettle();
+      await tap(tester, find.byTooltip('Voice assistant'));
+      await say(tester, 'mite count on hive 101');
+      await tap(tester, find.widgetWithText(BigButton, 'Open mite count'));
+      expect(find.byType(VarroaFormScreen), findsOneWidget);
+    });
+
+    testWidgets('soru: son muayene ve bugünkü işler sesle cevaplanır', (
+      tester,
+    ) async {
+      await open(tester, AppRoutes.today, language: AppLanguage.turkish);
+      await tap(tester, find.byTooltip('Sesli asistan'));
+      await say(tester, '101 en son ne zaman muayene edildi');
+      const never = 'Kovan 101 henüz hiç muayene edilmedi';
+      expect(find.text(never), findsOneWidget);
+      expect(speech.synthesizer.spoken.last, never);
+
+      await tap(tester, find.byTooltip('Baştan söyle'));
+      await say(tester, 'bugün ne işim var');
+      expect(find.text('Bugün için açık işin yok'), findsOneWidget);
+      await tap(tester, find.widgetWithText(BigButton, 'Tamam'));
+      expect(find.byType(VoiceAssistantSheet), findsNothing);
     });
   });
 }

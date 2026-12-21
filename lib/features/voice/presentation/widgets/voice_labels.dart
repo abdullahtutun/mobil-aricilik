@@ -24,6 +24,14 @@ extension VoiceCommandLabel on VoiceCommand {
     FeedVoiceCommand() => l10n.voiceCommandFeed,
     AddHiveVoiceCommand() => l10n.voiceCommandAddHive,
     TaskVoiceCommand() => l10n.voiceCommandTask,
+    RecordVoiceCommand(kind: VoiceRecordKind.treat) => l10n.voiceCommandTreat,
+    RecordVoiceCommand(kind: VoiceRecordKind.varroa) => l10n.voiceCommandVarroa,
+    RecordVoiceCommand(kind: VoiceRecordKind.queen) => l10n.voiceCommandQueen,
+    RecordVoiceCommand(kind: VoiceRecordKind.harvest) =>
+      l10n.voiceCommandHarvest,
+    QueryVoiceCommand(kind: VoiceQueryKind.lastInspection) =>
+      l10n.voiceCommandLastInspection,
+    QueryVoiceCommand(kind: VoiceQueryKind.today) => l10n.voiceCommandToday,
     UnknownVoiceCommand() => l10n.voiceUnknownTitle,
   };
 
@@ -32,6 +40,16 @@ extension VoiceCommandLabel on VoiceCommand {
     FeedVoiceCommand() => Icons.water_drop_outlined,
     AddHiveVoiceCommand() => Icons.add_box_outlined,
     TaskVoiceCommand() => Icons.task_alt_rounded,
+    RecordVoiceCommand(kind: VoiceRecordKind.treat) =>
+      Icons.medication_outlined,
+    RecordVoiceCommand(kind: VoiceRecordKind.varroa) =>
+      Icons.bug_report_outlined,
+    RecordVoiceCommand(kind: VoiceRecordKind.queen) =>
+      Icons.star_outline_rounded,
+    RecordVoiceCommand(kind: VoiceRecordKind.harvest) => Icons.hive_outlined,
+    QueryVoiceCommand(kind: VoiceQueryKind.lastInspection) =>
+      Icons.history_rounded,
+    QueryVoiceCommand(kind: VoiceQueryKind.today) => Icons.today_rounded,
     UnknownVoiceCommand() => Icons.help_outline_rounded,
   };
 
@@ -40,6 +58,11 @@ extension VoiceCommandLabel on VoiceCommand {
     InspectVoiceCommand() => l10n.voiceOpenInspection,
     FeedVoiceCommand() => l10n.voiceOpenFeeding,
     AddHiveVoiceCommand() => l10n.voiceOpenHiveForm,
+    RecordVoiceCommand(kind: VoiceRecordKind.treat) => l10n.voiceOpenTreatment,
+    RecordVoiceCommand(kind: VoiceRecordKind.varroa) => l10n.voiceOpenVarroa,
+    RecordVoiceCommand(kind: VoiceRecordKind.queen) => l10n.voiceOpenQueen,
+    RecordVoiceCommand(kind: VoiceRecordKind.harvest) => l10n.voiceOpenHarvest,
+    QueryVoiceCommand() => l10n.voiceDone,
     TaskVoiceCommand() || UnknownVoiceCommand() => l10n.voiceOpenTask,
   };
 }

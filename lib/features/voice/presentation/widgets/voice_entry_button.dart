@@ -5,6 +5,7 @@ import 'package:mobil_arici/app/routes.dart';
 import 'package:mobil_arici/core/l10n/generated/app_localizations.dart';
 import 'package:mobil_arici/features/team/presentation/team_providers.dart';
 import 'package:mobil_arici/features/voice/domain/voice_grammar.dart';
+import 'package:mobil_arici/features/voice/presentation/voice_session_providers.dart';
 
 /// Uygulamanın dilinde sesli komut var ve kullanıcı kayıt yazabiliyor.
 bool voiceAssistantAvailable(BuildContext context, WidgetRef ref) =>
@@ -23,9 +24,10 @@ class VoiceAssistantAction extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (!voiceAssistantAvailable(context, ref)) return const SizedBox.shrink();
+    final pending = ref.watch(voicePendingCommandsProvider).length;
     return IconButton(
-      tooltip: AppLocalizations.of(context).voiceAssistantTitle,
-      icon: const Icon(Icons.mic_rounded),
+      tooltip: _tooltip(AppLocalizations.of(context), pending),
+      icon: _MicIcon(pending: pending),
       onPressed: () => context.push(
         AppRoutes.voiceAssistant(apiaryId: apiaryId, hiveId: hiveId),
       ),
@@ -40,12 +42,31 @@ class VoiceAssistantFab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (!voiceAssistantAvailable(context, ref)) return const SizedBox.shrink();
-    final label = AppLocalizations.of(context).voiceAssistantTitle;
+    final pending = ref.watch(voicePendingCommandsProvider).length;
     return FloatingActionButton.large(
       heroTag: 'voice-assistant',
-      tooltip: label,
+      tooltip: _tooltip(AppLocalizations.of(context), pending),
       onPressed: () => context.push(AppRoutes.voiceAssistant()),
-      child: const Icon(Icons.mic_rounded),
+      child: _MicIcon(pending: pending),
     );
   }
+}
+
+String _tooltip(AppLocalizations l10n, int pending) => pending == 0
+    ? l10n.voiceAssistantTitle
+    : '${l10n.voiceAssistantTitle}${l10n.titleSeparator}'
+          '${l10n.voicePendingCount(pending)}';
+
+/// Mikrofon; sırada bekleyen sesli komut varsa sayısıyla.
+class _MicIcon extends StatelessWidget {
+  const new({required this.pending});
+
+  final int pending;
+
+  @override
+  Widget build(BuildContext context) => Badge(
+    isLabelVisible: pending > 0,
+    label: Text('$pending'),
+    child: const Icon(Icons.mic_rounded),
+  );
 }

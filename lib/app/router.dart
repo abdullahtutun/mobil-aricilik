@@ -113,6 +113,7 @@ import 'package:mobil_arici/features/today/domain/today_rules.dart';
 import 'package:mobil_arici/features/today/presentation/attention_screen.dart';
 import 'package:mobil_arici/features/today/presentation/today_screen.dart';
 import 'package:mobil_arici/features/voice/presentation/voice_assistant_sheet.dart';
+import 'package:mobil_arici/features/voice/presentation/voice_misses_screen.dart';
 import 'package:mobil_arici/features/weather/presentation/apiary_weather_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -501,6 +502,11 @@ GoRouter router(Ref ref) {
                         path: 'maps',
                         parentNavigatorKey: rootNavigatorKey,
                         builder: (context, state) => const OfflineMapsScreen(),
+                      ),
+                      GoRoute(
+                        path: 'voice-misses',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (context, state) => const VoiceMissesScreen(),
                       ),
                       GoRoute(
                         path: 'delete-account',

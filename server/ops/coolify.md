@@ -51,6 +51,7 @@ P1.3'te girilenler (her ortamda ayrı değer):
 | `SMTP_HOST`, `SMTP_PORT`, `MAIL_NOREPLY_USER`, `MAIL_NOREPLY_PASS` | P4.2 (`smtp.hostinger.com`, `465`, `noreply@tutunsoft.com`; dördü birlikte, yoksa OTP 503) |
 | `MAIL_FEEDBACK_USER`, `MAIL_FEEDBACK_PASS`, `FEEDBACK_TO_EMAIL` | P5.7 |
 | `WEATHERAPI_KEY`, `WEATHERAPI_DAYS` | P5.5 |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_VOICE_MODEL` (isteğe bağlı) | Sesli asistan, internetle anlama (2026-12-22) |
 | `FCM_SERVICE_ACCOUNT_B64` | P5.6 |
 | `PLANS_ENABLED` | Planlar (2026-11-21). Boş ya da `true`/`1`/`yes` dışı her değer kapalı: herkes her şeyi kullanır. `true` olunca ücretsiz plan sınırları (30 kovan, yalnız sahip, 3 günlük hava) devreye girer. Yeni sürüm gerekmez; istemci planı `/api/app/plan`'dan okur |
 | `PLANS_ENABLED_ORGS` | `PLANS_ENABLED` kapalıyken planları yalnız bu işletmelerde açar (virgülle ayrılmış işletme UUID'leri). Mağaza incelemesinin test işletmesi içindir: inceleyen Plan ekranını ve satın almayı görür, diğer herkes sınırsız kalır. `PLANS_ENABLED=true` olunca gereksizdir |

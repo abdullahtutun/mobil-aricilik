@@ -195,6 +195,9 @@ abstract final class AppRoutes {
   /// Offline harita paketleri; Ayarlar'dan açılır.
   static const offlineMaps = '/more/settings/maps';
 
+  /// Sesli asistanın anlayamadığı cümleler.
+  static const voiceMisses = '/more/settings/voice-misses';
+
   /// Hesabımı sil: adımlı akış; Ayarlar'dan açılır (Daha fazla → Ayarlar →
   /// Hesabımı sil, üç dokunuş).
   static const deleteAccount = '/more/settings/delete-account';

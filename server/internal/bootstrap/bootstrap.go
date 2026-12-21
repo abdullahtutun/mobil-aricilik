@@ -30,6 +30,7 @@ import (
 	appsync "github.com/abdullahtutun/mobil-aricilik/server/internal/sync"
 	"github.com/abdullahtutun/mobil-aricilik/server/internal/team"
 	"github.com/abdullahtutun/mobil-aricilik/server/internal/users"
+	"github.com/abdullahtutun/mobil-aricilik/server/internal/voice"
 	"github.com/abdullahtutun/mobil-aricilik/server/internal/weather"
 	"github.com/pocketbase/pocketbase/apis"
 	"github.com/pocketbase/pocketbase/core"
@@ -77,6 +78,7 @@ func Register(app core.App, cfg config.Config, version string) {
 	notify.Register(app, notify.Options{FCM: push})
 	feedback.Register(app, feedbackOptions(cfg))
 	lotpage.Register(app)
+	voice.Register(app, voiceOptions(cfg.Voice))
 	// P9.3: the load test's cleanup route, bound only on dev.
 	loadtest.Register(app, cfg.Env)
 
@@ -224,4 +226,12 @@ func (f fanout) WithGroup(name string) slog.Handler {
 		out[i] = h.WithGroup(name)
 	}
 	return out
+}
+
+// voiceOptions turns the voice route on when ANTHROPIC_API_KEY is set.
+func voiceOptions(cfg config.Voice) voice.Options {
+	if cfg.Key == "" {
+		return voice.Options{}
+	}
+	return voice.Options{Interpreter: voice.NewClaudeInterpreter(cfg.Key, cfg.Model)}
 }

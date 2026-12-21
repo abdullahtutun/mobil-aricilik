@@ -196,6 +196,7 @@ class _VoiceFillBarState extends ConsumerState<VoiceFillBar> {
     }
     final voice = parseVoiceInspectionText(text, grammar);
     if (voice.isEmpty && !voice.save) {
+      unawaited(ref.read(voiceMissRepositoryProvider).add(text));
       if (_handsFree) {
         await listen.speak(l10n.voiceAskAgain, grammar);
         if (mounted) await _start();

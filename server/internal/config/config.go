@@ -41,6 +41,7 @@ var Known = []Var{
 	{"WEATHERAPI_KEY", "weather"},
 	{"WEATHERAPI_DAYS", "weather"},
 	{"FCM_SERVICE_ACCOUNT_B64", "push"},
+	{"ANTHROPIC_API_KEY", "voice"},
 	{"PLANS_ENABLED", "plans"},
 	{"REVENUECAT_WEBHOOK_AUTH", "billing"},
 	{"BACKUPS_CRON", "backups"},
@@ -83,6 +84,15 @@ type Config struct {
 	// Plans is the plan switch and the RevenueCat webhook secret
 	// (2026-11-21).
 	Plans Plans
+	// Voice is the voice assistant's online interpretation (2026-12-22).
+	Voice Voice
+}
+
+// Voice is ANTHROPIC_API_KEY (secret; never log it) and the optional
+// ANTHROPIC_VOICE_MODEL. An empty Key turns the route off (503).
+type Voice struct {
+	Key   string
+	Model string
 }
 
 // Load reads the environment through getenv (os.Getenv when nil).
@@ -116,6 +126,10 @@ func Load(getenv func(string) string) Config {
 		Days: strings.TrimSpace(getenv("WEATHERAPI_DAYS")),
 	}
 	cfg.FCMServiceAccountB64 = strings.TrimSpace(getenv("FCM_SERVICE_ACCOUNT_B64"))
+	cfg.Voice = Voice{
+		Key:   strings.TrimSpace(getenv("ANTHROPIC_API_KEY")),
+		Model: strings.TrimSpace(getenv("ANTHROPIC_VOICE_MODEL")),
+	}
 	cfg.Plans = Plans{
 		Enabled:     parseBool(getenv("PLANS_ENABLED")),
 		EnabledOrgs: parseIDSet(getenv("PLANS_ENABLED_ORGS")),

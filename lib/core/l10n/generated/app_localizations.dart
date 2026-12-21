@@ -13240,6 +13240,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Listens when you press the headset button or hold volume up. The phone can stay in your pocket.'**
   String get voiceHotkeyHint;
+
+  /// Settings row and screen: voice assistant sentences it could not understand.
+  ///
+  /// In en, this message translates to:
+  /// **'Sentences not understood'**
+  String get voiceMissesTitle;
+
+  /// Intro on the not-understood sentences screen.
+  ///
+  /// In en, this message translates to:
+  /// **'The last sentences the assistant didn\'t understand stay on this phone only. Send them and we\'ll teach it the way you say things.'**
+  String get voiceMissesIntro;
+
+  /// Empty state title.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here'**
+  String get voiceMissesEmpty;
+
+  /// Empty state message.
+  ///
+  /// In en, this message translates to:
+  /// **'When the assistant can\'t understand a sentence, it shows up here.'**
+  String get voiceMissesEmptyHint;
+
+  /// Send not-understood sentences as feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get voiceMissesSend;
+
+  /// Clear the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get voiceMissesClear;
+
+  /// Snackbar after sending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent, thank you. Without internet it goes when you\'re online.'**
+  String get voiceMissesSent;
+
+  /// First line of the feedback message with the sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'Sentences the voice assistant didn\'t understand'**
+  String get voiceMissesFeedbackHeader;
+
+  /// More commands from the same sentence are waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more command is waiting} other{{count} more commands are waiting}}'**
+  String voicePendingCount(int count);
+
+  /// Note when the command was understood by the online fallback.
+  ///
+  /// In en, this message translates to:
+  /// **'I understood this online; check the form carefully.'**
+  String get voiceUnderstoodOnline;
+
+  /// No description provided for @voiceCommandTreat.
+  ///
+  /// In en, this message translates to:
+  /// **'Treatment'**
+  String get voiceCommandTreat;
+
+  /// No description provided for @voiceCommandVarroa.
+  ///
+  /// In en, this message translates to:
+  /// **'Mite count'**
+  String get voiceCommandVarroa;
+
+  /// No description provided for @voiceCommandQueen.
+  ///
+  /// In en, this message translates to:
+  /// **'New queen'**
+  String get voiceCommandQueen;
+
+  /// No description provided for @voiceCommandHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest'**
+  String get voiceCommandHarvest;
+
+  /// No description provided for @voiceCommandLastInspection.
+  ///
+  /// In en, this message translates to:
+  /// **'Last inspection'**
+  String get voiceCommandLastInspection;
+
+  /// No description provided for @voiceCommandToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s work'**
+  String get voiceCommandToday;
+
+  /// No description provided for @voiceOpenTreatment.
+  ///
+  /// In en, this message translates to:
+  /// **'Open treatment'**
+  String get voiceOpenTreatment;
+
+  /// No description provided for @voiceOpenVarroa.
+  ///
+  /// In en, this message translates to:
+  /// **'Open mite count'**
+  String get voiceOpenVarroa;
+
+  /// No description provided for @voiceOpenQueen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open queen form'**
+  String get voiceOpenQueen;
+
+  /// No description provided for @voiceOpenHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Open harvest'**
+  String get voiceOpenHarvest;
+
+  /// No description provided for @voiceDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get voiceDone;
+
+  /// No description provided for @voiceAnswerLastInspection.
+  ///
+  /// In en, this message translates to:
+  /// **'{hive} was last inspected on {date}'**
+  String voiceAnswerLastInspection(String hive, String date);
+
+  /// No description provided for @voiceAnswerNeverInspected.
+  ///
+  /// In en, this message translates to:
+  /// **'{hive} has not been inspected yet'**
+  String voiceAnswerNeverInspected(String hive);
+
+  /// No description provided for @voiceAnswerNoTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no open tasks for today'**
+  String get voiceAnswerNoTasks;
+
+  /// No description provided for @voiceAnswerTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You have 1 task today} other{You have {count} tasks today}}'**
+  String voiceAnswerTasks(int count);
+
+  /// No description provided for @voiceExampleTreat.
+  ///
+  /// In en, this message translates to:
+  /// **'“Treated hive 12”'**
+  String get voiceExampleTreat;
+
+  /// No description provided for @voiceExampleQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'“When was hive 12 last inspected?”'**
+  String get voiceExampleQuestion;
 }
 
 class _AppLocalizationsDelegate
