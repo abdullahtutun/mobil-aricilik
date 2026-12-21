@@ -7888,4 +7888,144 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get planNoOffers => 'Şu an satışta paket yok.';
+
+  @override
+  String get voiceAssistantTitle => 'Sesli asistan';
+
+  @override
+  String get voiceListening => 'Dinliyorum…';
+
+  @override
+  String get voiceListeningHint => 'Sustuğunda kendiliğinden durur.';
+
+  @override
+  String get voiceStop => 'Bitir';
+
+  @override
+  String get voiceRetry => 'Yeniden söyle';
+
+  @override
+  String get voiceExamplesTitle => 'Şöyle söyleyebilirsin';
+
+  @override
+  String get voiceExampleInspect =>
+      '“12 numaralı kovan, ana var, 7 arılı çerçeve, sakin”';
+
+  @override
+  String get voiceExampleFeed => '“5 numaraya 1 litre 1:1 şurup”';
+
+  @override
+  String get voiceExampleAddHive => '“Yeni kovan 14”';
+
+  @override
+  String get voiceExampleTask => '“Yarın ilaç şeritlerini çıkarmayı hatırlat”';
+
+  @override
+  String get voiceHeardTitle => 'Duyduğum';
+
+  @override
+  String get voiceUnknownTitle => 'Anlayamadım';
+
+  @override
+  String get voiceUnknownMessage =>
+      'Kovan numarasıyla muayene ya da besleme, yeni kovan ya da görev söyle.';
+
+  @override
+  String get voiceCommandInspect => 'Muayene';
+
+  @override
+  String get voiceCommandFeed => 'Besleme';
+
+  @override
+  String get voiceCommandAddHive => 'Yeni kovan';
+
+  @override
+  String get voiceCommandTask => 'Görev';
+
+  @override
+  String get voiceChooseHive => 'Hangi kovan?';
+
+  @override
+  String get voiceChooseApiary => 'Hangi arılık?';
+
+  @override
+  String get voiceSayHiveNumber =>
+      'Kovan numarasını da söyle ya da asistanı kovanın kartından aç.';
+
+  @override
+  String voiceHiveMissing(String number) {
+    return '$number numaralı muayene edilebilen kovan yok.';
+  }
+
+  @override
+  String get voiceNothingSaid =>
+      'Alan söylenmedi; form önceki muayenenin değerleriyle açılır.';
+
+  @override
+  String get voiceAskInForm => 'Formda seçilir';
+
+  @override
+  String get voiceFieldAmount => 'Kovan başına';
+
+  @override
+  String get voiceWholeApiary => 'Arılığın tümü';
+
+  @override
+  String get voiceFieldDay => 'Gün';
+
+  @override
+  String get voiceFieldTitle => 'Başlık';
+
+  @override
+  String get voiceFieldApiary => 'Arılık';
+
+  @override
+  String get voiceOpenInspection => 'Muayeneyi aç';
+
+  @override
+  String get voiceOpenFeeding => 'Beslemeyi aç';
+
+  @override
+  String get voiceOpenHiveForm => 'Kovan formunu aç';
+
+  @override
+  String get voiceOpenTask => 'Görevi aç';
+
+  @override
+  String get voiceConfirmNote => 'Henüz kayıt yazılmadı; formda bakıp kaydet.';
+
+  @override
+  String get voiceFailurePermission =>
+      'Mikrofon ya da konuşma tanıma izni yok. Telefonun ayarlarından izin ver.';
+
+  @override
+  String get voiceFailureUnavailable =>
+      'Telefonda bu dil için konuşma tanıma yok. Telefonun ayarlarında konuşma tanıma dil paketini indir; sonra internetsiz çalışır.';
+
+  @override
+  String get voiceFailureNoMatch =>
+      'Bir şey duyamadım. Mikrofona yakın ve net konuş.';
+
+  @override
+  String get voiceFailureNetwork =>
+      'Tanıma internet istedi. Telefonun ayarlarından çevrimdışı dil paketini indir.';
+
+  @override
+  String get voiceFailureGeneric => 'Dinleme başlamadı. Yeniden dene.';
+
+  @override
+  String get inspectionVoiceFill => 'Sesle doldur';
+
+  @override
+  String inspectionVoiceFilled(String fields) {
+    return 'Sesle dolduruldu: $fields. Bakıp kaydet.';
+  }
+
+  @override
+  String get inspectionVoiceSuperBlocked =>
+      'Kovan ilacın bekleme süresinde; bal katı sesle eklenmedi. Gerekirse işlemlerden gerekçesiyle ekle.';
+
+  @override
+  String get inspectionVoiceNothing =>
+      'Muayene alanı duyamadım. Örneğin: “ana var, 7 arılı çerçeve, sakin”.';
 }

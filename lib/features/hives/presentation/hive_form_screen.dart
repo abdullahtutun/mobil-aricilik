@@ -21,13 +21,19 @@ import 'package:mobil_arici/features/plans/presentation/plan_widgets.dart';
 /// ister. Ücretsiz planın kovan sınırı doluysa yeni kovan formunun üstünde
 /// sınır kartı çıkar ve Kaydet kapanır.
 class HiveFormScreen extends ConsumerWidget {
-  const new({required this.apiaryId, super.key, this.hiveId});
+  const new({required this.apiaryId, super.key, this.hiveId, this.number});
 
   final String apiaryId;
   final String? hiveId;
 
-  HiveFormControllerProvider get _provider =>
-      hiveFormControllerProvider(apiaryId: apiaryId, hiveId: hiveId);
+  /// Yeni kovanın önerilen numarası (sesli asistan).
+  final String? number;
+
+  HiveFormControllerProvider get _provider => hiveFormControllerProvider(
+    apiaryId: apiaryId,
+    hiveId: hiveId,
+    number: number,
+  );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

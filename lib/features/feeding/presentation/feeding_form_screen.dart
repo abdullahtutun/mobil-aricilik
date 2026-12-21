@@ -27,15 +27,29 @@ import 'package:mobil_arici/features/inventory/presentation/widgets/stock_use_fi
 /// kullanılan miktar düşülür. Kaydedince karta dönülür ve 6 sn geri
 /// alınabilir; Geri al stok çıkışını da siler.
 class FeedingFormScreen extends ConsumerWidget {
-  const new({required this.hiveId, this.wholeApiary = false, super.key});
+  const new({
+    required this.hiveId,
+    this.wholeApiary = false,
+    this.kind,
+    this.amount,
+    super.key,
+  });
 
   final String hiveId;
 
   /// Form "arılığın tümü" seçili açılır.
   final bool wholeApiary;
 
-  FeedingFormControllerProvider get _provider =>
-      feedingFormControllerProvider(hiveId, wholeApiary: wholeApiary);
+  /// Form bu türle ve kovan başına miktarla açılır (sesli asistan).
+  final FeedingKind? kind;
+  final int? amount;
+
+  FeedingFormControllerProvider get _provider => feedingFormControllerProvider(
+    hiveId,
+    wholeApiary: wholeApiary,
+    kind: kind,
+    amount: amount,
+  );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -215,7 +229,7 @@ class _FeedingFormFields extends ConsumerWidget {
         if (kind != null) ...[
           SizedBox(height: spacing.lg),
           BigStepper(
-            label: l10n.feedingAmount(_unitLabel(l10n, kind, units)),
+            label: l10n.feedingAmount(feedingUnitLabel(l10n, kind, units)),
             value: form.amount,
             min: 1,
             max: maxFeedingAmount,
@@ -256,13 +270,6 @@ class _FeedingFormFields extends ConsumerWidget {
     );
   }
 }
-
-/// Miktarın kullanıcının birimindeki adı: şurupta hacim, değilse kütle.
-String _unitLabel(
-  AppLocalizations l10n,
-  FeedingKind kind,
-  DefaultUnits units,
-) => kind.isSyrup ? units.volume.label(l10n) : units.mass.label(l10n);
 
 /// Bal katı uyarısı; uyarı zemininde, ikon ve kalın başlıkla.
 class _SuperWarning extends StatelessWidget {
@@ -341,7 +348,7 @@ class _PrepareCard extends StatelessWidget {
     final colors = context.colors;
     final spacing = context.spacing;
     final typography = context.typography;
-    final unit = _unitLabel(l10n, kind, units);
+    final unit = feedingUnitLabel(l10n, kind, units);
     final total = format.number(amount * hives);
     final recipe = syrupRecipe(
       kind,

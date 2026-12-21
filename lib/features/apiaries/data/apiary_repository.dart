@@ -32,6 +32,10 @@ class ApiaryRepository extends BaseRepository<$ApiariesTable, Apiary> {
     orderBy: [(t) => OrderingTerm.asc(t.name)],
   );
 
+  /// İşletmenin arılıkları; okuma anında.
+  Future<List<Apiary>> findAll(String orgId) =>
+      selectWhere((t) => t.orgId.equals(orgId)).get();
+
   /// İşletmenin konumu olan, silinmemiş arılıklarının kimlikleri.
   Future<Map<String, DateTime>> locatedUpdatedAt(String orgId) async {
     final query = db.selectOnly(table)

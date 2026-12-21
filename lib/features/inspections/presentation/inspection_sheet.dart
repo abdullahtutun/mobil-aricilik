@@ -24,6 +24,8 @@ import 'package:mobil_arici/features/inspections/presentation/widgets/inspection
 import 'package:mobil_arici/features/inspections/presentation/widgets/inspection_reminder_choice.dart';
 import 'package:mobil_arici/features/media/domain/media_item.dart';
 import 'package:mobil_arici/features/media/presentation/widgets/media_action_row.dart';
+import 'package:mobil_arici/features/voice/presentation/widgets/voice_fill_bar.dart';
+import 'package:mobil_arici/features/voice/presentation/widgets/voice_labels.dart';
 
 /// Hızlı muayene (teknik.md §9): kovan kartının üstünde alttan açılan
 /// sayfa. Hepsi chip ve büyük sayaç, klavye yok. Önceki muayenenin değerleri
@@ -31,8 +33,9 @@ import 'package:mobil_arici/features/media/presentation/widgets/media_action_row
 /// taslak olarak saklanır. Kaydet'in yanındaki mikrofon ve kamerayla
 /// çekilenler taslakta bekler, muayeneyle birlikte kaydedilir. Kaydet
 /// titreşir ve sayfayı kapatır; bildirimde Geri al ve "X gün sonra
-/// hatırlat" var. Arılık turunda ([tourApiaryId]) Kaydet muayeneyi tura
-/// yazar ve sıradaki kovanın muayenesini açar.
+/// hatırlat" var. En üstteki "Sesle doldur" söylenen alanları forma
+/// yazar ("kaydet" de denirse kaydeder). Arılık turunda ([tourApiaryId])
+/// Kaydet muayeneyi tura yazar ve sıradaki kovanın muayenesini açar.
 class InspectionSheet extends ConsumerWidget {
   const new({required this.hiveId, super.key, this.tourApiaryId, this.notice});
 
@@ -97,6 +100,30 @@ class _InspectionForm extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (notice case final notice?) ...[notice, gap],
+                  VoiceFillBar(
+                    hiveId: hiveId,
+                    onSave: () => _save(context, ref),
+                  ),
+                  gap,
+                  if (form.voiceFill case final fill?) ...[
+                    if (voiceFillNames(l10n, fill) case final names
+                        when names.isNotEmpty) ...[
+                      _Note(
+                        icon: Icons.record_voice_over_outlined,
+                        text: l10n.inspectionVoiceFilled(
+                          names.join(l10n.listSeparator),
+                        ),
+                      ),
+                      gap,
+                    ],
+                    if (fill.superBlocked) ...[
+                      StatusMessage(
+                        status: AppStatus.warning,
+                        message: l10n.inspectionVoiceSuperBlocked,
+                      ),
+                      gap,
+                    ],
+                  ],
                   if (form.hasSuggestions) ...[
                     _Note(
                       icon: Icons.history_rounded,

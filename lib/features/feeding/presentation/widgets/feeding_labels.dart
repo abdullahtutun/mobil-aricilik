@@ -1,4 +1,5 @@
 import 'package:mobil_arici/core/l10n/generated/app_localizations.dart';
+import 'package:mobil_arici/core/region/region_config.dart';
 import 'package:mobil_arici/core/utils/units.dart';
 import 'package:mobil_arici/features/feeding/domain/feeding.dart';
 
@@ -24,3 +25,10 @@ extension MassUnitLabel on MassUnit {
     MassUnit.pound => l10n.unitPound,
   };
 }
+
+/// Miktarın kullanıcının birimindeki adı: şurupta hacim, değilse kütle.
+String feedingUnitLabel(
+  AppLocalizations l10n,
+  FeedingKind kind,
+  DefaultUnits units,
+) => kind.isSyrup ? units.volume.label(l10n) : units.mass.label(l10n);

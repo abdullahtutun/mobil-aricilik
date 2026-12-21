@@ -1,0 +1,111 @@
+/// Tanınan metnin sözcükleri. Ayrıştırıcı sözcükleri okurken kullananları
+/// [consumed] işaretler; aynı sözcük iki alana gitmez.
+class VoiceToken {
+  new(this.word, {this.number, this.clause = 0});
+
+  /// Küçük harfli, noktalamasız sözcük; sayıysa rakamla ("12", "1.5").
+  final String word;
+
+  /// Sözcük bir sayıysa değeri.
+  final double? number;
+
+  /// Sözcüğün bulunduğu cümle parçası; "ve", "ama" ve noktalama yeni parça
+  /// açar. Olumsuzluk ("yok") yalnız kendi parçasında geçerli.
+  final int clause;
+
+  bool consumed = false;
+
+  bool get isNumber => number != null;
+
+  @override
+  String toString() => word;
+}
+
+/// Sözcük kalıbı: sonu `*` ise önek eşleşir ("kat ekle*" "ekledim"i de
+/// tutar), değilse sözcük birebir.
+bool wordMatches(String pattern, String word) => pattern.endsWith('*')
+    ? word.startsWith(pattern.substring(0, pattern.length - 1))
+    : word == pattern;
+
+/// Çok sözcüklü kalıp ("bal katı ekle*"). Kalıbın sözcükleri arasında en
+/// çok [gap] başka sözcük olabilir ("bir kat ekledim", "added a super").
+/// [blockedNext]: eşleşmenin hemen ardından bu sözcüklerden biri geliyorsa
+/// eşleşme sayılmaz ("ana" + "ızgarası", "polen" + "tuzağı").
+class VoicePhrase {
+  const new(this.pattern, {this.blockedNext = const [], this.gap = 1});
+
+  final String pattern;
+  final List<String> blockedNext;
+  final int gap;
+
+  List<String> get words => pattern.split(' ');
+}
+
+/// Bir kalıbın metindeki yeri: `start` ilk, `end` son sözcüğün ardı.
+typedef PhraseMatch = ({int start, int end});
+
+/// [tokens] içinde [phrase]'in kullanılmamış sözcüklerle ilk eşleşmesi.
+PhraseMatch? findPhrase(List<VoiceToken> tokens, VoicePhrase phrase) {
+  final words = phrase.words;
+  for (var start = 0; start < tokens.length; start++) {
+    if (tokens[start].consumed ||
+        !wordMatches(words.first, tokens[start].word)) {
+      continue;
+    }
+    var position = start;
+    var matched = true;
+    for (final word in words.skip(1)) {
+      var found = -1;
+      for (
+        var next = position + 1;
+        next <= position + 1 + phrase.gap && next < tokens.length;
+        next++
+      ) {
+        final token = tokens[next];
+        if (token.consumed || token.clause != tokens[start].clause) break;
+        if (wordMatches(word, token.word)) {
+          found = next;
+          break;
+        }
+      }
+      if (found < 0) {
+        matched = false;
+        break;
+      }
+      position = found;
+    }
+    if (!matched) continue;
+    final end = position + 1;
+    if (end < tokens.length &&
+        phrase.blockedNext.any((p) => wordMatches(p, tokens[end].word))) {
+      continue;
+    }
+    return (start: start, end: end);
+  }
+  return null;
+}
+
+/// [phrases]'tan ilk eşleşen; kalıplar verildiği sırayla denenir (uzun ve
+/// özel kalıp önce).
+PhraseMatch? findAny(List<VoiceToken> tokens, List<VoicePhrase> phrases) {
+  for (final phrase in phrases) {
+    if (findPhrase(tokens, phrase) case final match?) return match;
+  }
+  return null;
+}
+
+/// Eşleşmenin sözcüklerini kullanıldı işaretler.
+void consume(List<VoiceToken> tokens, PhraseMatch match) {
+  for (var i = match.start; i < match.end; i++) {
+    tokens[i].consumed = true;
+  }
+}
+
+/// Kalıp listesini kısaca yazmak için: `phrases(['ana', 'kraliçe*'])`.
+List<VoicePhrase> phrases(
+  List<String> patterns, {
+  List<String> blockedNext = const [],
+}) => [
+  for (final pattern in patterns)
+    VoicePhrase(pattern, blockedNext: blockedNext),
+];

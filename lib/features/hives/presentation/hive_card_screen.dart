@@ -33,6 +33,7 @@ import 'package:mobil_arici/features/media/presentation/widgets/media_action_row
 import 'package:mobil_arici/features/queens/presentation/queen_providers.dart';
 import 'package:mobil_arici/features/queens/presentation/widgets/queen_labels.dart';
 import 'package:mobil_arici/features/team/presentation/team_providers.dart';
+import 'package:mobil_arici/features/voice/presentation/widgets/voice_entry_button.dart';
 
 /// Kovan kartı: üst çubukta arılık adı; dev numara, durum rozeti ve güç
 /// puanı; karantinadaysa kritik karantina kartı; ana arı şeridi (dokununca
@@ -64,6 +65,8 @@ class HiveCardScreen extends ConsumerWidget {
         appBar: AppBar(
           title: _ApiaryTitle(hive.apiaryId),
           actions: [
+            if (canInspect(hive))
+              VoiceAssistantAction(apiaryId: hive.apiaryId, hiveId: hiveId),
             // Seyrek eylemler ⋮ menüsünde (docs/design "Kovan kartı");
             // menünün hepsi kayıt eylemi, viewer görmez.
             if (canWrite)

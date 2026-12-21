@@ -24,6 +24,7 @@ import 'package:mobil_arici/features/team/presentation/team_providers.dart';
 import 'package:mobil_arici/features/today/domain/today_rules.dart';
 import 'package:mobil_arici/features/today/presentation/today_providers.dart';
 import 'package:mobil_arici/features/today/presentation/widgets/attention_labels.dart';
+import 'package:mobil_arici/features/voice/presentation/widgets/voice_entry_button.dart';
 import 'package:mobil_arici/features/weather/presentation/weather_providers.dart';
 import 'package:mobil_arici/features/weather/presentation/widgets/weather_strip.dart';
 
@@ -81,10 +82,15 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
     final padded = EdgeInsets.symmetric(horizontal: spacing.lg);
     return Scaffold(
+      // Sesli asistan: eldivenle de tutturulan büyük düğme; kayıt
+      // yazamayan ve sesli komutu olmayan dilde görünmez.
+      floatingActionButton: hasApiary ? const VoiceAssistantFab() : null,
       body: ListView(
         padding: EdgeInsets.only(
           top: MediaQuery.paddingOf(context).top + spacing.lg,
-          bottom: spacing.xl,
+          // Sesli asistan düğmesi son satırı örtmesin.
+          bottom:
+              spacing.xl + (hasApiary ? context.touchTargets.button * 2 : 0),
         ),
         children: [
           Padding(

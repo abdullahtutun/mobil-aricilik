@@ -6,6 +6,7 @@ import 'package:mobil_arici/core/analytics/analytics_providers.dart';
 import 'package:mobil_arici/core/analytics/analytics_rules.dart';
 import 'package:mobil_arici/core/services/media_services_provider.dart';
 import 'package:mobil_arici/features/health/domain/withdrawal.dart';
+import 'package:mobil_arici/features/health/presentation/treatment_providers.dart';
 import 'package:mobil_arici/features/hives/domain/hive.dart';
 import 'package:mobil_arici/features/hives/presentation/hive_providers.dart';
 import 'package:mobil_arici/features/inspections/domain/inspection.dart';
@@ -13,6 +14,9 @@ import 'package:mobil_arici/features/inspections/domain/inspection_draft.dart';
 import 'package:mobil_arici/features/inspections/domain/inspection_rules.dart';
 import 'package:mobil_arici/features/inspections/presentation/inspection_providers.dart';
 import 'package:mobil_arici/features/media/domain/media_item.dart';
+import 'package:mobil_arici/features/voice/domain/voice_command.dart';
+import 'package:mobil_arici/features/voice/domain/voice_rules.dart';
+import 'package:mobil_arici/features/voice/presentation/voice_inspection_handoff.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'inspection_form_controller.freezed.dart';
@@ -26,6 +30,9 @@ abstract class InspectionFormState with _$InspectionFormState {
 
     /// Kovanın önceki muayenesi; soluk değerler buradan gelir.
     Inspection? previous,
+
+    /// Son sesle doldurmada yazılanlar; formun üstünde gösterilir.
+    VoiceFill? voiceFill,
     @Default(false) bool saving,
   }) = _InspectionFormState;
 }
@@ -43,6 +50,10 @@ extension InspectionFormProgress on InspectionFormState {
 /// hemen taslak olarak yerel DB'ye yazılır; uygulama kapansa da form
 /// kaldığı yerden açılır. Sayfa açık kaldığı sürece yaşar. Kovan yoksa ya
 /// da silindiyse durum null.
+///
+/// Sesli asistan bu kovan için söylenenleri bıraktıysa
+/// ([VoiceInspectionHandoff]) form açılırken taslağa yazılır; kayıt
+/// yazılmaz, arıcı formda bakıp kaydeder.
 @riverpod
 class InspectionFormController extends _$InspectionFormController {
   /// Kaydedildikten sonra gelen değişiklik taslağı yeniden yazmasın.
@@ -62,11 +73,53 @@ class InspectionFormController extends _$InspectionFormController {
     final draft = await ref
         .read(inspectionDraftRepositoryProvider)
         .find(hiveId);
-    return InspectionFormState(
+    final form = InspectionFormState(
       hive: hive,
       previous: previous,
       draft: draft ?? prefilledDraft(previous),
     );
+    final voice = ref
+        .read(voiceInspectionHandoffProvider.notifier)
+        .take(hiveId);
+    if (voice == null) return form;
+    final filled = applyVoiceInspection(
+      form.draft,
+      voice,
+      withdrawalLocked: await _withdrawalLocked(voice),
+    );
+    unawaited(
+      ref
+          .read(inspectionDraftRepositoryProvider)
+          .save(orgId: hive.orgId, hiveId: hiveId, draft: filled.draft),
+    );
+    return form.copyWith(draft: filled.draft, voiceFill: filled.fill);
+  }
+
+  /// Sesle söyleneni taslağa yazar ve ne yazıldığını döner. Bekleme
+  /// süresindeki kovana bal katı yazılmaz (formda gerekçesiyle eklenir).
+  /// Kaydedildiyse ya da kaydediliyorsa null.
+  Future<VoiceFill?> applyVoice(VoiceInspection voice) async {
+    if (state.value == null || _saved) return null;
+    final locked = await _withdrawalLocked(voice);
+    final form = state.value;
+    if (!ref.mounted || form == null || form.saving || _saved) return null;
+    final (:draft, :fill) = applyVoiceInspection(
+      form.draft,
+      voice,
+      withdrawalLocked: locked,
+    );
+    _write(draft);
+    _update((form) => form.copyWith(voiceFill: fill));
+    return fill;
+  }
+
+  /// Söylenende bal katı var ve kovan ilacın bekleme süresinde.
+  Future<bool> _withdrawalLocked(VoiceInspection voice) async {
+    if (!voice.values.actions.contains(InspectionAction.superAdded)) {
+      return false;
+    }
+    return await ref.read(treatmentActionsProvider.notifier).lockFor(hiveId) !=
+        null;
   }
 
   void setQueenState(QueenState? value) => _change(

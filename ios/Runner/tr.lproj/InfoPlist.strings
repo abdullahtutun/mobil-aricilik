@@ -9,3 +9,6 @@
 
 /* Fotoğraf arşivi izni sorulurken gösterilir (Info.plist: NSPhotoLibraryUsageDescription). */
 "NSPhotoLibraryUsageDescription" = "Görüşüne fotoğraflarından bir ekran görüntüsü ekleyebilirsin. Yalnız seçtiğin görüntü gönderilir.";
+
+/* Konuşma tanıma izni sorulurken gösterilir (Info.plist: NSSpeechRecognitionUsageDescription). */
+"NSSpeechRecognitionUsageDescription" = "Konuşma tanıma, söylediklerini muayene, besleme ve görev kaydına çevirir. Mümkünse telefonun içinde çalışır.";

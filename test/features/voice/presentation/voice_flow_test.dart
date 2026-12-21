@@ -1,0 +1,357 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mobil_arici/app/app.dart';
+import 'package:mobil_arici/app/router.dart';
+import 'package:mobil_arici/app/routes.dart';
+import 'package:mobil_arici/core/db/app_database.dart';
+import 'package:mobil_arici/core/design_system/design_system.dart';
+import 'package:mobil_arici/core/l10n/app_language.dart';
+import 'package:mobil_arici/core/l10n/language_provider.dart';
+import 'package:mobil_arici/core/services/speech_recognizer.dart';
+import 'package:mobil_arici/features/apiaries/data/apiary_repository.dart';
+import 'package:mobil_arici/features/apiaries/domain/apiary.dart';
+import 'package:mobil_arici/features/feeding/domain/feeding.dart';
+import 'package:mobil_arici/features/feeding/presentation/feeding_form_screen.dart';
+import 'package:mobil_arici/features/hives/data/hive_repository.dart';
+import 'package:mobil_arici/features/hives/domain/hive.dart';
+import 'package:mobil_arici/features/hives/presentation/hive_form_screen.dart';
+import 'package:mobil_arici/features/inspections/data/inspection_draft_repository.dart';
+import 'package:mobil_arici/features/inspections/data/inspection_repository.dart';
+import 'package:mobil_arici/features/inspections/domain/inspection.dart';
+import 'package:mobil_arici/features/inspections/presentation/inspection_sheet.dart';
+import 'package:mobil_arici/features/tasks/presentation/task_form_screen.dart';
+import 'package:mobil_arici/features/voice/presentation/voice_assistant_sheet.dart';
+
+import '../../../helpers/fake_auth_service.dart';
+import '../../../helpers/fake_organization_service.dart';
+import '../../../helpers/fake_speech.dart';
+import '../../../helpers/test_database.dart';
+
+final String _orgId = testOrganization.id;
+
+void main() {
+  late AppDatabase db;
+  late FakeSpeech speech;
+  late Apiary yayla;
+  late Hive hive;
+
+  setUp(() async {
+    db = openTestDatabase();
+    speech = FakeSpeech();
+    yayla = await ApiaryRepository(db).create(orgId: _orgId, name: 'Yayla');
+    hive = await HiveRepository(db).create(
+      orgId: _orgId,
+      number: '101',
+      type: HiveType.langstroth,
+      apiaryId: yayla.id,
+    );
+  });
+
+  /// Uygulamayı açar ve [location]'a gider. Dinlerken mikrofonun halkası
+  /// döner; testte hareket azaltılmış, sayfa durulabilsin.
+  Future<ProviderContainer> open(
+    WidgetTester tester,
+    String location, {
+    AppLanguage? language,
+  }) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final container = ProviderContainer.test(
+      overrides: signedIn(db: db, speech: speech),
+    );
+    await tester.pumpWidget(
+      UncontrolledProviderScope(container: container, child: const App()),
+    );
+    await tester.pumpAndSettle();
+    if (language != null) {
+      container.read(languageProvider.notifier).language = language;
+      await tester.pumpAndSettle();
+    }
+    container.read(routerProvider).go(location);
+    await tester.pumpAndSettle();
+    return container;
+  }
+
+  Future<void> tap(WidgetTester tester, Finder finder) async {
+    await tester.ensureVisible(finder);
+    await tester.pumpAndSettle();
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> say(WidgetTester tester, String text) async {
+    expect(speech.recognizer.listening, isTrue);
+    speech.recognizer.say(text);
+    await tester.pumpAndSettle();
+  }
+
+  String location(ProviderContainer container) => container
+      .read(routerProvider)
+      .routerDelegate
+      .currentConfiguration
+      .uri
+      .toString();
+
+  int? stepper(WidgetTester tester, String label) =>
+      tester.widget<BigStepper>(find.widgetWithText(BigStepper, label)).value;
+
+  group('Muayenede sesle doldur', () {
+    Future<void> openInspection(WidgetTester tester) =>
+        open(tester, AppRoutes.hiveInspect(yayla.id, hive.id));
+
+    testWidgets('söylenenler forma yazılır ve okunur; kayıt yazılmaz', (
+      tester,
+    ) async {
+      await openInspection(tester);
+
+      await tap(tester, find.widgetWithText(BigButton, 'Fill by voice'));
+      expect(speech.recognizer.languages, ['en']);
+      expect(find.text('Listening…'), findsOneWidget);
+      speech.recognizer.say('saw the queen', isFinal: false);
+      await tester.pumpAndSettle();
+      expect(find.text('saw the queen'), findsOneWidget);
+      await say(tester, 'saw the queen 7 frames of bees calm');
+
+      expect(stepper(tester, 'With bees'), 7);
+      expect(
+        find.text(
+          'Filled by voice: Queen, With bees, Temperament. '
+          'Check and save.',
+        ),
+        findsOneWidget,
+      );
+      expect(speech.synthesizer.spoken.single, contains('Seen'));
+      expect(await InspectionRepository(db).latestByHive(hive.id), isNull);
+      final draft = await InspectionDraftRepository(db).find(hive.id);
+      expect(draft?.values.beeFrames, 7);
+      expect(draft?.values.queenState, QueenState.seen);
+    });
+
+    testWidgets('"save" denirse muayene kaydedilir ve sayfa kapanır', (
+      tester,
+    ) async {
+      await openInspection(tester);
+
+      await tap(tester, find.widgetWithText(BigButton, 'Fill by voice'));
+      await say(tester, 'queen seen 5 frames of brood save');
+
+      final saved = await InspectionRepository(db).latestByHive(hive.id);
+      expect(saved?.queenState, QueenState.seen);
+      expect(saved?.broodFrames, 5);
+      expect(find.byType(InspectionSheet), findsNothing);
+    });
+
+    testWidgets('alan duyulmazsa ve tanıma olmazsa söyler', (tester) async {
+      await openInspection(tester);
+
+      await tap(tester, find.widgetWithText(BigButton, 'Fill by voice'));
+      await say(tester, 'hello there');
+      expect(
+        find.textContaining("I didn't hear any inspection fields"),
+        findsOneWidget,
+      );
+
+      await tap(tester, find.widgetWithText(BigButton, 'Fill by voice'));
+      speech.recognizer.fail(SpeechFailure.permissionDenied);
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('No microphone or speech recognition permission'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('Türkçe', (tester) async {
+      await open(
+        tester,
+        AppRoutes.hiveInspect(yayla.id, hive.id),
+        language: AppLanguage.turkish,
+      );
+
+      await tap(tester, find.widgetWithText(BigButton, 'Sesle doldur'));
+      expect(speech.recognizer.languages, ['tr']);
+      await say(tester, 'ana görmedim ama taze yumurta var, 9 arılı, sinirli');
+
+      expect(stepper(tester, 'Arılı'), 9);
+      expect(find.textContaining('Sesle dolduruldu'), findsOneWidget);
+      final draft = await InspectionDraftRepository(db).find(hive.id);
+      expect(draft?.values.queenState, QueenState.eggs);
+      expect(draft?.values.temperament, Temperament.nervous);
+    });
+  });
+
+  group('Sesli asistan', () {
+    testWidgets('kovan kartından: açılınca dinler, muayeneyi dolu açar', (
+      tester,
+    ) async {
+      final container = await open(tester, AppRoutes.hive(yayla.id, hive.id));
+
+      await tap(tester, find.byTooltip('Voice assistant'));
+      expect(find.byType(VoiceAssistantSheet), findsOneWidget);
+      expect(find.text('You can say'), findsOneWidget);
+      await say(tester, 'queen seen 6 frames of bees');
+
+      expect(find.text('Inspection'), findsOneWidget);
+      expect(find.text('Hive 101 · Yayla'), findsOneWidget);
+      expect(find.textContaining('Seen'), findsOneWidget);
+      expect(
+        speech.synthesizer.spoken.single,
+        startsWith('Inspection. Hive 101'),
+      );
+
+      await tap(tester, find.widgetWithText(BigButton, 'Open inspection'));
+      expect(find.byType(VoiceAssistantSheet), findsNothing);
+      expect(find.byType(InspectionSheet), findsOneWidget);
+      expect(location(container), AppRoutes.hiveInspect(yayla.id, hive.id));
+      expect(stepper(tester, 'With bees'), 6);
+      expect(await InspectionRepository(db).latestByHive(hive.id), isNull);
+    });
+
+    testWidgets('Bugün: besleme formunu tür ve miktarla açar', (tester) async {
+      await open(tester, AppRoutes.today);
+
+      await tap(tester, find.byTooltip('Voice assistant'));
+      await say(tester, 'feed hive 101 two liters of light syrup');
+
+      expect(find.text('Feeding'), findsOneWidget);
+      await tap(tester, find.widgetWithText(BigButton, 'Open feeding'));
+
+      final form = tester.widget<FeedingFormScreen>(
+        find.byType(FeedingFormScreen),
+      );
+      expect(form.hiveId, hive.id);
+      expect(form.kind, FeedingKind.syrup1to1);
+      expect(form.amount, 2);
+    });
+
+    testWidgets('aynı numara iki arılıkta: kovan seçtirir', (tester) async {
+      final ova = await ApiaryRepository(db).create(orgId: _orgId, name: 'Ova');
+      final other = await HiveRepository(db).create(
+        orgId: _orgId,
+        number: '101',
+        type: HiveType.langstroth,
+        apiaryId: ova.id,
+      );
+      await open(tester, AppRoutes.today);
+
+      await tap(tester, find.byTooltip('Voice assistant'));
+      await say(tester, 'inspect hive 101');
+
+      expect(
+        find.byWidgetPredicate(
+          (widget) => widget is SectionLabel && widget.text == 'Which hive?',
+        ),
+        findsOneWidget,
+      );
+      expect(find.widgetWithText(BigButton, 'Open inspection'), findsNothing);
+      await tap(
+        tester,
+        find.descendant(
+          of: find.byType(VoiceAssistantSheet),
+          matching: find.text('Ova'),
+        ),
+      );
+      await tap(tester, find.widgetWithText(BigButton, 'Open inspection'));
+      expect(
+        tester.widget<InspectionSheet>(find.byType(InspectionSheet)).hiveId,
+        other.id,
+      );
+    });
+
+    testWidgets('olmayan numara söylenir', (tester) async {
+      await open(tester, AppRoutes.today);
+
+      await tap(tester, find.byTooltip('Voice assistant'));
+      await say(tester, 'inspect hive 999');
+
+      expect(
+        find.text('No hive number 999 that can be inspected.'),
+        findsOneWidget,
+      );
+      expect(find.widgetWithText(BigButton, 'Say again'), findsOneWidget);
+    });
+
+    testWidgets('arılıktan: yeni kovan formunu numarayla açar', (tester) async {
+      await open(tester, AppRoutes.apiary(yayla.id));
+
+      await tap(tester, find.byTooltip('Voice assistant'));
+      await say(tester, 'new hive 205');
+
+      await tap(tester, find.widgetWithText(BigButton, 'Open hive form'));
+      expect(
+        tester.widget<HiveFormScreen>(find.byType(HiveFormScreen)).number,
+        '205',
+      );
+      expect(find.widgetWithText(TextField, '205'), findsOneWidget);
+    });
+
+    testWidgets('görev formunu gün ve başlıkla açar', (tester) async {
+      await open(tester, AppRoutes.today);
+
+      await tap(tester, find.byTooltip('Voice assistant'));
+      await say(tester, 'remind me tomorrow to order foundation');
+
+      expect(find.text('Task'), findsOneWidget);
+      await tap(tester, find.widgetWithText(BigButton, 'Open task'));
+      final form = tester.widget<TaskFormScreen>(find.byType(TaskFormScreen));
+      expect(form.title, 'Order foundation');
+      expect(form.dueDay, isNotNull);
+    });
+
+    testWidgets('anlaşılmayanı ve hatayı söyler; yeniden dinler', (
+      tester,
+    ) async {
+      await open(tester, AppRoutes.today);
+
+      await tap(tester, find.byTooltip('Voice assistant'));
+      await say(tester, 'good morning');
+      expect(find.text("I didn't get that"), findsOneWidget);
+
+      await tap(tester, find.widgetWithText(BigButton, 'Say again'));
+      speech.recognizer.fail(SpeechFailure.unavailable);
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('no speech recognition for this language'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('sesli komutu olmayan dilde ve izleyicide görünmez', (
+      tester,
+    ) async {
+      await open(tester, AppRoutes.today, language: AppLanguage.german);
+      expect(find.byTooltip('Sprachassistent'), findsNothing);
+    });
+
+    testWidgets('360dp ekranda 1.5x yazı ve eldivenle taşmaz', (tester) async {
+      tester.view
+        ..physicalSize = const Size(360, 640)
+        ..devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final container = await open(
+        tester,
+        AppRoutes.hive(yayla.id, hive.id),
+        language: AppLanguage.turkish,
+      );
+      container.read(appearanceProvider.notifier).setGloveMode(enabled: true);
+      await tester.pumpAndSettle();
+
+      await tap(tester, find.byTooltip('Sesli asistan'));
+      expect(tester.takeException(), isNull);
+      await say(
+        tester,
+        'ana var 7 arılı çerçeve 4 yavrulu sakin oğul belirtisi yok '
+        'hastalık yok bal katı ekledim',
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.text('Muayene'), findsOneWidget);
+
+      await tap(tester, find.widgetWithText(BigButton, 'Muayeneyi aç'));
+      expect(tester.takeException(), isNull);
+      expect(find.textContaining('Sesle dolduruldu'), findsOneWidget);
+    });
+  });
+}

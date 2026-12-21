@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$InspectionFormState {
 
  Hive get hive; InspectionDraft get draft;/// Kovanın önceki muayenesi; soluk değerler buradan gelir.
- Inspection? get previous; bool get saving;
+ Inspection? get previous;/// Son sesle doldurmada yazılanlar; formun üstünde gösterilir.
+ VoiceFill? get voiceFill; bool get saving;
 /// Create a copy of InspectionFormState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,20 +29,20 @@ $InspectionFormStateCopyWith<InspectionFormState> get copyWith => _$InspectionFo
 @override
 bool operator ==(Object other) {
   final _this = this as InspectionFormState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InspectionFormState&&(identical(other.hive, _this.hive) || other.hive == _this.hive)&&(identical(other.draft, _this.draft) || other.draft == _this.draft)&&(identical(other.previous, _this.previous) || other.previous == _this.previous)&&(identical(other.saving, _this.saving) || other.saving == _this.saving));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InspectionFormState&&(identical(other.hive, _this.hive) || other.hive == _this.hive)&&(identical(other.draft, _this.draft) || other.draft == _this.draft)&&(identical(other.previous, _this.previous) || other.previous == _this.previous)&&(identical(other.voiceFill, _this.voiceFill) || other.voiceFill == _this.voiceFill)&&(identical(other.saving, _this.saving) || other.saving == _this.saving));
 }
 
 
 @override
 int get hashCode {
   final _this = this as InspectionFormState;
-  return Object.hash(runtimeType,_this.hive,_this.draft,_this.previous,_this.saving);
+  return Object.hash(runtimeType,_this.hive,_this.draft,_this.previous,_this.voiceFill,_this.saving);
 }
 
 @override
 String toString() {
   final _this = this as InspectionFormState;
-  return 'InspectionFormState(hive: ${_this.hive}, draft: ${_this.draft}, previous: ${_this.previous}, saving: ${_this.saving})';
+  return 'InspectionFormState(hive: ${_this.hive}, draft: ${_this.draft}, previous: ${_this.previous}, voiceFill: ${_this.voiceFill}, saving: ${_this.saving})';
 }
 
 
@@ -52,7 +53,7 @@ abstract mixin class $InspectionFormStateCopyWith<$Res>  {
   factory $InspectionFormStateCopyWith(InspectionFormState value, $Res Function(InspectionFormState) _then) = _$InspectionFormStateCopyWithImpl;
 @useResult
 $Res call({
- Hive hive, InspectionDraft draft, Inspection? previous, bool saving
+ Hive hive, InspectionDraft draft, Inspection? previous, VoiceFill? voiceFill, bool saving
 });
 
 
@@ -69,12 +70,13 @@ class _$InspectionFormStateCopyWithImpl<$Res>
 
 /// Create a copy of InspectionFormState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? hive = null,Object? draft = null,Object? previous = freezed,Object? saving = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? hive = null,Object? draft = null,Object? previous = freezed,Object? voiceFill = freezed,Object? saving = null,}) {
   return _then(InspectionFormState(
 hive: null == hive ? _self.hive : hive // ignore: cast_nullable_to_non_nullable
 as Hive,draft: null == draft ? _self.draft : draft // ignore: cast_nullable_to_non_nullable
 as InspectionDraft,previous: freezed == previous ? _self.previous : previous // ignore: cast_nullable_to_non_nullable
-as Inspection?,saving: null == saving ? _self.saving : saving // ignore: cast_nullable_to_non_nullable
+as Inspection?,voiceFill: freezed == voiceFill ? _self.voiceFill : voiceFill // ignore: cast_nullable_to_non_nullable
+as VoiceFill?,saving: null == saving ? _self.saving : saving // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -190,10 +192,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Hive hive,  InspectionDraft draft,  Inspection? previous,  bool saving)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Hive hive,  InspectionDraft draft,  Inspection? previous,  VoiceFill? voiceFill,  bool saving)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _InspectionFormState() when $default != null:
-return $default(_that.hive,_that.draft,_that.previous,_that.saving);case _:
+return $default(_that.hive,_that.draft,_that.previous,_that.voiceFill,_that.saving);case _:
   return orElse();
 
 }
@@ -211,10 +213,10 @@ return $default(_that.hive,_that.draft,_that.previous,_that.saving);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Hive hive,  InspectionDraft draft,  Inspection? previous,  bool saving)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Hive hive,  InspectionDraft draft,  Inspection? previous,  VoiceFill? voiceFill,  bool saving)  $default,) {final _that = this;
 switch (_that) {
 case _InspectionFormState():
-return $default(_that.hive,_that.draft,_that.previous,_that.saving);case _:
+return $default(_that.hive,_that.draft,_that.previous,_that.voiceFill,_that.saving);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -231,10 +233,10 @@ return $default(_that.hive,_that.draft,_that.previous,_that.saving);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Hive hive,  InspectionDraft draft,  Inspection? previous,  bool saving)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Hive hive,  InspectionDraft draft,  Inspection? previous,  VoiceFill? voiceFill,  bool saving)?  $default,) {final _that = this;
 switch (_that) {
 case _InspectionFormState() when $default != null:
-return $default(_that.hive,_that.draft,_that.previous,_that.saving);case _:
+return $default(_that.hive,_that.draft,_that.previous,_that.voiceFill,_that.saving);case _:
   return null;
 
 }
@@ -246,13 +248,15 @@ return $default(_that.hive,_that.draft,_that.previous,_that.saving);case _:
 
 
 class _InspectionFormState implements InspectionFormState {
-  const _InspectionFormState({required this.hive, required this.draft, this.previous, this.saving = false});
+  const _InspectionFormState({required this.hive, required this.draft, this.previous, this.voiceFill, this.saving = false});
   
 
 @override final  Hive hive;
 @override final  InspectionDraft draft;
 /// Kovanın önceki muayenesi; soluk değerler buradan gelir.
 @override final  Inspection? previous;
+/// Son sesle doldurmada yazılanlar; formun üstünde gösterilir.
+@override final  VoiceFill? voiceFill;
 @override@JsonKey() final  bool saving;
 
 /// Create a copy of InspectionFormState
@@ -265,18 +269,18 @@ _$InspectionFormStateCopyWith<_InspectionFormState> get copyWith => __$Inspectio
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InspectionFormState&&(identical(other.hive, hive) || other.hive == hive)&&(identical(other.draft, draft) || other.draft == draft)&&(identical(other.previous, previous) || other.previous == previous)&&(identical(other.saving, saving) || other.saving == saving));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InspectionFormState&&(identical(other.hive, hive) || other.hive == hive)&&(identical(other.draft, draft) || other.draft == draft)&&(identical(other.previous, previous) || other.previous == previous)&&(identical(other.voiceFill, voiceFill) || other.voiceFill == voiceFill)&&(identical(other.saving, saving) || other.saving == saving));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,hive,draft,previous,saving);
+    return Object.hash(runtimeType,hive,draft,previous,voiceFill,saving);
 }
 
 @override
 String toString() {
-    return 'InspectionFormState(hive: $hive, draft: $draft, previous: $previous, saving: $saving)';
+    return 'InspectionFormState(hive: $hive, draft: $draft, previous: $previous, voiceFill: $voiceFill, saving: $saving)';
 }
 
 
@@ -287,7 +291,7 @@ abstract mixin class _$InspectionFormStateCopyWith<$Res> implements $InspectionF
   factory _$InspectionFormStateCopyWith(_InspectionFormState value, $Res Function(_InspectionFormState) _then) = __$InspectionFormStateCopyWithImpl;
 @override @useResult
 $Res call({
- Hive hive, InspectionDraft draft, Inspection? previous, bool saving
+ Hive hive, InspectionDraft draft, Inspection? previous, VoiceFill? voiceFill, bool saving
 });
 
 
@@ -304,12 +308,13 @@ class __$InspectionFormStateCopyWithImpl<$Res>
 
 /// Create a copy of InspectionFormState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? hive = null,Object? draft = null,Object? previous = freezed,Object? saving = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? hive = null,Object? draft = null,Object? previous = freezed,Object? voiceFill = freezed,Object? saving = null,}) {
   return _then(_InspectionFormState(
 hive: null == hive ? _self.hive : hive // ignore: cast_nullable_to_non_nullable
 as Hive,draft: null == draft ? _self.draft : draft // ignore: cast_nullable_to_non_nullable
 as InspectionDraft,previous: freezed == previous ? _self.previous : previous // ignore: cast_nullable_to_non_nullable
-as Inspection?,saving: null == saving ? _self.saving : saving // ignore: cast_nullable_to_non_nullable
+as Inspection?,voiceFill: freezed == voiceFill ? _self.voiceFill : voiceFill // ignore: cast_nullable_to_non_nullable
+as VoiceFill?,saving: null == saving ? _self.saving : saving // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

@@ -38,19 +38,24 @@ abstract class FeedingFormState with _$FeedingFormState {
 /// Besleme formu. Ekran açık kaldığı sürece yaşar. Kovan yoksa durum null.
 /// Besleme yerel DB'ye yazılır; arılığın tümü seçiliyse arılıktaki aktif
 /// kovanlara (şurupta bal katı olanlar hariç) tek transaction'da.
-/// [wholeApiary] formu arılığın tümü seçili açar.
+/// [wholeApiary] formu arılığın tümü seçili açar; [kind] ve [amount]
+/// verilirse (sesli asistan) form onlarla açılır.
 @riverpod
 class FeedingFormController extends _$FeedingFormController {
   @override
   Future<FeedingFormState?> build(
     String hiveId, {
     bool wholeApiary = false,
+    FeedingKind? kind,
+    int? amount,
   }) async {
     final hive = await ref.read(hiveRepositoryProvider).findById(hiveId);
     if (hive == null) return null;
     return FeedingFormState(
       hive: hive,
       scope: wholeApiary ? FeedingScope.apiary : FeedingScope.hive,
+      kind: kind,
+      amount: amount != null && amount > 0 ? amount : 1,
     );
   }
 

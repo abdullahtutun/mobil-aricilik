@@ -8194,4 +8194,147 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get planNoOffers => 'Gerade gibt es nichts zu kaufen.';
+
+  @override
+  String get voiceAssistantTitle => 'Sprachassistent';
+
+  @override
+  String get voiceListening => 'Ich höre zu…';
+
+  @override
+  String get voiceListeningHint => 'Stoppt von selbst, wenn du still bist.';
+
+  @override
+  String get voiceStop => 'Fertig';
+
+  @override
+  String get voiceRetry => 'Noch einmal sagen';
+
+  @override
+  String get voiceExamplesTitle => 'Du kannst sagen';
+
+  @override
+  String get voiceExampleInspect =>
+      '„Beute 12, Königin gesehen, 7 Waben mit Bienen, ruhig“';
+
+  @override
+  String get voiceExampleFeed => '„Beute 5 einen Liter Sirup 1:1 füttern“';
+
+  @override
+  String get voiceExampleAddHive => '„Neue Beute 14“';
+
+  @override
+  String get voiceExampleTask =>
+      '„Erinnere mich morgen, die Streifen zu entfernen“';
+
+  @override
+  String get voiceHeardTitle => 'Was ich gehört habe';
+
+  @override
+  String get voiceUnknownTitle => 'Das habe ich nicht verstanden';
+
+  @override
+  String get voiceUnknownMessage =>
+      'Sag eine Durchsicht oder Fütterung mit Beutennummer, eine neue Beute oder eine Aufgabe.';
+
+  @override
+  String get voiceCommandInspect => 'Durchsicht';
+
+  @override
+  String get voiceCommandFeed => 'Fütterung';
+
+  @override
+  String get voiceCommandAddHive => 'Neue Beute';
+
+  @override
+  String get voiceCommandTask => 'Aufgabe';
+
+  @override
+  String get voiceChooseHive => 'Welche Beute?';
+
+  @override
+  String get voiceChooseApiary => 'Welcher Bienenstand?';
+
+  @override
+  String get voiceSayHiveNumber =>
+      'Sag auch die Beutennummer oder öffne den Assistenten auf der Beutenkarte.';
+
+  @override
+  String voiceHiveMissing(String number) {
+    return 'Keine durchsehbare Beute mit Nummer $number.';
+  }
+
+  @override
+  String get voiceNothingSaid =>
+      'Keine Felder gesagt; das Formular öffnet mit den Werten der letzten Durchsicht.';
+
+  @override
+  String get voiceAskInForm => 'Wird im Formular gewählt';
+
+  @override
+  String get voiceFieldAmount => 'Pro Beute';
+
+  @override
+  String get voiceWholeApiary => 'Ganzer Bienenstand';
+
+  @override
+  String get voiceFieldDay => 'Tag';
+
+  @override
+  String get voiceFieldTitle => 'Titel';
+
+  @override
+  String get voiceFieldApiary => 'Bienenstand';
+
+  @override
+  String get voiceOpenInspection => 'Durchsicht öffnen';
+
+  @override
+  String get voiceOpenFeeding => 'Fütterung öffnen';
+
+  @override
+  String get voiceOpenHiveForm => 'Beutenformular öffnen';
+
+  @override
+  String get voiceOpenTask => 'Aufgabe öffnen';
+
+  @override
+  String get voiceConfirmNote =>
+      'Noch nichts gespeichert; prüfe das Formular und speichere.';
+
+  @override
+  String get voiceFailurePermission =>
+      'Keine Berechtigung für Mikrofon oder Spracherkennung. Erlaube sie in den Einstellungen des Telefons.';
+
+  @override
+  String get voiceFailureUnavailable =>
+      'Dieses Telefon hat keine Spracherkennung für diese Sprache. Lade das Sprachpaket in den Spracherkennungs-Einstellungen; danach geht es offline.';
+
+  @override
+  String get voiceFailureNoMatch =>
+      'Ich habe nichts gehört. Sprich nah am Mikrofon.';
+
+  @override
+  String get voiceFailureNetwork =>
+      'Die Erkennung brauchte Internet. Lade das Offline-Sprachpaket in den Einstellungen des Telefons.';
+
+  @override
+  String get voiceFailureGeneric =>
+      'Zuhören hat nicht begonnen. Versuche es erneut.';
+
+  @override
+  String get inspectionVoiceFill => 'Per Sprache ausfüllen';
+
+  @override
+  String inspectionVoiceFilled(String fields) {
+    return 'Per Sprache ausgefüllt: $fields. Prüfen und speichern.';
+  }
+
+  @override
+  String get inspectionVoiceSuperBlocked =>
+      'Die Beute ist in einer Wartezeit; der Honigraum wurde nicht per Sprache hinzugefügt. Füge ihn bei Bedarf unter Maßnahmen mit Begründung hinzu.';
+
+  @override
+  String get inspectionVoiceNothing =>
+      'Ich habe keine Durchsichtsfelder gehört. Zum Beispiel: „Königin gesehen, 7 Waben mit Bienen, ruhig“.';
 }

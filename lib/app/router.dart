@@ -32,6 +32,7 @@ import 'package:mobil_arici/features/documents/presentation/document_form_screen
 import 'package:mobil_arici/features/documents/presentation/documents_screen.dart';
 import 'package:mobil_arici/features/documents/presentation/road_check_screen.dart';
 import 'package:mobil_arici/features/feedback/presentation/feedback_screen.dart';
+import 'package:mobil_arici/features/feeding/domain/feeding.dart';
 import 'package:mobil_arici/features/feeding/presentation/feeding_form_screen.dart';
 import 'package:mobil_arici/features/finance/domain/finance_transaction.dart';
 import 'package:mobil_arici/features/finance/presentation/customer_form_screen.dart';
@@ -111,6 +112,7 @@ import 'package:mobil_arici/features/team/presentation/team_screen.dart';
 import 'package:mobil_arici/features/today/domain/today_rules.dart';
 import 'package:mobil_arici/features/today/presentation/attention_screen.dart';
 import 'package:mobil_arici/features/today/presentation/today_screen.dart';
+import 'package:mobil_arici/features/voice/presentation/voice_assistant_sheet.dart';
 import 'package:mobil_arici/features/weather/presentation/apiary_weather_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -123,6 +125,13 @@ const _hiveId = 'hiveId';
 bool _wholeApiary(GoRouterState state) =>
     state.uri.queryParameters[AppRoutes.scopeParameter] ==
     AppRoutes.scopeApiaryValue;
+
+/// Sorgudaki besleme türü; tanınmayan değer yok sayılır.
+FeedingKind? _feedingKind(GoRouterState state) {
+  final value = state.uri.queryParameters[AppRoutes.feedingKindParameter];
+  return FeedingKind.values.where((kind) => kind.value == value).firstOrNull;
+}
+
 const _mediaId = 'mediaId';
 const _taskId = 'taskId';
 const _documentId = 'documentId';
@@ -332,6 +341,9 @@ GoRouter router(Ref ref) {
                         parentNavigatorKey: rootNavigatorKey,
                         builder: (context, state) => HiveFormScreen(
                           apiaryId: state.pathParameters[_apiaryId]!,
+                          number: state
+                              .uri
+                              .queryParameters[AppRoutes.hiveNumberParameter],
                         ),
                       ),
                       GoRoute(
@@ -414,6 +426,12 @@ GoRouter router(Ref ref) {
                             builder: (context, state) => FeedingFormScreen(
                               hiveId: state.pathParameters[_hiveId]!,
                               wholeApiary: _wholeApiary(state),
+                              kind: _feedingKind(state),
+                              amount: int.tryParse(
+                                state.uri.queryParameters[AppRoutes
+                                        .feedingAmountParameter] ??
+                                    '',
+                              ),
                             ),
                           ),
                           // Kartın üstünde alttan açılır; kart arkada
@@ -938,6 +956,18 @@ GoRouter router(Ref ref) {
                 : LatLng(latitude, longitude),
           );
         },
+      ),
+      // Sesli asistan: açıldığı ekranın üstünde alttan açılır; formu
+      // açınca kapanır.
+      GoRoute(
+        path: AppRoutes.voiceAssistantPath,
+        pageBuilder: (context, state) => SheetPage<void>(
+          key: state.pageKey,
+          child: VoiceAssistantSheet(
+            apiaryId: state.uri.queryParameters[AppRoutes.voiceApiaryParameter],
+            hiveId: state.uri.queryParameters[AppRoutes.voiceHiveParameter],
+          ),
+        ),
       ),
       // Kabuğun dışında: geri tuşu ikona dokunulan sekmeye döner.
       GoRoute(

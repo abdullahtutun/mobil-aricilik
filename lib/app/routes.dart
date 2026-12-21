@@ -1,3 +1,4 @@
+import 'package:mobil_arici/features/feeding/domain/feeding.dart';
 import 'package:mobil_arici/features/finance/domain/finance_transaction.dart';
 import 'package:mobil_arici/features/hives/domain/hive.dart';
 import 'package:mobil_arici/features/inspections/domain/inspection_rules.dart';
@@ -20,7 +21,13 @@ abstract final class AppRoutes {
 
   /// Kovan rotaları arılığın altında: geri tuşu arılığa döner. Kovan
   /// başka arılığa taşınsa da kart yoldaki arılığa değil kovana bakar.
-  static String hiveNew(String apiaryId) => '/apiaries/$apiaryId/hives/new';
+  static String hiveNew(String apiaryId, {String? number}) => _withQuery(
+    '/apiaries/$apiaryId/hives/new',
+    {hiveNumberParameter: ?number},
+  );
+
+  /// Yeni kovan formu bu numarayla açılır (sesli asistan).
+  static const hiveNumberParameter = 'number';
   static String hivesBulk(String apiaryId) => '/apiaries/$apiaryId/hives/bulk';
   static String hive(String apiaryId, String hiveId) =>
       '/apiaries/$apiaryId/hives/$hiveId';
@@ -60,12 +67,27 @@ abstract final class AppRoutes {
   }) => _withScope('/apiaries/$apiaryId/hives/$hiveId/treat', wholeApiary);
 
   /// Kovana ya da arılığının tümüne besleme; geri tuşu kovan kartına
-  /// döner. [wholeApiary] formu arılığın tümü seçili açar.
+  /// döner. [wholeApiary] formu arılığın tümü seçili açar; [kind] ve
+  /// [amount] (kovan başına, kullanıcının biriminde) formu onlarla açar
+  /// (sesli asistan).
   static String hiveFeed(
     String apiaryId,
     String hiveId, {
     bool wholeApiary = false,
-  }) => _withScope('/apiaries/$apiaryId/hives/$hiveId/feed', wholeApiary);
+    FeedingKind? kind,
+    int? amount,
+  }) => _withQuery('/apiaries/$apiaryId/hives/$hiveId/feed', {
+    if (wholeApiary) scopeParameter: scopeApiaryValue,
+    feedingKindParameter: ?kind?.value,
+    feedingAmountParameter: ?amount?.toString(),
+  });
+
+  /// Sorgu boşsa yalnız yol ("?" eklenmez).
+  static String _withQuery(String path, Map<String, String> query) =>
+      query.isEmpty ? path : Uri(path: path, queryParameters: query).toString();
+
+  static const feedingKindParameter = 'kind';
+  static const feedingAmountParameter = 'amount';
 
   static String _withScope(String path, bool wholeApiary) => wholeApiary
       ? Uri(
@@ -133,22 +155,33 @@ abstract final class AppRoutes {
   static const taskApiaryParameter = 'apiary';
   static const taskTitleParameter = 'title';
 
-  /// Yeni görev önerilen günle (yerel takvim günü), arılıkla ve başlıkla.
+  /// Yeni görev önerilen günle (yerel takvim günü; null ise formun
+  /// varsayılanı), arılıkla ve başlıkla.
   static String taskNewSuggested({
-    required DateTime day,
+    required DateTime? day,
     String? apiaryId,
     String? title,
-  }) => Uri(
-    path: taskNew,
-    queryParameters: {
+  }) => _withQuery(taskNew, {
+    if (day != null)
       taskDueParameter:
           '${day.year.toString().padLeft(4, '0')}-'
           '${day.month.toString().padLeft(2, '0')}-'
           '${day.day.toString().padLeft(2, '0')}',
-      taskApiaryParameter: ?apiaryId,
-      taskTitleParameter: ?title,
-    },
-  ).toString();
+    taskApiaryParameter: ?apiaryId,
+    taskTitleParameter: ?title,
+  });
+
+  /// Sesli asistan; sekmelerin üstünde alttan açılır. [apiaryId] ve
+  /// [hiveId] açıldığı ekranın arılığı ve kovanı: numarası söylenmeyen
+  /// komut onlara gider.
+  static String voiceAssistant({String? apiaryId, String? hiveId}) =>
+      _withQuery(voiceAssistantPath, {
+        voiceApiaryParameter: ?apiaryId,
+        voiceHiveParameter: ?hiveId,
+      });
+  static const voiceAssistantPath = '/voice';
+  static const voiceApiaryParameter = 'apiary';
+  static const voiceHiveParameter = 'hive';
   static String taskEdit(String id) => '/tasks/$id/edit';
 
   /// Bugün'deki "Dikkat isteyenler"in bir grubu; Bugün sekmesinin içinde.

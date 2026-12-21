@@ -8134,4 +8134,145 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planNoOffers => 'Nothing is on sale right now.';
+
+  @override
+  String get voiceAssistantTitle => 'Voice assistant';
+
+  @override
+  String get voiceListening => 'Listening…';
+
+  @override
+  String get voiceListeningHint => 'Stops by itself when you go quiet.';
+
+  @override
+  String get voiceStop => 'Done';
+
+  @override
+  String get voiceRetry => 'Say again';
+
+  @override
+  String get voiceExamplesTitle => 'You can say';
+
+  @override
+  String get voiceExampleInspect =>
+      '“Hive 12, saw the queen, 7 frames of bees, calm”';
+
+  @override
+  String get voiceExampleFeed => '“Feed hive 5 one liter of 1:1 syrup”';
+
+  @override
+  String get voiceExampleAddHive => '“New hive 14”';
+
+  @override
+  String get voiceExampleTask => '“Remind me tomorrow to remove the strips”';
+
+  @override
+  String get voiceHeardTitle => 'What I heard';
+
+  @override
+  String get voiceUnknownTitle => 'I didn\'t get that';
+
+  @override
+  String get voiceUnknownMessage =>
+      'Say an inspection or feeding with the hive number, a new hive or a task.';
+
+  @override
+  String get voiceCommandInspect => 'Inspection';
+
+  @override
+  String get voiceCommandFeed => 'Feeding';
+
+  @override
+  String get voiceCommandAddHive => 'New hive';
+
+  @override
+  String get voiceCommandTask => 'Task';
+
+  @override
+  String get voiceChooseHive => 'Which hive?';
+
+  @override
+  String get voiceChooseApiary => 'Which apiary?';
+
+  @override
+  String get voiceSayHiveNumber =>
+      'Say the hive number too, or open the assistant from the hive\'s card.';
+
+  @override
+  String voiceHiveMissing(String number) {
+    return 'No hive number $number that can be inspected.';
+  }
+
+  @override
+  String get voiceNothingSaid =>
+      'No fields said; the form opens with the last inspection\'s values.';
+
+  @override
+  String get voiceAskInForm => 'Chosen in the form';
+
+  @override
+  String get voiceFieldAmount => 'Per hive';
+
+  @override
+  String get voiceWholeApiary => 'Whole apiary';
+
+  @override
+  String get voiceFieldDay => 'Day';
+
+  @override
+  String get voiceFieldTitle => 'Title';
+
+  @override
+  String get voiceFieldApiary => 'Apiary';
+
+  @override
+  String get voiceOpenInspection => 'Open inspection';
+
+  @override
+  String get voiceOpenFeeding => 'Open feeding';
+
+  @override
+  String get voiceOpenHiveForm => 'Open hive form';
+
+  @override
+  String get voiceOpenTask => 'Open task';
+
+  @override
+  String get voiceConfirmNote =>
+      'Nothing is saved yet; check the form and save.';
+
+  @override
+  String get voiceFailurePermission =>
+      'No microphone or speech recognition permission. Allow it in the phone\'s settings.';
+
+  @override
+  String get voiceFailureUnavailable =>
+      'This phone has no speech recognition for this language. Download the language pack in the phone\'s speech recognition settings; then it works offline.';
+
+  @override
+  String get voiceFailureNoMatch =>
+      'I didn\'t hear anything. Speak close to the microphone.';
+
+  @override
+  String get voiceFailureNetwork =>
+      'Recognition needed the internet. Download the offline language pack in the phone\'s settings.';
+
+  @override
+  String get voiceFailureGeneric => 'Listening didn\'t start. Try again.';
+
+  @override
+  String get inspectionVoiceFill => 'Fill by voice';
+
+  @override
+  String inspectionVoiceFilled(String fields) {
+    return 'Filled by voice: $fields. Check and save.';
+  }
+
+  @override
+  String get inspectionVoiceSuperBlocked =>
+      'The hive is in a withdrawal period; the super wasn\'t added by voice. If needed, add it under actions with a reason.';
+
+  @override
+  String get inspectionVoiceNothing =>
+      'I didn\'t hear any inspection fields. For example: “saw the queen, 7 frames of bees, calm”.';
 }

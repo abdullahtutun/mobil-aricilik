@@ -11,7 +11,8 @@ part of 'feeding_form_controller.dart';
 /// Besleme formu. Ekran açık kaldığı sürece yaşar. Kovan yoksa durum null.
 /// Besleme yerel DB'ye yazılır; arılığın tümü seçiliyse arılıktaki aktif
 /// kovanlara (şurupta bal katı olanlar hariç) tek transaction'da.
-/// [wholeApiary] formu arılığın tümü seçili açar.
+/// [wholeApiary] formu arılığın tümü seçili açar; [kind] ve [amount]
+/// verilirse (sesli asistan) form onlarla açılır.
 
 @ProviderFor(FeedingFormController)
 final feedingFormControllerProvider = FeedingFormControllerFamily._();
@@ -19,16 +20,19 @@ final feedingFormControllerProvider = FeedingFormControllerFamily._();
 /// Besleme formu. Ekran açık kaldığı sürece yaşar. Kovan yoksa durum null.
 /// Besleme yerel DB'ye yazılır; arılığın tümü seçiliyse arılıktaki aktif
 /// kovanlara (şurupta bal katı olanlar hariç) tek transaction'da.
-/// [wholeApiary] formu arılığın tümü seçili açar.
+/// [wholeApiary] formu arılığın tümü seçili açar; [kind] ve [amount]
+/// verilirse (sesli asistan) form onlarla açılır.
 final class FeedingFormControllerProvider
     extends $AsyncNotifierProvider<FeedingFormController, FeedingFormState?> {
   /// Besleme formu. Ekran açık kaldığı sürece yaşar. Kovan yoksa durum null.
   /// Besleme yerel DB'ye yazılır; arılığın tümü seçiliyse arılıktaki aktif
   /// kovanlara (şurupta bal katı olanlar hariç) tek transaction'da.
-  /// [wholeApiary] formu arılığın tümü seçili açar.
+  /// [wholeApiary] formu arılığın tümü seçili açar; [kind] ve [amount]
+  /// verilirse (sesli asistan) form onlarla açılır.
   FeedingFormControllerProvider._({
     required FeedingFormControllerFamily super.from,
-    required (String, {bool wholeApiary}) super.argument,
+    required (String, {bool wholeApiary, FeedingKind? kind, int? amount})
+    super.argument,
   }) : super(
          retry: null,
          name: r'feedingFormControllerProvider',
@@ -63,12 +67,13 @@ final class FeedingFormControllerProvider
 }
 
 String _$feedingFormControllerHash() =>
-    r'70031e335055aca1ca36fcb3a810aac945bf1aa0';
+    r'def50c003e7f46e1970f679a1d485794ef08a496';
 
 /// Besleme formu. Ekran açık kaldığı sürece yaşar. Kovan yoksa durum null.
 /// Besleme yerel DB'ye yazılır; arılığın tümü seçiliyse arılıktaki aktif
 /// kovanlara (şurupta bal katı olanlar hariç) tek transaction'da.
-/// [wholeApiary] formu arılığın tümü seçili açar.
+/// [wholeApiary] formu arılığın tümü seçili açar; [kind] ve [amount]
+/// verilirse (sesli asistan) form onlarla açılır.
 
 final class FeedingFormControllerFamily extends $Family
     with
@@ -77,7 +82,7 @@ final class FeedingFormControllerFamily extends $Family
           AsyncValue<FeedingFormState?>,
           FeedingFormState?,
           FutureOr<FeedingFormState?>,
-          (String, {bool wholeApiary})
+          (String, {bool wholeApiary, FeedingKind? kind, int? amount})
         > {
   FeedingFormControllerFamily._()
     : super(
@@ -91,13 +96,16 @@ final class FeedingFormControllerFamily extends $Family
   /// Besleme formu. Ekran açık kaldığı sürece yaşar. Kovan yoksa durum null.
   /// Besleme yerel DB'ye yazılır; arılığın tümü seçiliyse arılıktaki aktif
   /// kovanlara (şurupta bal katı olanlar hariç) tek transaction'da.
-  /// [wholeApiary] formu arılığın tümü seçili açar.
+  /// [wholeApiary] formu arılığın tümü seçili açar; [kind] ve [amount]
+  /// verilirse (sesli asistan) form onlarla açılır.
 
   FeedingFormControllerProvider call(
     String hiveId, {
     bool wholeApiary = false,
+    FeedingKind? kind,
+    int? amount,
   }) => FeedingFormControllerProvider._(
-    argument: (hiveId, wholeApiary: wholeApiary),
+    argument: (hiveId, wholeApiary: wholeApiary, kind: kind, amount: amount),
     from: this,
   );
 
@@ -108,15 +116,24 @@ final class FeedingFormControllerFamily extends $Family
 /// Besleme formu. Ekran açık kaldığı sürece yaşar. Kovan yoksa durum null.
 /// Besleme yerel DB'ye yazılır; arılığın tümü seçiliyse arılıktaki aktif
 /// kovanlara (şurupta bal katı olanlar hariç) tek transaction'da.
-/// [wholeApiary] formu arılığın tümü seçili açar.
+/// [wholeApiary] formu arılığın tümü seçili açar; [kind] ve [amount]
+/// verilirse (sesli asistan) form onlarla açılır.
 
 abstract class _$FeedingFormController
     extends $AsyncNotifier<FeedingFormState?> {
-  late final _$args = ref.$arg as (String, {bool wholeApiary});
+  late final _$args =
+      ref.$arg as (String, {bool wholeApiary, FeedingKind? kind, int? amount});
   String get hiveId => _$args.$1;
   bool get wholeApiary => _$args.wholeApiary;
+  FeedingKind? get kind => _$args.kind;
+  int? get amount => _$args.amount;
 
-  FutureOr<FeedingFormState?> build(String hiveId, {bool wholeApiary = false});
+  FutureOr<FeedingFormState?> build(
+    String hiveId, {
+    bool wholeApiary = false,
+    FeedingKind? kind,
+    int? amount,
+  });
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -132,7 +149,12 @@ abstract class _$FeedingFormController
             >;
     return element.handleCreate(
       ref,
-      () => build(_$args.$1, wholeApiary: _$args.wholeApiary),
+      () => build(
+        _$args.$1,
+        wholeApiary: _$args.wholeApiary,
+        kind: _$args.kind,
+        amount: _$args.amount,
+      ),
     );
   }
 }

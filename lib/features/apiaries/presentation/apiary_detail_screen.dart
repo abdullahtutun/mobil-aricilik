@@ -17,6 +17,7 @@ import 'package:mobil_arici/features/inspections/domain/inspection_rules.dart';
 import 'package:mobil_arici/features/inspections/presentation/tour_providers.dart';
 import 'package:mobil_arici/features/inspections/presentation/tour_screen.dart';
 import 'package:mobil_arici/features/team/presentation/team_providers.dart';
+import 'package:mobil_arici/features/voice/presentation/widgets/voice_entry_button.dart';
 import 'package:mobil_arici/features/weather/presentation/weather_providers.dart';
 
 /// ⋮ menüsünde "Kovan ekle" ve "Arılığı sil"; öbür öğelerin değeri rota
@@ -53,6 +54,7 @@ class ApiaryDetailScreen extends ConsumerWidget {
       AsyncData(value: final summary?) => Scaffold(
         appBar: AppBar(
           actions: [
+            if (hasHives) VoiceAssistantAction(apiaryId: apiaryId),
             // Seyrek eylemler ⋮ menüsünde (docs/design "Arılık detayı").
             PopupMenuButton<String>(
               icon: const Icon(Icons.more_vert_rounded),

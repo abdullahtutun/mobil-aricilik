@@ -12916,6 +12916,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing is on sale right now.'**
   String get planNoOffers;
+
+  /// No description provided for @voiceAssistantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice assistant'**
+  String get voiceAssistantTitle;
+
+  /// No description provided for @voiceListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening…'**
+  String get voiceListening;
+
+  /// No description provided for @voiceListeningHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops by itself when you go quiet.'**
+  String get voiceListeningHint;
+
+  /// No description provided for @voiceStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get voiceStop;
+
+  /// No description provided for @voiceRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Say again'**
+  String get voiceRetry;
+
+  /// No description provided for @voiceExamplesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You can say'**
+  String get voiceExamplesTitle;
+
+  /// No description provided for @voiceExampleInspect.
+  ///
+  /// In en, this message translates to:
+  /// **'“Hive 12, saw the queen, 7 frames of bees, calm”'**
+  String get voiceExampleInspect;
+
+  /// No description provided for @voiceExampleFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'“Feed hive 5 one liter of 1:1 syrup”'**
+  String get voiceExampleFeed;
+
+  /// No description provided for @voiceExampleAddHive.
+  ///
+  /// In en, this message translates to:
+  /// **'“New hive 14”'**
+  String get voiceExampleAddHive;
+
+  /// No description provided for @voiceExampleTask.
+  ///
+  /// In en, this message translates to:
+  /// **'“Remind me tomorrow to remove the strips”'**
+  String get voiceExampleTask;
+
+  /// No description provided for @voiceHeardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What I heard'**
+  String get voiceHeardTitle;
+
+  /// No description provided for @voiceUnknownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I didn\'t get that'**
+  String get voiceUnknownTitle;
+
+  /// No description provided for @voiceUnknownMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Say an inspection or feeding with the hive number, a new hive or a task.'**
+  String get voiceUnknownMessage;
+
+  /// No description provided for @voiceCommandInspect.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspection'**
+  String get voiceCommandInspect;
+
+  /// No description provided for @voiceCommandFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeding'**
+  String get voiceCommandFeed;
+
+  /// No description provided for @voiceCommandAddHive.
+  ///
+  /// In en, this message translates to:
+  /// **'New hive'**
+  String get voiceCommandAddHive;
+
+  /// No description provided for @voiceCommandTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get voiceCommandTask;
+
+  /// No description provided for @voiceChooseHive.
+  ///
+  /// In en, this message translates to:
+  /// **'Which hive?'**
+  String get voiceChooseHive;
+
+  /// No description provided for @voiceChooseApiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Which apiary?'**
+  String get voiceChooseApiary;
+
+  /// No description provided for @voiceSayHiveNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Say the hive number too, or open the assistant from the hive\'s card.'**
+  String get voiceSayHiveNumber;
+
+  /// Voice assistant: the spoken hive number matches no active hive.
+  ///
+  /// In en, this message translates to:
+  /// **'No hive number {number} that can be inspected.'**
+  String voiceHiveMissing(String number);
+
+  /// No description provided for @voiceNothingSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'No fields said; the form opens with the last inspection\'s values.'**
+  String get voiceNothingSaid;
+
+  /// No description provided for @voiceAskInForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen in the form'**
+  String get voiceAskInForm;
+
+  /// No description provided for @voiceFieldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Per hive'**
+  String get voiceFieldAmount;
+
+  /// No description provided for @voiceWholeApiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole apiary'**
+  String get voiceWholeApiary;
+
+  /// No description provided for @voiceFieldDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get voiceFieldDay;
+
+  /// No description provided for @voiceFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get voiceFieldTitle;
+
+  /// No description provided for @voiceFieldApiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Apiary'**
+  String get voiceFieldApiary;
+
+  /// No description provided for @voiceOpenInspection.
+  ///
+  /// In en, this message translates to:
+  /// **'Open inspection'**
+  String get voiceOpenInspection;
+
+  /// No description provided for @voiceOpenFeeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Open feeding'**
+  String get voiceOpenFeeding;
+
+  /// No description provided for @voiceOpenHiveForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Open hive form'**
+  String get voiceOpenHiveForm;
+
+  /// No description provided for @voiceOpenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Open task'**
+  String get voiceOpenTask;
+
+  /// No description provided for @voiceConfirmNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is saved yet; check the form and save.'**
+  String get voiceConfirmNote;
+
+  /// No description provided for @voiceFailurePermission.
+  ///
+  /// In en, this message translates to:
+  /// **'No microphone or speech recognition permission. Allow it in the phone\'s settings.'**
+  String get voiceFailurePermission;
+
+  /// No description provided for @voiceFailureUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no speech recognition for this language. Download the language pack in the phone\'s speech recognition settings; then it works offline.'**
+  String get voiceFailureUnavailable;
+
+  /// No description provided for @voiceFailureNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'I didn\'t hear anything. Speak close to the microphone.'**
+  String get voiceFailureNoMatch;
+
+  /// No description provided for @voiceFailureNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognition needed the internet. Download the offline language pack in the phone\'s settings.'**
+  String get voiceFailureNetwork;
+
+  /// No description provided for @voiceFailureGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening didn\'t start. Try again.'**
+  String get voiceFailureGeneric;
+
+  /// No description provided for @inspectionVoiceFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill by voice'**
+  String get inspectionVoiceFill;
+
+  /// Inspection form note after voice fill; fields is a list of field names.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled by voice: {fields}. Check and save.'**
+  String inspectionVoiceFilled(String fields);
+
+  /// No description provided for @inspectionVoiceSuperBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The hive is in a withdrawal period; the super wasn\'t added by voice. If needed, add it under actions with a reason.'**
+  String get inspectionVoiceSuperBlocked;
+
+  /// No description provided for @inspectionVoiceNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'I didn\'t hear any inspection fields. For example: “saw the queen, 7 frames of bees, calm”.'**
+  String get inspectionVoiceNothing;
 }
 
 class _AppLocalizationsDelegate

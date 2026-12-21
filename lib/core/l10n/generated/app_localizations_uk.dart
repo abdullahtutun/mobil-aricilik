@@ -8371,4 +8371,145 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get planNoOffers => 'Зараз нічого не продається.';
+
+  @override
+  String get voiceAssistantTitle => 'Голосовий помічник';
+
+  @override
+  String get voiceListening => 'Слухаю…';
+
+  @override
+  String get voiceListeningHint => 'Зупиниться сам, коли ви замовкнете.';
+
+  @override
+  String get voiceStop => 'Готово';
+
+  @override
+  String get voiceRetry => 'Сказати ще раз';
+
+  @override
+  String get voiceExamplesTitle => 'Можна сказати';
+
+  @override
+  String get voiceExampleInspect =>
+      '«Вулик 12, бачив матку, 7 рамок бджіл, спокійні»';
+
+  @override
+  String get voiceExampleFeed => '«Підгодувати вулик 5 літром сиропу 1:1»';
+
+  @override
+  String get voiceExampleAddHive => '«Новий вулик 14»';
+
+  @override
+  String get voiceExampleTask => '«Нагадай завтра зняти смужки»';
+
+  @override
+  String get voiceHeardTitle => 'Що я почув';
+
+  @override
+  String get voiceUnknownTitle => 'Не зрозумів';
+
+  @override
+  String get voiceUnknownMessage =>
+      'Скажіть огляд чи підгодівлю з номером вулика, новий вулик або завдання.';
+
+  @override
+  String get voiceCommandInspect => 'Огляд';
+
+  @override
+  String get voiceCommandFeed => 'Підгодівля';
+
+  @override
+  String get voiceCommandAddHive => 'Новий вулик';
+
+  @override
+  String get voiceCommandTask => 'Завдання';
+
+  @override
+  String get voiceChooseHive => 'Який вулик?';
+
+  @override
+  String get voiceChooseApiary => 'Яка пасіка?';
+
+  @override
+  String get voiceSayHiveNumber =>
+      'Назвіть і номер вулика або відкрийте помічника з картки вулика.';
+
+  @override
+  String voiceHiveMissing(String number) {
+    return 'Немає вулика номер $number, який можна оглянути.';
+  }
+
+  @override
+  String get voiceNothingSaid =>
+      'Поля не названо; форма відкриється зі значеннями минулого огляду.';
+
+  @override
+  String get voiceAskInForm => 'Обирається у формі';
+
+  @override
+  String get voiceFieldAmount => 'На вулик';
+
+  @override
+  String get voiceWholeApiary => 'Уся пасіка';
+
+  @override
+  String get voiceFieldDay => 'День';
+
+  @override
+  String get voiceFieldTitle => 'Назва';
+
+  @override
+  String get voiceFieldApiary => 'Пасіка';
+
+  @override
+  String get voiceOpenInspection => 'Відкрити огляд';
+
+  @override
+  String get voiceOpenFeeding => 'Відкрити підгодівлю';
+
+  @override
+  String get voiceOpenHiveForm => 'Відкрити форму вулика';
+
+  @override
+  String get voiceOpenTask => 'Відкрити завдання';
+
+  @override
+  String get voiceConfirmNote =>
+      'Поки нічого не збережено; перевірте форму й збережіть.';
+
+  @override
+  String get voiceFailurePermission =>
+      'Немає дозволу на мікрофон або розпізнавання мовлення. Дозвольте в налаштуваннях телефона.';
+
+  @override
+  String get voiceFailureUnavailable =>
+      'На телефоні немає розпізнавання мовлення для цієї мови. Завантажте мовний пакет у налаштуваннях розпізнавання мовлення; потім воно працює без інтернету.';
+
+  @override
+  String get voiceFailureNoMatch =>
+      'Я нічого не почув. Говоріть ближче до мікрофона.';
+
+  @override
+  String get voiceFailureNetwork =>
+      'Розпізнаванню потрібен інтернет. Завантажте офлайн-пакет мови в налаштуваннях телефона.';
+
+  @override
+  String get voiceFailureGeneric => 'Слухання не почалося. Спробуйте ще раз.';
+
+  @override
+  String get inspectionVoiceFill => 'Заповнити голосом';
+
+  @override
+  String inspectionVoiceFilled(String fields) {
+    return 'Заповнено голосом: $fields. Перевірте й збережіть.';
+  }
+
+  @override
+  String get inspectionVoiceSuperBlocked =>
+      'Вулик у періоді очікування; магазин не додано голосом. За потреби додайте його в діях із причиною.';
+
+  @override
+  String get inspectionVoiceNothing =>
+      'Я не почув полів огляду. Наприклад: «бачив матку, 7 рамок бджіл, спокійні».';
 }

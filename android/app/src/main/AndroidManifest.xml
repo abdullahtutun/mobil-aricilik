@@ -79,6 +79,14 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+        <!-- speech_to_text: sesli asistan cihazdaki tanıma servisini bulur
+             (Android 11+ paket görünürlüğü). TTS: sesli okuma motoru. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
         <!-- url_launcher: WhatsApp (wa.me) bağlantısı. -->
         <intent>
             <action android:name="android.intent.action.VIEW"/>

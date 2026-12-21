@@ -60,12 +60,15 @@ class HiveFormController extends _$HiveFormController {
   Future<HiveFormState?> build({
     required String apiaryId,
     String? hiveId,
+
+    /// Yeni kovanın önerilen numarası (sesli asistan).
+    String? number,
   }) async {
     if (hiveId == null) {
       final apiary = await ref
           .read(apiaryRepositoryProvider)
           .findById(apiaryId);
-      return apiary == null ? null : const HiveFormState();
+      return apiary == null ? null : HiveFormState(number: number ?? '');
     }
     final hive = await ref.read(hiveRepositoryProvider).findById(hiveId);
     return hive == null ? null : HiveFormState.fromHive(hive);

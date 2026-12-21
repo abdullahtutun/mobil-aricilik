@@ -13,6 +13,10 @@ part of 'inspection_form_controller.dart';
 /// hemen taslak olarak yerel DB'ye yazılır; uygulama kapansa da form
 /// kaldığı yerden açılır. Sayfa açık kaldığı sürece yaşar. Kovan yoksa ya
 /// da silindiyse durum null.
+///
+/// Sesli asistan bu kovan için söylenenleri bıraktıysa
+/// ([VoiceInspectionHandoff]) form açılırken taslağa yazılır; kayıt
+/// yazılmaz, arıcı formda bakıp kaydeder.
 
 @ProviderFor(InspectionFormController)
 final inspectionFormControllerProvider = InspectionFormControllerFamily._();
@@ -22,6 +26,10 @@ final inspectionFormControllerProvider = InspectionFormControllerFamily._();
 /// hemen taslak olarak yerel DB'ye yazılır; uygulama kapansa da form
 /// kaldığı yerden açılır. Sayfa açık kaldığı sürece yaşar. Kovan yoksa ya
 /// da silindiyse durum null.
+///
+/// Sesli asistan bu kovan için söylenenleri bıraktıysa
+/// ([VoiceInspectionHandoff]) form açılırken taslağa yazılır; kayıt
+/// yazılmaz, arıcı formda bakıp kaydeder.
 final class InspectionFormControllerProvider
     extends
         $AsyncNotifierProvider<InspectionFormController, InspectionFormState?> {
@@ -30,6 +38,10 @@ final class InspectionFormControllerProvider
   /// hemen taslak olarak yerel DB'ye yazılır; uygulama kapansa da form
   /// kaldığı yerden açılır. Sayfa açık kaldığı sürece yaşar. Kovan yoksa ya
   /// da silindiyse durum null.
+  ///
+  /// Sesli asistan bu kovan için söylenenleri bıraktıysa
+  /// ([VoiceInspectionHandoff]) form açılırken taslağa yazılır; kayıt
+  /// yazılmaz, arıcı formda bakıp kaydeder.
   InspectionFormControllerProvider._({
     required InspectionFormControllerFamily super.from,
     required String super.argument,
@@ -68,13 +80,17 @@ final class InspectionFormControllerProvider
 }
 
 String _$inspectionFormControllerHash() =>
-    r'f8fd3d2afb208b86dd02aeaa857c0a4e3bd057ef';
+    r'9bf37dc0a75f37cb0f48abce9911d1fa54e809da';
 
 /// Kovanın hızlı muayene formu (teknik.md §9). Taslak varsa ondan, yoksa
 /// önceki muayenenin değerleriyle (öneri olarak) açılır. Her değişiklik
 /// hemen taslak olarak yerel DB'ye yazılır; uygulama kapansa da form
 /// kaldığı yerden açılır. Sayfa açık kaldığı sürece yaşar. Kovan yoksa ya
 /// da silindiyse durum null.
+///
+/// Sesli asistan bu kovan için söylenenleri bıraktıysa
+/// ([VoiceInspectionHandoff]) form açılırken taslağa yazılır; kayıt
+/// yazılmaz, arıcı formda bakıp kaydeder.
 
 final class InspectionFormControllerFamily extends $Family
     with
@@ -99,6 +115,10 @@ final class InspectionFormControllerFamily extends $Family
   /// hemen taslak olarak yerel DB'ye yazılır; uygulama kapansa da form
   /// kaldığı yerden açılır. Sayfa açık kaldığı sürece yaşar. Kovan yoksa ya
   /// da silindiyse durum null.
+  ///
+  /// Sesli asistan bu kovan için söylenenleri bıraktıysa
+  /// ([VoiceInspectionHandoff]) form açılırken taslağa yazılır; kayıt
+  /// yazılmaz, arıcı formda bakıp kaydeder.
 
   InspectionFormControllerProvider call(String hiveId) =>
       InspectionFormControllerProvider._(argument: hiveId, from: this);
@@ -112,6 +132,10 @@ final class InspectionFormControllerFamily extends $Family
 /// hemen taslak olarak yerel DB'ye yazılır; uygulama kapansa da form
 /// kaldığı yerden açılır. Sayfa açık kaldığı sürece yaşar. Kovan yoksa ya
 /// da silindiyse durum null.
+///
+/// Sesli asistan bu kovan için söylenenleri bıraktıysa
+/// ([VoiceInspectionHandoff]) form açılırken taslağa yazılır; kayıt
+/// yazılmaz, arıcı formda bakıp kaydeder.
 
 abstract class _$InspectionFormController
     extends $AsyncNotifier<InspectionFormState?> {

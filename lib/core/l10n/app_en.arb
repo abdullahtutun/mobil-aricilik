@@ -7822,5 +7822,65 @@
   "planErrorUnknown": "The purchase did not go through. Try again in a moment.",
   "@planErrorUnknown": {"description": "Purchase error: anything else."},
   "planNoOffers": "Nothing is on sale right now.",
-  "@planNoOffers": {"description": "Plan screen: the store has no packages."}
+  "@planNoOffers": {"description": "Plan screen: the store has no packages."},
+  "voiceAssistantTitle": "Voice assistant",
+  "voiceListening": "Listening…",
+  "voiceListeningHint": "Stops by itself when you go quiet.",
+  "voiceStop": "Done",
+  "voiceRetry": "Say again",
+  "voiceExamplesTitle": "You can say",
+  "voiceExampleInspect": "“Hive 12, saw the queen, 7 frames of bees, calm”",
+  "voiceExampleFeed": "“Feed hive 5 one liter of 1:1 syrup”",
+  "voiceExampleAddHive": "“New hive 14”",
+  "voiceExampleTask": "“Remind me tomorrow to remove the strips”",
+  "voiceHeardTitle": "What I heard",
+  "voiceUnknownTitle": "I didn't get that",
+  "voiceUnknownMessage": "Say an inspection or feeding with the hive number, a new hive or a task.",
+  "voiceCommandInspect": "Inspection",
+  "voiceCommandFeed": "Feeding",
+  "voiceCommandAddHive": "New hive",
+  "voiceCommandTask": "Task",
+  "voiceChooseHive": "Which hive?",
+  "voiceChooseApiary": "Which apiary?",
+  "voiceSayHiveNumber": "Say the hive number too, or open the assistant from the hive's card.",
+  "voiceHiveMissing": "No hive number {number} that can be inspected.",
+  "@voiceHiveMissing": {
+    "description": "Voice assistant: the spoken hive number matches no active hive.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "12"
+      }
+    }
+  },
+  "voiceNothingSaid": "No fields said; the form opens with the last inspection's values.",
+  "voiceAskInForm": "Chosen in the form",
+  "voiceFieldAmount": "Per hive",
+  "voiceWholeApiary": "Whole apiary",
+  "voiceFieldDay": "Day",
+  "voiceFieldTitle": "Title",
+  "voiceFieldApiary": "Apiary",
+  "voiceOpenInspection": "Open inspection",
+  "voiceOpenFeeding": "Open feeding",
+  "voiceOpenHiveForm": "Open hive form",
+  "voiceOpenTask": "Open task",
+  "voiceConfirmNote": "Nothing is saved yet; check the form and save.",
+  "voiceFailurePermission": "No microphone or speech recognition permission. Allow it in the phone's settings.",
+  "voiceFailureUnavailable": "This phone has no speech recognition for this language. Download the language pack in the phone's speech recognition settings; then it works offline.",
+  "voiceFailureNoMatch": "I didn't hear anything. Speak close to the microphone.",
+  "voiceFailureNetwork": "Recognition needed the internet. Download the offline language pack in the phone's settings.",
+  "voiceFailureGeneric": "Listening didn't start. Try again.",
+  "inspectionVoiceFill": "Fill by voice",
+  "inspectionVoiceFilled": "Filled by voice: {fields}. Check and save.",
+  "@inspectionVoiceFilled": {
+    "description": "Inspection form note after voice fill; fields is a list of field names.",
+    "placeholders": {
+      "fields": {
+        "type": "String",
+        "example": "Queen, Frames of bees"
+      }
+    }
+  },
+  "inspectionVoiceSuperBlocked": "The hive is in a withdrawal period; the super wasn't added by voice. If needed, add it under actions with a reason.",
+  "inspectionVoiceNothing": "I didn't hear any inspection fields. For example: “saw the queen, 7 frames of bees, calm”."
 }

@@ -9,3 +9,6 @@
 
 /* Fotoğraf arşivi izni sorulurken gösterilir (Info.plist: NSPhotoLibraryUsageDescription). */
 "NSPhotoLibraryUsageDescription" = "You can attach a screenshot from your photos to your feedback. Only the image you choose is sent.";
+
+/* Shown when asking for speech recognition (Info.plist: NSSpeechRecognitionUsageDescription). */
+"NSSpeechRecognitionUsageDescription" = "Speech recognition turns what you say into inspection, feeding and task entries. It runs on the phone when possible.";

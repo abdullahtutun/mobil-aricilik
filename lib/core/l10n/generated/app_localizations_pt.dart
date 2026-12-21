@@ -8185,4 +8185,145 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get planNoOffers => 'No momento não há nada à venda.';
+
+  @override
+  String get voiceAssistantTitle => 'Assistente de voz';
+
+  @override
+  String get voiceListening => 'Ouvindo…';
+
+  @override
+  String get voiceListeningHint => 'Para sozinho quando você fica em silêncio.';
+
+  @override
+  String get voiceStop => 'Pronto';
+
+  @override
+  String get voiceRetry => 'Dizer de novo';
+
+  @override
+  String get voiceExamplesTitle => 'Você pode dizer';
+
+  @override
+  String get voiceExampleInspect =>
+      '“Colmeia 12, vi a rainha, 7 quadros de abelhas, calma”';
+
+  @override
+  String get voiceExampleFeed =>
+      '“Alimentar a colmeia 5 com um litro de xarope 1:1”';
+
+  @override
+  String get voiceExampleAddHive => '“Nova colmeia 14”';
+
+  @override
+  String get voiceExampleTask => '“Lembre-me amanhã de tirar as tiras”';
+
+  @override
+  String get voiceHeardTitle => 'O que ouvi';
+
+  @override
+  String get voiceUnknownTitle => 'Não entendi';
+
+  @override
+  String get voiceUnknownMessage =>
+      'Diga uma inspeção ou alimentação com o número da colmeia, uma nova colmeia ou uma tarefa.';
+
+  @override
+  String get voiceCommandInspect => 'Inspeção';
+
+  @override
+  String get voiceCommandFeed => 'Alimentação';
+
+  @override
+  String get voiceCommandAddHive => 'Nova colmeia';
+
+  @override
+  String get voiceCommandTask => 'Tarefa';
+
+  @override
+  String get voiceChooseHive => 'Qual colmeia?';
+
+  @override
+  String get voiceChooseApiary => 'Qual apiário?';
+
+  @override
+  String get voiceSayHiveNumber =>
+      'Diga também o número da colmeia ou abra o assistente pelo cartão da colmeia.';
+
+  @override
+  String voiceHiveMissing(String number) {
+    return 'Não há colmeia número $number que possa ser inspecionada.';
+  }
+
+  @override
+  String get voiceNothingSaid =>
+      'Nenhum campo dito; o formulário abre com os valores da última inspeção.';
+
+  @override
+  String get voiceAskInForm => 'Escolhido no formulário';
+
+  @override
+  String get voiceFieldAmount => 'Por colmeia';
+
+  @override
+  String get voiceWholeApiary => 'Apiário inteiro';
+
+  @override
+  String get voiceFieldDay => 'Dia';
+
+  @override
+  String get voiceFieldTitle => 'Título';
+
+  @override
+  String get voiceFieldApiary => 'Apiário';
+
+  @override
+  String get voiceOpenInspection => 'Abrir inspeção';
+
+  @override
+  String get voiceOpenFeeding => 'Abrir alimentação';
+
+  @override
+  String get voiceOpenHiveForm => 'Abrir formulário da colmeia';
+
+  @override
+  String get voiceOpenTask => 'Abrir tarefa';
+
+  @override
+  String get voiceConfirmNote =>
+      'Nada foi salvo ainda; confira o formulário e salve.';
+
+  @override
+  String get voiceFailurePermission =>
+      'Sem permissão de microfone ou reconhecimento de voz. Permita nas configurações do telefone.';
+
+  @override
+  String get voiceFailureUnavailable =>
+      'Este telefone não tem reconhecimento de voz para este idioma. Baixe o pacote de idioma nas configurações de reconhecimento de voz; depois funciona sem internet.';
+
+  @override
+  String get voiceFailureNoMatch => 'Não ouvi nada. Fale perto do microfone.';
+
+  @override
+  String get voiceFailureNetwork =>
+      'O reconhecimento precisou de internet. Baixe o pacote de idioma offline nas configurações do telefone.';
+
+  @override
+  String get voiceFailureGeneric => 'A escuta não começou. Tente de novo.';
+
+  @override
+  String get inspectionVoiceFill => 'Preencher por voz';
+
+  @override
+  String inspectionVoiceFilled(String fields) {
+    return 'Preenchido por voz: $fields. Confira e salve.';
+  }
+
+  @override
+  String get inspectionVoiceSuperBlocked =>
+      'A colmeia está em período de carência; a melgueira não foi adicionada por voz. Se precisar, adicione em ações com um motivo.';
+
+  @override
+  String get inspectionVoiceNothing =>
+      'Não ouvi campos de inspeção. Por exemplo: “vi a rainha, 7 quadros de abelhas, calma”.';
 }

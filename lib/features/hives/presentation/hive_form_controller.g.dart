@@ -25,7 +25,7 @@ final class HiveFormControllerProvider
   /// silinmişse) durum null. Her şey yerel DB'ye yazılır.
   HiveFormControllerProvider._({
     required HiveFormControllerFamily super.from,
-    required ({String apiaryId, String? hiveId}) super.argument,
+    required ({String apiaryId, String? hiveId, String? number}) super.argument,
   }) : super(
          retry: null,
          name: r'hiveFormControllerProvider',
@@ -60,7 +60,7 @@ final class HiveFormControllerProvider
 }
 
 String _$hiveFormControllerHash() =>
-    r'dc1c3cd37ca1f89c78e730f0f431b74217315519';
+    r'344fd632e7607be56ca83beba65fbc9a75f90bde';
 
 /// Kovan ekleme ([hiveId] null) ve düzenleme formu. Ekran açık kaldığı
 /// sürece yaşar. Eklenecek arılık ya da düzenlenecek kovan yoksa (ya da
@@ -73,7 +73,7 @@ final class HiveFormControllerFamily extends $Family
           AsyncValue<HiveFormState?>,
           HiveFormState?,
           FutureOr<HiveFormState?>,
-          ({String apiaryId, String? hiveId})
+          ({String apiaryId, String? hiveId, String? number})
         > {
   HiveFormControllerFamily._()
     : super(
@@ -88,11 +88,14 @@ final class HiveFormControllerFamily extends $Family
   /// sürece yaşar. Eklenecek arılık ya da düzenlenecek kovan yoksa (ya da
   /// silinmişse) durum null. Her şey yerel DB'ye yazılır.
 
-  HiveFormControllerProvider call({required String apiaryId, String? hiveId}) =>
-      HiveFormControllerProvider._(
-        argument: (apiaryId: apiaryId, hiveId: hiveId),
-        from: this,
-      );
+  HiveFormControllerProvider call({
+    required String apiaryId,
+    String? hiveId,
+    String? number,
+  }) => HiveFormControllerProvider._(
+    argument: (apiaryId: apiaryId, hiveId: hiveId, number: number),
+    from: this,
+  );
 
   @override
   String toString() => r'hiveFormControllerProvider';
@@ -103,11 +106,19 @@ final class HiveFormControllerFamily extends $Family
 /// silinmişse) durum null. Her şey yerel DB'ye yazılır.
 
 abstract class _$HiveFormController extends $AsyncNotifier<HiveFormState?> {
-  late final _$args = ref.$arg as ({String apiaryId, String? hiveId});
+  late final _$args =
+      ref.$arg as ({String apiaryId, String? hiveId, String? number});
   String get apiaryId => _$args.apiaryId;
   String? get hiveId => _$args.hiveId;
 
-  FutureOr<HiveFormState?> build({required String apiaryId, String? hiveId});
+  /// Yeni kovanın önerilen numarası (sesli asistan).
+  String? get number => _$args.number;
+
+  FutureOr<HiveFormState?> build({
+    required String apiaryId,
+    String? hiveId,
+    String? number,
+  });
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -122,7 +133,11 @@ abstract class _$HiveFormController extends $AsyncNotifier<HiveFormState?> {
             >;
     return element.handleCreate(
       ref,
-      () => build(apiaryId: _$args.apiaryId, hiveId: _$args.hiveId),
+      () => build(
+        apiaryId: _$args.apiaryId,
+        hiveId: _$args.hiveId,
+        number: _$args.number,
+      ),
     );
   }
 }

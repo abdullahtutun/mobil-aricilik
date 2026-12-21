@@ -8131,4 +8131,144 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get planNoOffers => 'अभी कुछ भी बिक्री पर नहीं है।';
+
+  @override
+  String get voiceAssistantTitle => 'वॉइस असिस्टेंट';
+
+  @override
+  String get voiceListening => 'सुन रहा हूँ…';
+
+  @override
+  String get voiceListeningHint => 'चुप होने पर अपने आप रुक जाता है।';
+
+  @override
+  String get voiceStop => 'हो गया';
+
+  @override
+  String get voiceRetry => 'फिर से बोलें';
+
+  @override
+  String get voiceExamplesTitle => 'आप ऐसे बोल सकते हैं';
+
+  @override
+  String get voiceExampleInspect =>
+      '“छत्ता 12, रानी देखी, 7 फ्रेम मधुमक्खी, शांत”';
+
+  @override
+  String get voiceExampleFeed => '“छत्ता 5 को एक लीटर 1:1 चाशनी दें”';
+
+  @override
+  String get voiceExampleAddHive => '“नया छत्ता 14”';
+
+  @override
+  String get voiceExampleTask => '“कल पट्टियाँ हटाने की याद दिलाना”';
+
+  @override
+  String get voiceHeardTitle => 'मैंने क्या सुना';
+
+  @override
+  String get voiceUnknownTitle => 'समझ नहीं आया';
+
+  @override
+  String get voiceUnknownMessage =>
+      'छत्ते के नंबर के साथ निरीक्षण या भोजन, नया छत्ता या कोई काम बोलें।';
+
+  @override
+  String get voiceCommandInspect => 'निरीक्षण';
+
+  @override
+  String get voiceCommandFeed => 'भोजन';
+
+  @override
+  String get voiceCommandAddHive => 'नया छत्ता';
+
+  @override
+  String get voiceCommandTask => 'काम';
+
+  @override
+  String get voiceChooseHive => 'कौन सा छत्ता?';
+
+  @override
+  String get voiceChooseApiary => 'कौन सा मधुवाटिका?';
+
+  @override
+  String get voiceSayHiveNumber =>
+      'छत्ते का नंबर भी बोलें या छत्ते के कार्ड से असिस्टेंट खोलें।';
+
+  @override
+  String voiceHiveMissing(String number) {
+    return 'नंबर $number का कोई जाँचने योग्य छत्ता नहीं है।';
+  }
+
+  @override
+  String get voiceNothingSaid =>
+      'कोई फ़ील्ड नहीं बोला; फ़ॉर्म पिछले निरीक्षण के मानों के साथ खुलेगा।';
+
+  @override
+  String get voiceAskInForm => 'फ़ॉर्म में चुना जाता है';
+
+  @override
+  String get voiceFieldAmount => 'प्रति छत्ता';
+
+  @override
+  String get voiceWholeApiary => 'पूरी मधुवाटिका';
+
+  @override
+  String get voiceFieldDay => 'दिन';
+
+  @override
+  String get voiceFieldTitle => 'शीर्षक';
+
+  @override
+  String get voiceFieldApiary => 'मधुवाटिका';
+
+  @override
+  String get voiceOpenInspection => 'निरीक्षण खोलें';
+
+  @override
+  String get voiceOpenFeeding => 'भोजन खोलें';
+
+  @override
+  String get voiceOpenHiveForm => 'छत्ता फ़ॉर्म खोलें';
+
+  @override
+  String get voiceOpenTask => 'काम खोलें';
+
+  @override
+  String get voiceConfirmNote => 'अभी कुछ सहेजा नहीं गया; फ़ॉर्म देखकर सहेजें।';
+
+  @override
+  String get voiceFailurePermission =>
+      'माइक्रोफ़ोन या वाक् पहचान की अनुमति नहीं है। फ़ोन की सेटिंग में अनुमति दें।';
+
+  @override
+  String get voiceFailureUnavailable =>
+      'इस फ़ोन में इस भाषा के लिए वाक् पहचान नहीं है। वाक् पहचान सेटिंग में भाषा पैक डाउनलोड करें; फिर यह बिना इंटरनेट चलेगा।';
+
+  @override
+  String get voiceFailureNoMatch =>
+      'मुझे कुछ सुनाई नहीं दिया। माइक्रोफ़ोन के पास बोलें।';
+
+  @override
+  String get voiceFailureNetwork =>
+      'पहचान को इंटरनेट चाहिए था। फ़ोन की सेटिंग में ऑफ़लाइन भाषा पैक डाउनलोड करें।';
+
+  @override
+  String get voiceFailureGeneric => 'सुनना शुरू नहीं हुआ। फिर से कोशिश करें।';
+
+  @override
+  String get inspectionVoiceFill => 'आवाज़ से भरें';
+
+  @override
+  String inspectionVoiceFilled(String fields) {
+    return 'आवाज़ से भरा गया: $fields। जाँचकर सहेजें।';
+  }
+
+  @override
+  String get inspectionVoiceSuperBlocked =>
+      'छत्ता प्रतीक्षा अवधि में है; सुपर आवाज़ से नहीं जोड़ा गया। ज़रूरत हो तो कार्रवाइयों में कारण सहित जोड़ें।';
+
+  @override
+  String get inspectionVoiceNothing =>
+      'मुझे निरीक्षण का कोई फ़ील्ड नहीं सुनाई दिया। जैसे: “रानी देखी, 7 फ्रेम मधुमक्खी, शांत”।';
 }

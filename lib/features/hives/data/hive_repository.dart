@@ -64,6 +64,10 @@ class HiveRepository extends BaseRepository<$HivesTable, Hive> {
     return query.watchSingle().map((row) => row.read(count) ?? 0);
   }
 
+  /// İşletmenin kovanları (her durumda); okuma anında.
+  Future<List<Hive>> findAll(String orgId) =>
+      selectWhere((t) => t.orgId.equals(orgId)).get();
+
   /// [apiaryId] arılığının kovanları; okuma anında.
   Future<List<Hive>> findByApiary(String apiaryId) =>
       selectWhere((t) => t.apiaryId.equals(apiaryId)).get();

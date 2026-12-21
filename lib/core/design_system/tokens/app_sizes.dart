@@ -22,6 +22,7 @@ class AppSizes extends ThemeExtension<AppSizes> {
     required this.stopDot,
     required this.weatherTable,
     required this.navIcon,
+    required this.voiceMic,
   });
 
   static const standard = AppSizes(
@@ -42,6 +43,7 @@ class AppSizes extends ThemeExtension<AppSizes> {
     stopDot: 20,
     weatherTable: 340,
     navIcon: 32,
+    voiceMic: 120,
   );
 
   /// Rozet ve chip içindeki ikonlar.
@@ -102,6 +104,10 @@ class AppSizes extends ThemeExtension<AppSizes> {
   /// büyük.
   final double navIcon;
 
+  /// Sesli asistanın ortadaki büyük mikrofon düğmesi; eldivenle de
+  /// ortasından tutturulur.
+  final double voiceMic;
+
   @override
   AppSizes copyWith({
     double? iconSmall,
@@ -121,6 +127,7 @@ class AppSizes extends ThemeExtension<AppSizes> {
     double? stopDot,
     double? weatherTable,
     double? navIcon,
+    double? voiceMic,
   }) {
     return AppSizes(
       iconSmall: iconSmall ?? this.iconSmall,
@@ -140,6 +147,7 @@ class AppSizes extends ThemeExtension<AppSizes> {
       stopDot: stopDot ?? this.stopDot,
       weatherTable: weatherTable ?? this.weatherTable,
       navIcon: navIcon ?? this.navIcon,
+      voiceMic: voiceMic ?? this.voiceMic,
     );
   }
 
@@ -168,6 +176,7 @@ class AppSizes extends ThemeExtension<AppSizes> {
       stopDot: lerpDouble(stopDot, other.stopDot, t)!,
       weatherTable: lerpDouble(weatherTable, other.weatherTable, t)!,
       navIcon: lerpDouble(navIcon, other.navIcon, t)!,
+      voiceMic: lerpDouble(voiceMic, other.voiceMic, t)!,
     );
   }
 }

@@ -8190,4 +8190,145 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get planNoOffers => 'Ahora mismo no hay nada a la venta.';
+
+  @override
+  String get voiceAssistantTitle => 'Asistente de voz';
+
+  @override
+  String get voiceListening => 'Escuchando…';
+
+  @override
+  String get voiceListeningHint => 'Se detiene solo cuando dejas de hablar.';
+
+  @override
+  String get voiceStop => 'Listo';
+
+  @override
+  String get voiceRetry => 'Decir otra vez';
+
+  @override
+  String get voiceExamplesTitle => 'Puedes decir';
+
+  @override
+  String get voiceExampleInspect =>
+      '«Colmena 12, vi la reina, 7 cuadros de abejas, tranquila»';
+
+  @override
+  String get voiceExampleFeed =>
+      '«Alimentar la colmena 5 con un litro de jarabe 1:1»';
+
+  @override
+  String get voiceExampleAddHive => '«Colmena nueva 14»';
+
+  @override
+  String get voiceExampleTask => '«Recuérdame mañana quitar las tiras»';
+
+  @override
+  String get voiceHeardTitle => 'Lo que oí';
+
+  @override
+  String get voiceUnknownTitle => 'No lo entendí';
+
+  @override
+  String get voiceUnknownMessage =>
+      'Di una revisión o alimentación con el número de colmena, una colmena nueva o una tarea.';
+
+  @override
+  String get voiceCommandInspect => 'Revisión';
+
+  @override
+  String get voiceCommandFeed => 'Alimentación';
+
+  @override
+  String get voiceCommandAddHive => 'Colmena nueva';
+
+  @override
+  String get voiceCommandTask => 'Tarea';
+
+  @override
+  String get voiceChooseHive => '¿Qué colmena?';
+
+  @override
+  String get voiceChooseApiary => '¿Qué apiario?';
+
+  @override
+  String get voiceSayHiveNumber =>
+      'Di también el número de colmena o abre el asistente desde la ficha de la colmena.';
+
+  @override
+  String voiceHiveMissing(String number) {
+    return 'No hay colmena número $number que se pueda revisar.';
+  }
+
+  @override
+  String get voiceNothingSaid =>
+      'No dijiste campos; el formulario se abre con los valores de la última revisión.';
+
+  @override
+  String get voiceAskInForm => 'Se elige en el formulario';
+
+  @override
+  String get voiceFieldAmount => 'Por colmena';
+
+  @override
+  String get voiceWholeApiary => 'Todo el apiario';
+
+  @override
+  String get voiceFieldDay => 'Día';
+
+  @override
+  String get voiceFieldTitle => 'Título';
+
+  @override
+  String get voiceFieldApiary => 'Apiario';
+
+  @override
+  String get voiceOpenInspection => 'Abrir revisión';
+
+  @override
+  String get voiceOpenFeeding => 'Abrir alimentación';
+
+  @override
+  String get voiceOpenHiveForm => 'Abrir formulario de colmena';
+
+  @override
+  String get voiceOpenTask => 'Abrir tarea';
+
+  @override
+  String get voiceConfirmNote =>
+      'Aún no se guardó nada; revisa el formulario y guarda.';
+
+  @override
+  String get voiceFailurePermission =>
+      'No hay permiso de micrófono o reconocimiento de voz. Permítelo en los ajustes del teléfono.';
+
+  @override
+  String get voiceFailureUnavailable =>
+      'Este teléfono no tiene reconocimiento de voz para este idioma. Descarga el paquete de idioma en los ajustes de reconocimiento de voz; luego funciona sin internet.';
+
+  @override
+  String get voiceFailureNoMatch => 'No oí nada. Habla cerca del micrófono.';
+
+  @override
+  String get voiceFailureNetwork =>
+      'El reconocimiento necesitó internet. Descarga el paquete de idioma sin conexión en los ajustes del teléfono.';
+
+  @override
+  String get voiceFailureGeneric => 'No empezó a escuchar. Inténtalo de nuevo.';
+
+  @override
+  String get inspectionVoiceFill => 'Rellenar por voz';
+
+  @override
+  String inspectionVoiceFilled(String fields) {
+    return 'Rellenado por voz: $fields. Revisa y guarda.';
+  }
+
+  @override
+  String get inspectionVoiceSuperBlocked =>
+      'La colmena está en periodo de espera; el alza no se añadió por voz. Si hace falta, añádela en acciones con un motivo.';
+
+  @override
+  String get inspectionVoiceNothing =>
+      'No oí campos de revisión. Por ejemplo: «vi la reina, 7 cuadros de abejas, tranquila».';
 }

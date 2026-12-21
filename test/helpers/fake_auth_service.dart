@@ -44,6 +44,7 @@ import 'fake_receipts.dart';
 import 'fake_reminder_notifications.dart';
 import 'fake_screen_awake.dart';
 import 'fake_share_service.dart';
+import 'fake_speech.dart';
 import 'fake_sync_service.dart';
 import 'fake_url_launcher.dart';
 import 'fake_weather_service.dart';
@@ -170,6 +171,7 @@ List<Override> signedIn({
   FakeConnectivityService? connectivity,
   FakeAccountDeletionService? accountDeletion,
   FakeSecureStorageWipe? secureStorageWipe,
+  FakeSpeech? speech,
   bool fullPullDone = true,
 }) {
   final database = db ?? openTestDatabase();
@@ -221,6 +223,7 @@ List<Override> signedIn({
     ),
     ...(knowledge ?? FakeKnowledge()).overrides,
     ...fakeMaps.overrides,
+    ...(speech ?? FakeSpeech()).overrides,
     connectivityServiceProvider.overrideWithValue(
       connectivity ?? FakeConnectivityService(),
     ),

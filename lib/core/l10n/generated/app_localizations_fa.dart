@@ -8111,4 +8111,144 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get planNoOffers => 'الان چیزی برای فروش نیست.';
+
+  @override
+  String get voiceAssistantTitle => 'دستیار صوتی';
+
+  @override
+  String get voiceListening => 'در حال شنیدن…';
+
+  @override
+  String get voiceListeningHint => 'وقتی ساکت شوید خودش متوقف می‌شود.';
+
+  @override
+  String get voiceStop => 'تمام';
+
+  @override
+  String get voiceRetry => 'دوباره بگو';
+
+  @override
+  String get voiceExamplesTitle => 'می‌توانید بگویید';
+
+  @override
+  String get voiceExampleInspect =>
+      '«کندوی ۱۲، ملکه را دیدم، ۷ قاب زنبور، آرام»';
+
+  @override
+  String get voiceExampleFeed => '«به کندوی ۵ یک لیتر شربت ۱:۱ بده»';
+
+  @override
+  String get voiceExampleAddHive => '«کندوی جدید ۱۴»';
+
+  @override
+  String get voiceExampleTask => '«فردا یادم بینداز نوارها را بردارم»';
+
+  @override
+  String get voiceHeardTitle => 'آنچه شنیدم';
+
+  @override
+  String get voiceUnknownTitle => 'متوجه نشدم';
+
+  @override
+  String get voiceUnknownMessage =>
+      'بازدید یا تغذیه را با شمارهٔ کندو، کندوی جدید یا یک کار بگویید.';
+
+  @override
+  String get voiceCommandInspect => 'بازدید';
+
+  @override
+  String get voiceCommandFeed => 'تغذیه';
+
+  @override
+  String get voiceCommandAddHive => 'کندوی جدید';
+
+  @override
+  String get voiceCommandTask => 'کار';
+
+  @override
+  String get voiceChooseHive => 'کدام کندو؟';
+
+  @override
+  String get voiceChooseApiary => 'کدام زنبورستان؟';
+
+  @override
+  String get voiceSayHiveNumber =>
+      'شمارهٔ کندو را هم بگویید یا دستیار را از کارت کندو باز کنید.';
+
+  @override
+  String voiceHiveMissing(String number) {
+    return 'کندوی شمارهٔ $number که بتوان بازدید کرد وجود ندارد.';
+  }
+
+  @override
+  String get voiceNothingSaid =>
+      'فیلدی گفته نشد؛ فرم با مقادیر بازدید قبلی باز می‌شود.';
+
+  @override
+  String get voiceAskInForm => 'در فرم انتخاب می‌شود';
+
+  @override
+  String get voiceFieldAmount => 'برای هر کندو';
+
+  @override
+  String get voiceWholeApiary => 'کل زنبورستان';
+
+  @override
+  String get voiceFieldDay => 'روز';
+
+  @override
+  String get voiceFieldTitle => 'عنوان';
+
+  @override
+  String get voiceFieldApiary => 'زنبورستان';
+
+  @override
+  String get voiceOpenInspection => 'باز کردن بازدید';
+
+  @override
+  String get voiceOpenFeeding => 'باز کردن تغذیه';
+
+  @override
+  String get voiceOpenHiveForm => 'باز کردن فرم کندو';
+
+  @override
+  String get voiceOpenTask => 'باز کردن کار';
+
+  @override
+  String get voiceConfirmNote =>
+      'هنوز چیزی ذخیره نشده؛ فرم را بررسی و ذخیره کنید.';
+
+  @override
+  String get voiceFailurePermission =>
+      'اجازهٔ میکروفون یا تشخیص گفتار نیست. در تنظیمات گوشی اجازه دهید.';
+
+  @override
+  String get voiceFailureUnavailable =>
+      'این گوشی برای این زبان تشخیص گفتار ندارد. بستهٔ زبان را در تنظیمات تشخیص گفتار دانلود کنید؛ سپس بدون اینترنت کار می‌کند.';
+
+  @override
+  String get voiceFailureNoMatch => 'چیزی نشنیدم. نزدیک میکروفون صحبت کنید.';
+
+  @override
+  String get voiceFailureNetwork =>
+      'تشخیص به اینترنت نیاز داشت. بستهٔ زبان آفلاین را در تنظیمات گوشی دانلود کنید.';
+
+  @override
+  String get voiceFailureGeneric => 'شنیدن شروع نشد. دوباره امتحان کنید.';
+
+  @override
+  String get inspectionVoiceFill => 'پر کردن با صدا';
+
+  @override
+  String inspectionVoiceFilled(String fields) {
+    return 'با صدا پر شد: $fields. بررسی و ذخیره کنید.';
+  }
+
+  @override
+  String get inspectionVoiceSuperBlocked =>
+      'کندو در دورهٔ انتظار است؛ طبقهٔ عسل با صدا اضافه نشد. در صورت نیاز آن را در اقدامات با دلیل اضافه کنید.';
+
+  @override
+  String get inspectionVoiceNothing =>
+      'فیلد بازدیدی نشنیدم. مثلاً: «ملکه را دیدم، ۷ قاب زنبور، آرام».';
 }
