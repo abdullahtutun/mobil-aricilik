@@ -27,12 +27,10 @@ import 'package:mobil_arici/features/inspections/domain/inspection.dart';
 import 'package:mobil_arici/features/inspections/presentation/inspection_sheet.dart';
 import 'package:mobil_arici/features/inspections/presentation/tour_providers.dart';
 import 'package:mobil_arici/features/tasks/presentation/task_form_screen.dart';
-import 'package:mobil_arici/features/voice/domain/voice_command.dart';
 import 'package:mobil_arici/features/voice/presentation/voice_assistant_sheet.dart';
 import 'package:mobil_arici/features/voice/presentation/voice_session_providers.dart';
 
 import '../../../helpers/fake_auth_service.dart';
-import '../../../helpers/fake_connectivity_service.dart';
 import '../../../helpers/fake_organization_service.dart';
 import '../../../helpers/fake_speech.dart';
 import '../../../helpers/test_database.dart';
@@ -316,46 +314,17 @@ void main() {
       expect(find.byType(TaskFormScreen), findsOneWidget);
     });
 
-    testWidgets('telefon anlamazsa internete sorar; anlaşılmayan saklanır', (
-      tester,
-    ) async {
-      speech.interpreter.answer = const FeedVoiceCommand(
-        hiveNumber: '101',
-        kind: FeedingKind.beeCake,
-      );
+    testWidgets('anlaşılmayan cümle saklanır', (tester) async {
       await open(tester, AppRoutes.today);
 
       await tap(tester, find.byTooltip('Voice assistant'));
       await say(tester, 'gave the girls some grub');
-      expect(speech.interpreter.asked, ['gave the girls some grub']);
-      expect(find.text('Feeding'), findsOneWidget);
-      expect(find.textContaining('understood this online'), findsOneWidget);
+      expect(find.text("I didn't get that"), findsOneWidget);
       expect(
         await LocalSettingsRepository(db)
             .readValue(LocalSettingsRepository.voiceMissesKey),
         contains('gave the girls some grub'),
       );
-    });
-
-    testWidgets('çevrimdışıyken internete sormaz', (tester) async {
-      final connectivity = FakeConnectivityService()..online = false;
-      tester.platformDispatcher.accessibilityFeaturesTestValue =
-          const FakeAccessibilityFeatures(disableAnimations: true);
-      addTearDown(
-        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
-      );
-      final c = ProviderContainer.test(
-        overrides: signedIn(db: db, speech: speech, connectivity: connectivity),
-      );
-      await tester.pumpWidget(
-        UncontrolledProviderScope(container: c, child: const App()),
-      );
-      await tester.pumpAndSettle();
-      c.read(routerProvider).go(AppRoutes.voiceAssistant());
-      await tester.pumpAndSettle();
-      await say(tester, 'good morning');
-      expect(speech.interpreter.asked, isEmpty);
-      expect(find.text("I didn't get that"), findsOneWidget);
     });
 
     testWidgets('Ayarlar: anlaşılamayanlar gönderilir ve liste boşalır', (

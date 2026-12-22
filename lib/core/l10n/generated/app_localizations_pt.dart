@@ -8405,10 +8405,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get voiceUnderstoodOnline =>
-      'Entendi online; confira bem o formulário.';
-
-  @override
   String get voiceCommandTreat => 'Tratamento';
 
   @override

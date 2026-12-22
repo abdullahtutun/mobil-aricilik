@@ -8355,10 +8355,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get voiceUnderstoodOnline =>
-      'I understood this online; check the form carefully.';
-
-  @override
   String get voiceCommandTreat => 'Treatment';
 
   @override

@@ -1,6 +1,4 @@
 import 'package:mobil_arici/core/db/local_settings_provider.dart';
-import 'package:mobil_arici/core/services/pocketbase_client_provider.dart';
-import 'package:mobil_arici/features/voice/data/voice_interpreter_service.dart';
 import 'package:mobil_arici/features/voice/data/voice_miss_repository.dart';
 import 'package:mobil_arici/features/voice/domain/voice_command.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -83,8 +81,3 @@ class VoicePendingCommands extends _$VoicePendingCommands {
     return next;
   }
 }
-
-/// İnternetle anlama (telefonun kuralları anlamayınca).
-@Riverpod(keepAlive: true)
-VoiceInterpreterService voiceInterpreterService(Ref ref) =>
-    PocketBaseVoiceInterpreterService(ref.watch(pocketbaseClientProvider));

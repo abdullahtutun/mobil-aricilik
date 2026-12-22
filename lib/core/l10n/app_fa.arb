@@ -2196,7 +2196,6 @@
   "voiceMissesSent": "ارسال شد، ممنون. بدون اینترنت بعداً می‌رود.",
   "voiceMissesFeedbackHeader": "جمله‌هایی که دستیار صوتی نفهمید",
   "voicePendingCount": "{count, plural, =1{۱ فرمان دیگر در صف است} other{{count} فرمان دیگر در صف است}}",
-  "voiceUnderstoodOnline": "این را با اینترنت فهمیدم؛ فرم را دقیق بررسی کن.",
   "voiceCommandTreat": "درمان",
   "voiceCommandVarroa": "شمارش واروآ",
   "voiceCommandQueen": "ملکه جدید",

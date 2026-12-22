@@ -8410,10 +8410,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get voiceUnderstoodOnline =>
-      'Lo entendí en línea; revisa bien el formulario.';
-
-  @override
   String get voiceCommandTreat => 'Tratamiento';
 
   @override

@@ -8587,10 +8587,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get voiceUnderstoodOnline =>
-      'Понял через интернет; внимательно проверьте форму.';
-
-  @override
   String get voiceCommandTreat => 'Обработка';
 
   @override

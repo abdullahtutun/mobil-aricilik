@@ -8349,10 +8349,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get voiceUnderstoodOnline =>
-      'यह इंटरनेट से समझा; फ़ॉर्म ध्यान से देखें।';
-
-  @override
   String get voiceCommandTreat => 'उपचार';
 
   @override

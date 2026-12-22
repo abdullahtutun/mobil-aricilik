@@ -2196,7 +2196,6 @@
   "voiceMissesSent": "Gesendet, danke. Ohne Internet geht es später raus.",
   "voiceMissesFeedbackHeader": "Vom Sprachassistenten nicht verstandene Sätze",
   "voicePendingCount": "{count, plural, =1{1 weiterer Befehl wartet} other{{count} weitere Befehle warten}}",
-  "voiceUnderstoodOnline": "Online verstanden; prüfe das Formular genau.",
   "voiceCommandTreat": "Behandlung",
   "voiceCommandVarroa": "Varroa-Zählung",
   "voiceCommandQueen": "Neue Königin",

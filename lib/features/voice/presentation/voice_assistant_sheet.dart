@@ -580,13 +580,6 @@ class _Result extends ConsumerWidget {
               _ => null,
             },
           ),
-          if (result.online) ...[
-            SizedBox(height: spacing.sm),
-            StatusMessage(
-              status: AppStatus.info,
-              message: l10n.voiceUnderstoodOnline,
-            ),
-          ],
           SizedBox(height: spacing.md),
           ..._details(context, ref, command),
           if (result.hiveMissing) ...[
@@ -686,9 +679,7 @@ class _Result extends ConsumerWidget {
     final grammar = VoiceGrammar.forLanguage(
       Localizations.localeOf(context).languageCode,
     );
-    if (grammar == null ||
-        result.online ||
-        result.command is UnknownVoiceCommand) {
+    if (grammar == null || result.command is UnknownVoiceCommand) {
       return null;
     }
     final now = clock.now();

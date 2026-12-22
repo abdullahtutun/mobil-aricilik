@@ -13295,12 +13295,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 more command is waiting} other{{count} more commands are waiting}}'**
   String voicePendingCount(int count);
 
-  /// Note when the command was understood by the online fallback.
-  ///
-  /// In en, this message translates to:
-  /// **'I understood this online; check the form carefully.'**
-  String get voiceUnderstoodOnline;
-
   /// No description provided for @voiceCommandTreat.
   ///
   /// In en, this message translates to:

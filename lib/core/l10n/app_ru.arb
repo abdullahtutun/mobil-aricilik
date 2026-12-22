@@ -2196,7 +2196,6 @@
   "voiceMissesSent": "Отправлено, спасибо. Без интернета уйдёт позже.",
   "voiceMissesFeedbackHeader": "Фразы, которые голосовой помощник не понял",
   "voicePendingCount": "{count, plural, one{Ждёт ещё {count} команда} few{Ждут ещё {count} команды} many{Ждут ещё {count} команд} other{Ждут ещё {count} команды}}",
-  "voiceUnderstoodOnline": "Понял через интернет; внимательно проверьте форму.",
   "voiceCommandTreat": "Обработка",
   "voiceCommandVarroa": "Подсчёт варроа",
   "voiceCommandQueen": "Новая матка",

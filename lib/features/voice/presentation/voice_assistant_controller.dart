@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:clock/clock.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:mobil_arici/app/routes.dart';
-import 'package:mobil_arici/core/services/connectivity_service_provider.dart';
 import 'package:mobil_arici/core/utils/natural_order.dart';
 import 'package:mobil_arici/features/apiaries/domain/apiary.dart';
 import 'package:mobil_arici/features/apiaries/presentation/apiary_providers.dart';
@@ -37,9 +36,6 @@ abstract class VoiceAssistantResult with _$VoiceAssistantResult {
 
     /// Aynı cümlede söylenen sonraki komutlar; bu açılınca sırada bekler.
     @Default(<VoiceUtterance>[]) List<VoiceUtterance> pending,
-
-    /// Telefon anlamadı, internetle anlaşıldı; arıcı daha dikkatli bakar.
-    @Default(false) bool online,
 
     /// Komutun kovanı; seçilene kadar null.
     Hive? hive,
@@ -135,14 +131,9 @@ class VoiceAssistantController extends _$VoiceAssistantController {
     String transcript,
     VoiceGrammar grammar,
   ) async {
-    var utterances = parseVoiceCommands(transcript, grammar, today: _today);
-    var online = false;
+    final utterances = parseVoiceCommands(transcript, grammar, today: _today);
     if (utterances.every((u) => u.command is UnknownVoiceCommand)) {
       unawaited(ref.read(voiceMissRepositoryProvider).add(transcript));
-      if (await _understandOnline(transcript, grammar) case final command?) {
-        utterances = [VoiceUtterance(text: transcript, command: command)];
-        online = true;
-      }
     }
     final known = [
       for (final u in utterances)
@@ -150,25 +141,9 @@ class VoiceAssistantController extends _$VoiceAssistantController {
     ];
     final first = known.firstOrNull ?? utterances.first;
     final shown = await _show(first, grammar, pending: known.skip(1).toList());
-    final result = shown.copyWith(transcript: transcript, online: online);
+    final result = shown.copyWith(transcript: transcript);
     if (ref.mounted) state = result;
     return result;
-  }
-
-  /// Telefon anlamadıysa ve internet varsa sunucuya sorar; olmazsa null.
-  Future<VoiceCommand?> _understandOnline(
-    String transcript,
-    VoiceGrammar grammar,
-  ) async {
-    if (!await ref.read(connectivityServiceProvider).isOnline()) return null;
-    if (!ref.mounted) return null;
-    return await ref
-        .read(voiceInterpreterServiceProvider)
-        .interpret(
-          text: transcript,
-          languageCode: grammar.languageCode,
-          today: _today,
-        );
   }
 
   /// Daha önce bir cümlede söylenip sırada bekleyen komutu gösterir.

@@ -2196,7 +2196,6 @@
   "voiceMissesSent": "Enviado, obrigado. Sem internet vai ao conectar.",
   "voiceMissesFeedbackHeader": "Frases que o assistente de voz não entendeu",
   "voicePendingCount": "{count, plural, =1{Falta 1 comando} other{Faltam {count} comandos}}",
-  "voiceUnderstoodOnline": "Entendi online; confira bem o formulário.",
   "voiceCommandTreat": "Tratamento",
   "voiceCommandVarroa": "Contagem de varroa",
   "voiceCommandQueen": "Nova rainha",

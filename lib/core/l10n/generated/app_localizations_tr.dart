@@ -8107,10 +8107,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get voiceUnderstoodOnline =>
-      'Bunu internetle anladım; formda dikkatle bak.';
-
-  @override
   String get voiceCommandTreat => 'İlaç uygulaması';
 
   @override

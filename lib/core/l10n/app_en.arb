@@ -7973,10 +7973,6 @@
       }
     }
   },
-  "voiceUnderstoodOnline": "I understood this online; check the form carefully.",
-  "@voiceUnderstoodOnline": {
-    "description": "Note when the command was understood by the online fallback."
-  },
   "voiceCommandTreat": "Treatment",
   "voiceCommandVarroa": "Mite count",
   "voiceCommandQueen": "New queen",

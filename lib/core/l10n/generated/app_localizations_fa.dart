@@ -8328,10 +8328,6 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get voiceUnderstoodOnline =>
-      'این را با اینترنت فهمیدم؛ فرم را دقیق بررسی کن.';
-
-  @override
   String get voiceCommandTreat => 'درمان';
 
   @override

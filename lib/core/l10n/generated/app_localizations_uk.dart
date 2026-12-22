@@ -8593,10 +8593,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get voiceUnderstoodOnline =>
-      'Зрозумів через інтернет; уважно перевірте форму.';
-
-  @override
   String get voiceCommandTreat => 'Обробка';
 
   @override

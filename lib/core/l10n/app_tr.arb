@@ -2241,7 +2241,6 @@
   "voiceMissesSent": "Gönderildi, teşekkürler. İnternet yoksa bağlanınca gider.",
   "voiceMissesFeedbackHeader": "Sesli asistanın anlayamadığı cümleler",
   "voicePendingCount": "{count, plural, other{Sırada {count} komut daha var}}",
-  "voiceUnderstoodOnline": "Bunu internetle anladım; formda dikkatle bak.",
   "voiceCommandTreat": "İlaç uygulaması",
   "voiceCommandVarroa": "Varroa ölçümü",
   "voiceCommandQueen": "Yeni ana arı",

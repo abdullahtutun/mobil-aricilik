@@ -2196,7 +2196,6 @@
   "voiceMissesSent": "भेज दिया, धन्यवाद। इंटरनेट न हो तो बाद में जाएगा।",
   "voiceMissesFeedbackHeader": "वॉइस सहायक द्वारा न समझे गए वाक्य",
   "voicePendingCount": "{count, plural, =1{1 और कमांड बाकी है} other{{count} और कमांड बाकी हैं}}",
-  "voiceUnderstoodOnline": "यह इंटरनेट से समझा; फ़ॉर्म ध्यान से देखें।",
   "voiceCommandTreat": "उपचार",
   "voiceCommandVarroa": "वरोआ गिनती",
   "voiceCommandQueen": "नई रानी",
