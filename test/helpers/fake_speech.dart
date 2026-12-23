@@ -61,12 +61,17 @@ class FakeSpeechRecognizer implements SpeechRecognizer {
 class FakeSpeechSynthesizer implements SpeechSynthesizer {
   final spoken = <String>[];
 
-  @override
-  Future<void> speak(String text, {required String languageCode}) async =>
-      spoken.add(text);
+  /// Okuma susturulduysa sonuncusu da susturulmuş sayılır.
+  bool speaking = false;
 
   @override
-  Future<void> stop() async {}
+  Future<void> speak(String text, {required String languageCode}) async {
+    spoken.add(text);
+    speaking = true;
+  }
+
+  @override
+  Future<void> stop() async => speaking = false;
 }
 
 class FakeSpeech {

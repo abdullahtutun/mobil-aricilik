@@ -28,6 +28,9 @@ class VoiceGuideScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Okumanın sahibi ekran açık kaldıkça yaşar: dinleyen olmazsa hemen
+    // kapanır ve kapanırken okumayı susturur. Ekrandan çıkınca okuma susar.
+    ref.watch(voiceListenControllerProvider(listenTarget));
     final l10n = AppLocalizations.of(context);
     final spacing = context.spacing;
     final gap = SizedBox(height: spacing.lg);

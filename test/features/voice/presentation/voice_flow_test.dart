@@ -671,9 +671,12 @@ void main() {
         speech.synthesizer.spoken.last,
         '12 numaralı kovan, ana var, 7 arılı çerçeve, sakin',
       );
+      // Okuma hemen susturulmaz; ekran kapanınca susar.
+      expect(speech.synthesizer.speaking, isTrue);
 
       await tap(tester, find.widgetWithText(BigButton, 'Şimdi dene'));
       expect(find.byType(VoiceGuideScreen), findsNothing);
+      expect(speech.synthesizer.speaking, isFalse);
       expect(find.byType(VoiceAssistantSheet), findsOneWidget);
       expect(speech.recognizer.listening, isTrue);
     });
