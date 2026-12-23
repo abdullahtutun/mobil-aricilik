@@ -35,7 +35,7 @@ class VoiceAssistantAction extends ConsumerWidget {
   }
 }
 
-/// Bugün'ün köşesindeki büyük sesli asistan düğmesi.
+/// Bugün'ün köşesindeki sesli asistan düğmesi (56dp, saha alt sınırı).
 class VoiceAssistantFab extends ConsumerWidget {
   const new({super.key});
 
@@ -43,7 +43,7 @@ class VoiceAssistantFab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (!voiceAssistantAvailable(context, ref)) return const SizedBox.shrink();
     final pending = ref.watch(voicePendingCommandsProvider).length;
-    return FloatingActionButton.large(
+    return FloatingActionButton(
       heroTag: 'voice-assistant',
       tooltip: _tooltip(AppLocalizations.of(context), pending),
       onPressed: () => context.push(AppRoutes.voiceAssistant()),
