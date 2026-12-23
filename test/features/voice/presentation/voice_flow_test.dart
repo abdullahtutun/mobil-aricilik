@@ -546,11 +546,12 @@ void main() {
       );
     });
 
-    testWidgets('sesli komutu olmayan dilde ve izleyicide görünmez', (
-      tester,
-    ) async {
+    testWidgets('Almanca arayüzde de açılır ve Almanca anlar', (tester) async {
       await open(tester, AppRoutes.today, language: AppLanguage.german);
-      expect(find.byTooltip('Sprachassistent'), findsNothing);
+      await tap(tester, find.byTooltip('Sprachassistent'));
+      await say(tester, 'Beute 101, Königin gesehen, 7 Waben mit Bienen');
+      expect(find.text('Durchsicht'), findsOneWidget);
+      expect(find.text('Durchsicht öffnen'), findsOneWidget);
     });
 
     testWidgets('360dp ekranda 1.5x yazı ve eldivenle taşmaz', (tester) async {

@@ -1,5 +1,12 @@
 import 'package:mobil_arici/features/feeding/domain/feeding.dart';
 import 'package:mobil_arici/features/inspections/domain/inspection.dart';
+import 'package:mobil_arici/features/voice/domain/grammars/voice_grammar_de.dart';
+import 'package:mobil_arici/features/voice/domain/grammars/voice_grammar_es.dart';
+import 'package:mobil_arici/features/voice/domain/grammars/voice_grammar_fa.dart';
+import 'package:mobil_arici/features/voice/domain/grammars/voice_grammar_hi.dart';
+import 'package:mobil_arici/features/voice/domain/grammars/voice_grammar_pt.dart';
+import 'package:mobil_arici/features/voice/domain/grammars/voice_grammar_ru.dart';
+import 'package:mobil_arici/features/voice/domain/grammars/voice_grammar_uk.dart';
 import 'package:mobil_arici/features/voice/domain/voice_command.dart';
 import 'package:mobil_arici/features/voice/domain/voice_text.dart';
 
@@ -60,9 +67,14 @@ class VoiceGrammar {
     required this.temperamentWords,
     required this.commandBreaks,
     this.dativeSuffixes = const [],
+    this.numberJoiners = const [],
     this.records = const {},
     this.queries = const {},
   });
+
+  /// Bileşik sayının parçalarını bağlayan sözcük ("treinta y uno",
+  /// "بیست و یک"); arada sayı yoksa cümle bölen bağlaç olarak kalır.
+  final List<String> numberJoiners;
 
   /// Kayıt formu açan sözler ("ilaç verdim", "varroa saydım").
   final Map<VoiceRecordKind, List<VoicePhrase>> records;
@@ -181,6 +193,13 @@ class VoiceGrammar {
       switch (languageCode) {
         'tr' => turkishVoiceGrammar,
         'en' => englishVoiceGrammar,
+        'de' => germanVoiceGrammar,
+        'es' => spanishVoiceGrammar,
+        'pt' => portugueseVoiceGrammar,
+        'ru' => russianVoiceGrammar,
+        'uk' => ukrainianVoiceGrammar,
+        'fa' => persianVoiceGrammar,
+        'hi' => hindiVoiceGrammar,
         _ => null,
       };
 
@@ -190,8 +209,8 @@ class VoiceGrammar {
     var normalized = languageCode == 'tr'
         ? text.replaceAll('I', 'ı').replaceAll('İ', 'i').toLowerCase()
         : text.toLowerCase();
-    normalized = normalized
-        .replaceAll(RegExp("['’`]"), '')
+    normalized = normalizeVoiceScript(normalized)
+        .replaceAll(RegExp('[\'’`ʼ«»“”„‟‹›"]'), '')
         // Ondalık: "1,5" ve "1.5".
         .replaceAllMapped(
           RegExp(r'(\d)[.,](\d)'),
@@ -208,12 +227,15 @@ class VoiceGrammar {
       normalized = normalized.replaceAll(pattern, ' $replacement ');
     }
     normalized = normalized
-        .replaceAll(RegExp('[,;!?.]'), ' | ')
+        .replaceAll(RegExp('[,;!?.¿¡،؛؟।]'), ' | ')
         .replaceAll(_decimal, '.');
 
     final tokens = <VoiceToken>[];
     var clause = 0;
-    final words = normalized.split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
+    final words = normalized
+        .split(RegExp(r'\s+'))
+        .where((w) => w.isNotEmpty)
+        .toList();
     double? pending;
     int? lastPart;
     var pendingSuffix = '';
@@ -233,7 +255,15 @@ class VoiceGrammar {
       pendingSuffix = '';
     }
 
-    for (final word in words) {
+    for (final (index, word) in words.indexed) {
+      // "treinta y uno", "vinte e um", "بیست و یک": bağlaç sayıyı birleştirir.
+      if (numberJoiners.contains(word) && index + 1 < words.length) {
+        final last = lastPart;
+        final next = numberWords[words[index + 1]];
+        if (pending != null && last != null && next != null) {
+          if (_joins(last, next)) continue;
+        }
+      }
       if (word == '|' || clauseBreaks.contains(word)) {
         flush();
         clause++;

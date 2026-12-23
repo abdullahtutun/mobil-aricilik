@@ -11,6 +11,8 @@ class _FakeSpeech extends Fake implements SpeechToText {
   var _dead = false;
   int localesCalls = 0;
   int started = 0;
+  final localeIds = <String?>[];
+  final onDevice = <bool>[];
 
   @override
   bool get isListening => false;
@@ -40,6 +42,10 @@ class _FakeSpeech extends Fake implements SpeechToText {
       return super.noSuchMethod(invocation);
     }
     _created = true;
+    final options =
+        invocation.namedArguments[#listenOptions] as SpeechListenOptions?;
+    localeIds.add(options?.localeId);
+    onDevice.add(options?.onDevice == true);
     if (!_dead) started++;
     _onStatus!(SpeechToText.listeningStatus);
     return Future<void>.value();
@@ -71,5 +77,29 @@ void main() {
 
     expect(speech.started, 3);
     expect(speech.localesCalls, 1);
+    expect(speech.localeIds, ['tr_TR', 'tr_TR', 'en_US']);
   });
+
+  test(
+    'internetsiz paketi olmayan dil: internetli tanıma, liste bir kez',
+    () async {
+      final speech = _FakeSpeech();
+      final recognizer = DeviceSpeechRecognizer(speech);
+
+      for (final language in ['fa', 'fa', 'tr']) {
+        final heard = expectLater(
+          recognizer.listen(languageCode: language),
+          emitsError(isA<SpeechException>()),
+        );
+        await pumpEventQueue();
+        speech.silence();
+        await heard;
+      }
+
+      expect(speech.started, 3);
+      expect(speech.localesCalls, 1);
+      expect(speech.localeIds, ['fa-IR', 'fa-IR', 'tr_TR']);
+      expect(speech.onDevice, [false, false, true]);
+    },
+  );
 }

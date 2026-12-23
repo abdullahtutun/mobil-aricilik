@@ -112,3 +112,43 @@ List<VoicePhrase> phrases(
   for (final pattern in patterns)
     VoicePhrase(pattern, blockedNext: blockedNext),
 ];
+
+/// Yazı farklarını giderir: Farsça ve Hintçe rakamlar ASCII rakam olur,
+/// Arapça harf biçimleri Farsçaya (ي→ی, ك→ک), harekeler atılır, sözcük
+/// içi görünmez birleştirici (ZWNJ, "می‌کنم") boşluk olur.
+String normalizeVoiceScript(String text) {
+  final buffer = StringBuffer();
+  for (final rune in text.runes) {
+    final digit = _digitOf(rune);
+    if (digit != null) {
+      buffer.write(digit);
+    } else if (rune == 0x064A || rune == 0x0649) {
+      buffer.writeCharCode(0x06CC);
+    } else if (rune == 0x0643) {
+      buffer.writeCharCode(0x06A9);
+    } else if (rune == 0x200C) {
+      buffer.write(' ');
+    } else if ((rune >= 0x064B && rune <= 0x065F) || rune == 0x0670) {
+      continue;
+    } else {
+      buffer.writeCharCode(rune);
+    }
+  }
+  return buffer.toString();
+}
+
+/// Farsça (۰–۹), Arapça (٠–٩) ve Devanagari (०–९) rakamın değeri.
+int? _digitOf(int rune) {
+  for (final zero in const [0x06F0, 0x0660, 0x0966]) {
+    if (rune >= zero && rune <= zero + 9) return rune - zero;
+  }
+  return null;
+}
+
+/// Kalıbı yalnız tam sözcük olarak tutan düzenli ifade; `\b` yalnız Latin
+/// harflerde çalıştığından Kiril, Fars ve Devanagari yazısı için harf
+/// sınırı elle yazılır.
+RegExp wholeWords(String pattern) => RegExp(
+  '(?<![\\p{L}\\p{M}\\p{N}])(?:$pattern)(?![\\p{L}\\p{M}\\p{N}])',
+  unicode: true,
+);

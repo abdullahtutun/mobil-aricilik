@@ -191,18 +191,22 @@ List<VoiceUtterance> parseVoiceCommands(
 /// Metnin parçaları; `spokenBreak` parçanın önünde "bir de" gibi söz var
 /// (virgül değil).
 List<({String part, bool spokenBreak})> _splitCommands(
-  String text,
+  String said,
   VoiceGrammar grammar,
 ) {
   final breaks = grammar.commandBreaks.map(RegExp.escape).join('|');
   final pattern = RegExp(
-    '(,|;|(?<!\\d)\\.\\s|\\b(?:$breaks)\\b)',
+    r'([,;،؛।]|(?<!\d)\.\s|(?<![\p{L}\p{M}\p{N}])(?:'
+    '$breaks'
+    r')(?![\p{L}\p{M}\p{N}]))',
     caseSensitive: false,
     unicode: true,
   );
   final result = <({String part, bool spokenBreak})>[];
   var start = 0;
   var spoken = false;
+  // Farsça ve Hintçe rakam ve harf biçimleri sözlükteki gibi olsun.
+  final text = normalizeVoiceScript(said);
   for (final match in pattern.allMatches(text)) {
     final part = text.substring(start, match.start).trim();
     if (part.isNotEmpty) result.add((part: part, spokenBreak: spoken));

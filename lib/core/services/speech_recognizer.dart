@@ -118,11 +118,15 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
       }
       // Önceki oturum (ör. zaman aşımıyla biten) hâlâ açıksa kapat.
       if (_speech.isListening) await _speech.cancel();
+      // Dilin internetsiz paketi yoksa sistemin (internetli) tanıması denenir;
+      // o da tanımazsa hata `unavailable` gelir.
       final locale = await _localeFor(languageCode);
-      if (locale == null) {
-        return _fail(controller, SpeechFailure.unavailable);
-      }
-      await _listen(controller, locale, phrases);
+      if (locale == null) _onDevice = false;
+      await _listen(
+        controller,
+        locale ?? _defaultLocale(languageCode),
+        phrases,
+      );
     } on Object {
       _fail(controller, SpeechFailure.failed);
     }
@@ -153,23 +157,35 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
     );
   }
 
-  /// Cihazın tanıdığı yereller; bir kez sorulur. Android'de soru geçici bir
-  /// tanıyıcı açıp kapatır ve bu, eklentinin yeniden kullandığı tanıyıcının
-  /// bağlı olduğu servisi de kapatır: sonraki dinleme cihaza hiç ulaşmaz.
-  List<LocaleName> _locales = const [];
+  /// Cihazın tanıdığı yereller; uygulama açıkken bir kez sorulur. Android'de
+  /// soru geçici bir tanıyıcı açıp kapatır ve bu, eklentinin yeniden
+  /// kullandığı tanıyıcının bağlı olduğu servisi de kapatır: sonraki dinleme
+  /// cihaza hiç ulaşmaz. Dil listede yoksa da yeniden sorulmaz.
+  List<LocaleName>? _locales;
 
   /// Cihazın tanıdığı yerellerden [languageCode] dilinde olanı (`tr_TR`,
-  /// `tr-TR`); yoksa null. Dil listede yoksa (paketi sonradan inmiş olabilir)
-  /// liste yeniden sorulur.
+  /// `tr-TR`); yoksa null.
   Future<String?> _localeFor(String languageCode) async {
-    final known = _match(languageCode);
-    if (known != null) return known;
-    _locales = await _speech.locales();
+    _locales ??= await _speech.locales();
     return _match(languageCode);
   }
 
+  /// Cihazda internetsiz paketi olmayan dil için tanıyıcıya verilen yerel.
+  static String _defaultLocale(String languageCode) => switch (languageCode) {
+    'tr' => 'tr-TR',
+    'en' => 'en-US',
+    'de' => 'de-DE',
+    'es' => 'es-ES',
+    'pt' => 'pt-BR',
+    'ru' => 'ru-RU',
+    'uk' => 'uk-UA',
+    'fa' => 'fa-IR',
+    'hi' => 'hi-IN',
+    _ => languageCode,
+  };
+
   String? _match(String languageCode) {
-    for (final locale in _locales) {
+    for (final locale in _locales ?? const <LocaleName>[]) {
       final id = locale.localeId.toLowerCase().replaceAll('-', '_');
       if (id == languageCode || id.startsWith('${languageCode}_')) {
         return locale.localeId;
