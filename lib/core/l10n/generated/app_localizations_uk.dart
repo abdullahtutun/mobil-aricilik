@@ -8678,4 +8678,124 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get voiceTipsDismiss => 'Зрозуміло';
+
+  @override
+  String get voiceGuideTitle => 'Як говорити з асистентом';
+
+  @override
+  String get voiceGuideOpen => 'Що можна сказати?';
+
+  @override
+  String get voiceGuideMore => 'Усі приклади';
+
+  @override
+  String get voiceGuideIntro =>
+      'Асистент вихоплює з фрази певні слова; у прикладах вони виділені жирним. Слова між ними кажіть, як звикли. Натисніть на динамік, щоб почути приклад.';
+
+  @override
+  String get voiceGuideHear => 'Прослухати';
+
+  @override
+  String get voiceGuideTry => 'Спробувати';
+
+  @override
+  String get voiceGuideBasicsTitle => 'Спершу головне';
+
+  @override
+  String get voiceGuideBasicShort =>
+      'Говоріть близько до мікрофона, звичайним голосом і короткими фразами; коли замовкнете, він зупиниться сам.';
+
+  @override
+  String get voiceGuideBasicSave =>
+      'Асистент сам нічого не зберігає: він заповнює форму й відкриває її, а ви перевіряєте й зберігаєте.';
+
+  @override
+  String get voiceGuideInspectHow =>
+      'Спершу назвіть номер вулика, потім що побачили. Що не сказали, перевірте у формі.';
+
+  @override
+  String get voiceGuideInspectWords =>
+      'Розуміє: матка (бачив, немає), яйця, кількість рамок із бджолами, розплодом і медом, спокійні чи злі, ройовий стан, маточники, хвороба; і що зробили: поставив магазин, роздільна решітка, звузив льоток.';
+
+  @override
+  String get voiceGuideInspectNone => '«Вулик 7, матки немає, яєць немає, злі»';
+
+  @override
+  String get voiceGuideInspectCells =>
+      '«Вулик 3, ройові маточники, поставив магазин»';
+
+  @override
+  String get voiceGuideFeedHow =>
+      'Назвіть вулик, корм і кількість на вулик. Якщо годували всю пасіку, скажіть «всім вуликам».';
+
+  @override
+  String get voiceGuideFeedAll => '«Всім вуликам по 1 кіло канді»';
+
+  @override
+  String get voiceGuideRecordsTitle => 'Обробка, вароа, матка, збір меду';
+
+  @override
+  String get voiceGuideRecordsHow =>
+      'Назвіть вулик і що зробили; подробиці на кшталт препарату чи кількості кліщів оберете у формі.';
+
+  @override
+  String get voiceGuideVarroa => '«Вулик 8, порахував кліщів»';
+
+  @override
+  String get voiceGuideQueen => '«Вулик 4, підсадив нову матку»';
+
+  @override
+  String get voiceGuideHarvest => '«Відкачав мед»';
+
+  @override
+  String get voiceGuideAddHiveHow =>
+      'Скажіть «новий вулик», а потім його номер.';
+
+  @override
+  String get voiceGuideTaskHow =>
+      'Скажіть, коли і що зробити, і додайте «нагадай». Розуміє дні: сьогодні, завтра, пʼятниця, через 3 дні, наступного тижня.';
+
+  @override
+  String get voiceGuideTaskDay => '«Нагадай у пʼятницю оглянути вулики»';
+
+  @override
+  String get voiceGuideQuestionTitle => 'Поставити питання';
+
+  @override
+  String get voiceGuideQuestionHow =>
+      'Запитайте, не відкриваючи записів; відповідь зʼявиться на екрані й прозвучить уголос.';
+
+  @override
+  String get voiceGuideToday => '«Що в мене сьогодні?»';
+
+  @override
+  String get voiceGuideCorrectTitle => 'Якщо він помилився';
+
+  @override
+  String get voiceGuideCorrectHow =>
+      'Натисніть «Виправити» і скажіть лише те, що неправильно; щоб очистити поле, скажіть «видали».';
+
+  @override
+  String get voiceGuideCorrectFrames => '«Ні, 8 рамок бджіл»';
+
+  @override
+  String get voiceGuideCorrectClear => '«Видали матку»';
+
+  @override
+  String get voiceGuideCorrectHive => '«Ні, вулик 9»';
+
+  @override
+  String get voiceGuideManyTitle => 'Кілька справ';
+
+  @override
+  String get voiceGuideManyHow =>
+      'Скажіть їх за раз, розділяючи словами «а потім»; асистент відкриє їх по черзі.';
+
+  @override
+  String get voiceGuideMany =>
+      '«Підгодувати вулик 5 літром сиропу, а потім новий вулик 15»';
+
+  @override
+  String get voiceGuideHandsFreeHow =>
+      'Увімкніть «Без рук» у формі огляду: він сам слухає на кожному вулику. «Наступний» — зберегти й перейти до наступного вулика, «стоп» — вимкнути.';
 }

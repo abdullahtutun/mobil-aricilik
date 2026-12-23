@@ -30,11 +30,54 @@ List<VoiceWord> voiceUnderstoodWords(
   _parse(text, grammar, today, trace);
   return [
     for (final (i, token) in trace.tokens.indexed)
-      (word: token.word, understood: token.consumed && !trace.skipped(i)),
+      (
+        word: token.word,
+        understood: (token.consumed || token.noted) && !trace.skipped(i),
+      ),
   ];
 }
 
 typedef VoiceWord = ({String word, bool understood});
+
+/// Örnek cümle yazıldığı gibi, sözcük sözcük; asistanın dinlediği
+/// sözcükler işaretli (rehberde koyu yazılır). Ayrıştırmada tek başına
+/// karşılığı olmayan parça (birleşik sayının parçası) düz kalır.
+List<VoiceWord> voiceExampleWords(
+  String text,
+  VoiceGrammar grammar, {
+  required DateTime today,
+}) {
+  final parsed = voiceUnderstoodWords(text, grammar, today: today);
+  var next = 0;
+  return [
+    for (final piece in text.trim().split(RegExp(r'\s+')))
+      if (piece.isNotEmpty)
+        (
+          word: piece,
+          understood: () {
+            final own = [for (final t in grammar.tokenize(piece)) t.word];
+            if (own.isEmpty) return false;
+            final at = _runAt(parsed, own, next);
+            if (at < 0) return false;
+            next = at + own.length;
+            return parsed.sublist(at, next).any((w) => w.understood);
+          }(),
+        ),
+  ];
+}
+
+/// [run] sözcüklerinin [words] içinde [from]'dan sonra art arda geçtiği
+/// yer; yoksa -1.
+int _runAt(List<VoiceWord> words, List<String> run, int from) {
+  for (var i = from; i + run.length <= words.length; i++) {
+    var same = true;
+    for (var j = 0; j < run.length && same; j++) {
+      same = words[i + j].word == run[j];
+    }
+    if (same) return i;
+  }
+  return -1;
+}
 
 /// Ayrıştırmanın kullandığı sözcükler ve baştaki düzeltme sözleri.
 class _Trace {
@@ -155,8 +198,10 @@ VoiceCommand _parse(
 /// hatırlat" besleme ve görev. Cümle "bir de", "ondan sonra" gibi sözlerde
 /// ve virgülde bölünür. Sözle ayrılan parça kendi başına bir komutsa ayrı
 /// komut olur; virgülle ayrılan parça ise ancak öncekinden başka türde ve
-/// kendi başına bir komutsa ayrılır ("ana var, 7 arılı" tek muayene). Ayrı
-/// sayılmayan parça öncekine eklenir. Sırayla, her biri söylendiği metinle.
+/// kendi başına bir komutsa ayrılır ("ana var, 7 arılı" tek muayene).
+/// Önceki parça tek başına anlaşılmadıysa ("kovan 8, varroa saydım")
+/// virgülde ayrılmaz. Ayrı sayılmayan parça öncekine eklenir. Sırayla, her
+/// biri söylendiği metinle.
 List<VoiceUtterance> parseVoiceCommands(
   String text,
   VoiceGrammar grammar, {
@@ -175,7 +220,9 @@ List<VoiceUtterance> parseVoiceCommands(
     final alone = parse(part);
     final separate =
         _standalone(alone, part, grammar) &&
-        (spokenBreak || alone.runtimeType != previous.command.runtimeType);
+        (spokenBreak ||
+            (previous.command is! UnknownVoiceCommand &&
+                alone.runtimeType != previous.command.runtimeType));
     if (separate) {
       result.add(VoiceUtterance(text: part, command: alone));
     } else {
@@ -805,11 +852,16 @@ bool _negated(
   VoiceGrammar grammar,
 ) {
   final clause = tokens[match.start].clause;
-  bool negation(int i, List<String> words) =>
-      i >= 0 &&
-      i < tokens.length &&
-      tokens[i].clause == clause &&
-      words.contains(tokens[i].word);
+  bool negation(int i, List<String> words) {
+    final found =
+        i >= 0 &&
+        i < tokens.length &&
+        tokens[i].clause == clause &&
+        words.contains(tokens[i].word);
+    if (found) tokens[i].noted = true;
+    return found;
+  }
+
   for (var i = 1; i <= grammar.negationBefore; i++) {
     if (negation(match.start - i, grammar.negationsBefore)) return true;
   }

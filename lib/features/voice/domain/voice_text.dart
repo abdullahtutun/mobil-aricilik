@@ -18,6 +18,10 @@ class VoiceToken {
 
   bool consumed = false;
 
+  /// Anlamı komuta girdi ama başka kalıba kapanmadı (olumsuzluk: "ana
+  /// yok"taki "yok"); yalnız ekranda vurgulanır.
+  bool noted = false;
+
   bool get isNumber => number != null;
 
   @override

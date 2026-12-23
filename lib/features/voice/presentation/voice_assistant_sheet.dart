@@ -4,6 +4,7 @@ import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mobil_arici/app/routes.dart';
 import 'package:mobil_arici/core/db/local_settings_provider.dart';
 import 'package:mobil_arici/core/design_system/design_system.dart';
 import 'package:mobil_arici/core/l10n/generated/app_localizations.dart';
@@ -193,6 +194,17 @@ class _VoiceAssistantSheetState extends ConsumerState<VoiceAssistantSheet> {
           null => null,
         };
 
+  /// Rehberi açar; dinleme bırakılır. "Şimdi dene" ile dönülürse baştan
+  /// dinler.
+  Future<void> _openGuide() async {
+    final router = GoRouter.of(context);
+    unawaited(ref.read(_listen.notifier).cancel());
+    final tryNow = await router.push<bool>(
+      AppRoutes.voiceGuide(fromAssistant: true),
+    );
+    if (mounted && tryNow == true) await _start();
+  }
+
   void _open() {
     final location = ref.read(_assistant.notifier).confirm();
     if (location == null) return;
@@ -237,6 +249,7 @@ class _VoiceAssistantSheetState extends ConsumerState<VoiceAssistantSheet> {
         assistant: _assistant,
         listening: listen,
         answer: _answer,
+        onGuide: _openGuide,
       );
       final correct = BigIconButton(
         icon: listening ? Icons.stop_rounded : Icons.mic_rounded,
@@ -278,6 +291,7 @@ class _VoiceAssistantSheetState extends ConsumerState<VoiceAssistantSheet> {
         VoiceFailed(:final failure) => _Listening(
           listening: false,
           onMic: _start,
+          onGuide: _openGuide,
           message: StatusMessage(
             status: AppStatus.warning,
             message: failure.message(l10n),
@@ -287,8 +301,13 @@ class _VoiceAssistantSheetState extends ConsumerState<VoiceAssistantSheet> {
           listening: listening,
           text: text,
           onMic: listening ? ref.read(_listen.notifier).stop : null,
+          onGuide: _openGuide,
         ),
-        VoiceIdle() => _Listening(listening: false, onMic: _start),
+        VoiceIdle() => _Listening(
+          listening: false,
+          onMic: _start,
+          onGuide: _openGuide,
+        ),
       };
       action = listening
           ? BigButton(
@@ -325,6 +344,11 @@ class _VoiceAssistantSheetState extends ConsumerState<VoiceAssistantSheet> {
                     ),
                   ),
                 ),
+                IconButton(
+                  tooltip: l10n.voiceGuideOpen,
+                  icon: const Icon(Icons.help_outline_rounded),
+                  onPressed: () => unawaited(_openGuide()),
+                ),
                 if (result != null)
                   IconButton(
                     tooltip: l10n.voiceStartOver,
@@ -358,6 +382,7 @@ class _Listening extends StatelessWidget {
   const new({
     required this.listening,
     required this.onMic,
+    required this.onGuide,
     this.text = '',
     this.message,
   });
@@ -365,6 +390,7 @@ class _Listening extends StatelessWidget {
   final bool listening;
   final String text;
   final VoidCallback? onMic;
+  final VoidCallback onGuide;
   final Widget? message;
 
   @override
@@ -415,7 +441,7 @@ class _Listening extends StatelessWidget {
         if (message != null) ...[SizedBox(height: spacing.lg), message],
         SizedBox(height: spacing.xl),
         const _Tips(),
-        const _Examples(),
+        _Examples(onGuide: onGuide),
         SizedBox(height: spacing.lg),
       ],
     );
@@ -468,9 +494,11 @@ class _Tips extends ConsumerWidget {
   }
 }
 
-/// "Şöyle söyleyebilirsin" ve dört örnek.
+/// "Şöyle söyleyebilirsin", altı örnek ve rehbere geçiş.
 class _Examples extends StatelessWidget {
-  const new();
+  const new({required this.onGuide});
+
+  final VoidCallback onGuide;
 
   @override
   Widget build(BuildContext context) {
@@ -497,6 +525,14 @@ class _Examples extends StatelessWidget {
               padding: EdgeInsetsDirectional.only(top: spacing.xs),
               child: Text(example, style: style),
             ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton.icon(
+              onPressed: onGuide,
+              icon: const Icon(Icons.menu_book_outlined),
+              label: Text(l10n.voiceGuideMore),
+            ),
+          ),
         ],
       ),
     );
@@ -510,8 +546,11 @@ class _Result extends ConsumerWidget {
     this.result, {
     required this.assistant,
     required this.listening,
+    required this.onGuide,
     this.answer,
   });
+
+  final VoidCallback onGuide;
 
   /// Sorunun cevabı; soru değilse ya da henüz bulunmadıysa null.
   final String? answer;
@@ -567,7 +606,7 @@ class _Result extends ConsumerWidget {
             message: l10n.voiceUnknownMessage,
           ),
           gap,
-          const _Examples(),
+          _Examples(onGuide: onGuide),
         ] else ...[
           _CommandHeader(
             command: command,

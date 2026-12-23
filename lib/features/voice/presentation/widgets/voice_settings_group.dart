@@ -9,8 +9,8 @@ import 'package:mobil_arici/core/design_system/design_system.dart';
 import 'package:mobil_arici/core/l10n/generated/app_localizations.dart';
 import 'package:mobil_arici/features/voice/presentation/voice_session_providers.dart';
 
-/// Ayarlar'daki "Sesli asistan" grubu: kulaklık ya da ses tuşuyla açma
-/// ve anlaşılamayan cümleler.
+/// Ayarlar'daki "Sesli asistan" grubu: kulaklık ya da ses tuşuyla açma,
+/// nasıl söyleneceği ve anlaşılamayan cümleler.
 class VoiceSettingsGroup extends ConsumerWidget {
   const new({super.key});
 
@@ -32,6 +32,10 @@ class VoiceSettingsGroup extends ConsumerWidget {
           contentPadding: EdgeInsets.symmetric(horizontal: context.spacing.lg),
           title: Text(l10n.voiceHotkey, style: context.typography.body),
           subtitle: Text(l10n.voiceHotkeyHint, style: secondary),
+        ),
+        ListRow(
+          title: l10n.voiceGuideTitle,
+          onTap: () => unawaited(context.push(AppRoutes.voiceGuide())),
         ),
         ListRow(
           title: l10n.voiceMissesTitle,

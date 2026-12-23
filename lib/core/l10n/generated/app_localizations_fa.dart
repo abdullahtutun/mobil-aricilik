@@ -8411,4 +8411,123 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get voiceTipsDismiss => 'فهمیدم';
+
+  @override
+  String get voiceGuideTitle => 'چطور با دستیار صحبت کنیم';
+
+  @override
+  String get voiceGuideOpen => 'چه می‌توانم بگویم؟';
+
+  @override
+  String get voiceGuideMore => 'همه مثال‌ها';
+
+  @override
+  String get voiceGuideIntro =>
+      'دستیار کلمه‌های مشخصی را از جمله‌ات برمی‌دارد؛ در مثال‌ها آن‌ها پررنگ‌اند. کلمه‌های بینشان را هر طور که عادت داری بگو. برای شنیدن مثال، بلندگو را بزن.';
+
+  @override
+  String get voiceGuideHear => 'گوش بده';
+
+  @override
+  String get voiceGuideTry => 'حالا امتحان کن';
+
+  @override
+  String get voiceGuideBasicsTitle => 'اول این‌ها';
+
+  @override
+  String get voiceGuideBasicShort =>
+      'نزدیک میکروفون، با صدای معمولی و جمله‌های کوتاه صحبت کن؛ وقتی ساکت شوی خودش می‌ایستد.';
+
+  @override
+  String get voiceGuideBasicSave =>
+      'دستیار هیچ چیزی را خودش ذخیره نمی‌کند: فرم را پر می‌کند و باز می‌کند، تو نگاه می‌کنی و ذخیره می‌کنی.';
+
+  @override
+  String get voiceGuideInspectHow =>
+      'اول شماره کندو را بگو، بعد آنچه دیدی. هر چه را نگفتی در فرم ببین.';
+
+  @override
+  String get voiceGuideInspectWords =>
+      'می‌فهمد: ملکه (دیدم، نیست)، تخم، تعداد قاب‌های زنبور، نوزاد و عسل، آرام یا عصبی، نشانه بچه‌دهی، سلول ملکه، بیماری؛ و کارهایی که کردی، مثل طبقه اضافه کردم، شبکه ملکه گذاشتم، دریچه را تنگ کردم.';
+
+  @override
+  String get voiceGuideInspectNone => '«کندوی ۷، ملکه نیست، تخم نیست، عصبی»';
+
+  @override
+  String get voiceGuideInspectCells =>
+      '«کندوی ۳، سلول بچه‌دهی دارد، طبقه اضافه کردم»';
+
+  @override
+  String get voiceGuideFeedHow =>
+      'کندو، نوع غذا و مقدار برای هر کندو را بگو. اگر به کل زنبورستان دادی، بگو «همه کندوها».';
+
+  @override
+  String get voiceGuideFeedAll => '«به همه کندوها نیم کیلو کیک بده»';
+
+  @override
+  String get voiceGuideRecordsTitle => 'درمان، واروآ، ملکه، برداشت';
+
+  @override
+  String get voiceGuideRecordsHow =>
+      'کندو و کاری را که کردی بگو؛ جزئیاتی مثل نام دارو یا تعداد کنه را در فرم انتخاب می‌کنی.';
+
+  @override
+  String get voiceGuideVarroa => '«کندوی ۸، کنه شمردم»';
+
+  @override
+  String get voiceGuideQueen => '«کندوی ۴، ملکه جدید گذاشتم»';
+
+  @override
+  String get voiceGuideHarvest => '«عسل گرفتم»';
+
+  @override
+  String get voiceGuideAddHiveHow => 'بگو «کندوی جدید» و بعد شماره‌اش را.';
+
+  @override
+  String get voiceGuideTaskHow =>
+      'بگو کی و چه کاری باید انجام شود و بگو «یادم بینداز». روزهایی مثل امروز، فردا، جمعه، ۳ روز بعد، هفته بعد را می‌فهمد.';
+
+  @override
+  String get voiceGuideTaskDay => '«جمعه یادم بینداز کندوها را بازدید کنم»';
+
+  @override
+  String get voiceGuideQuestionTitle => 'سؤال بپرس';
+
+  @override
+  String get voiceGuideQuestionHow =>
+      'بدون باز کردن دفترت بپرس؛ جواب روی صفحه می‌آید و بلند خوانده می‌شود.';
+
+  @override
+  String get voiceGuideToday => '«امروز چه کاری دارم؟»';
+
+  @override
+  String get voiceGuideCorrectTitle => 'اگر اشتباه فهمید';
+
+  @override
+  String get voiceGuideCorrectHow =>
+      '«اصلاح» را بزن و فقط چیزی را که اشتباه بود دوباره بگو؛ برای پاک کردن یک مورد بگو «پاک کن».';
+
+  @override
+  String get voiceGuideCorrectFrames => '«نه، ۸ قاب زنبور»';
+
+  @override
+  String get voiceGuideCorrectClear => '«ملکه را پاک کن»';
+
+  @override
+  String get voiceGuideCorrectHive => '«نه، کندوی ۹»';
+
+  @override
+  String get voiceGuideManyTitle => 'چند کار با هم';
+
+  @override
+  String get voiceGuideManyHow =>
+      'همه را یک‌جا بگو و با «بعد هم» جدا کن؛ دستیار یکی‌یکی باز می‌کند.';
+
+  @override
+  String get voiceGuideMany =>
+      '«به کندوی ۵ یک لیتر شربت بده، بعد هم کندوی جدید ۱۵»';
+
+  @override
+  String get voiceGuideHandsFreeHow =>
+      '«بدون دست» را در فرم بازدید روشن کن: در هر کندو خودش گوش می‌دهد. «بعدی» ذخیره می‌کند و به کندوی بعد می‌رود، «توقف» خاموشش می‌کند.';
 }

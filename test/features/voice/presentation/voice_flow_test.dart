@@ -28,6 +28,7 @@ import 'package:mobil_arici/features/inspections/presentation/inspection_sheet.d
 import 'package:mobil_arici/features/inspections/presentation/tour_providers.dart';
 import 'package:mobil_arici/features/tasks/presentation/task_form_screen.dart';
 import 'package:mobil_arici/features/voice/presentation/voice_assistant_sheet.dart';
+import 'package:mobil_arici/features/voice/presentation/voice_guide_screen.dart';
 import 'package:mobil_arici/features/voice/presentation/voice_session_providers.dart';
 
 import '../../../helpers/fake_auth_service.dart';
@@ -649,6 +650,84 @@ void main() {
       await tap(tester, find.byTooltip('Sesli asistan'));
       await say(tester, '101 numarada ana gördüm');
       expect(find.text('Koyu yazılan sözcükleri anladım'), findsOneWidget);
+    });
+  });
+
+  group('Rehber', () {
+    testWidgets('asistandan açılır, örneği okur, "Şimdi dene" dinler', (
+      tester,
+    ) async {
+      await open(tester, AppRoutes.today, language: AppLanguage.turkish);
+      await tap(tester, find.byTooltip('Sesli asistan'));
+      expect(speech.recognizer.listening, isTrue);
+
+      await tap(tester, find.byTooltip('Ne söyleyebilirim?'));
+      expect(find.byType(VoiceGuideScreen), findsOneWidget);
+      expect(speech.recognizer.listening, isFalse);
+      expect(find.text('Asistana nasıl söylenir'), findsOneWidget);
+
+      await tap(tester, find.byTooltip('Sesli dinle').first);
+      expect(
+        speech.synthesizer.spoken.last,
+        '12 numaralı kovan, ana var, 7 arılı çerçeve, sakin',
+      );
+
+      await tap(tester, find.widgetWithText(BigButton, 'Şimdi dene'));
+      expect(find.byType(VoiceGuideScreen), findsNothing);
+      expect(find.byType(VoiceAssistantSheet), findsOneWidget);
+      expect(speech.recognizer.listening, isTrue);
+    });
+
+    testWidgets('anlaşılmayınca örnek kartından açılır', (tester) async {
+      await open(tester, AppRoutes.today, language: AppLanguage.turkish);
+      await tap(tester, find.byTooltip('Sesli asistan'));
+      await say(tester, 'bugün hava güzel');
+      expect(find.text('Anlayamadım'), findsOneWidget);
+      await tap(tester, find.text('Bütün örnekler'));
+      expect(find.byType(VoiceGuideScreen), findsOneWidget);
+    });
+
+    testWidgets('Ayarlar\'dan açılır; "Şimdi dene" asistanı açar', (
+      tester,
+    ) async {
+      await open(tester, AppRoutes.settings, language: AppLanguage.turkish);
+      final row = find.text('Asistana nasıl söylenir');
+      await tester.scrollUntilVisible(
+        row,
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tap(tester, row);
+      expect(find.byType(VoiceGuideScreen), findsOneWidget);
+
+      await tap(tester, find.widgetWithText(BigButton, 'Şimdi dene'));
+      expect(find.byType(VoiceGuideScreen), findsNothing);
+      expect(find.byType(VoiceAssistantSheet), findsOneWidget);
+    });
+
+    testWidgets('Farsça, 360dp, 1.5x yazı ve eldivenle taşmaz', (tester) async {
+      tester.view
+        ..physicalSize = const Size(360, 640)
+        ..devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final container = await open(
+        tester,
+        AppRoutes.voiceGuide(),
+        language: AppLanguage.persian,
+      );
+      container.read(appearanceProvider.notifier).setGloveMode(enabled: true);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      await tester.scrollUntilVisible(
+        find.text('بدون دست'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
     });
   });
 }

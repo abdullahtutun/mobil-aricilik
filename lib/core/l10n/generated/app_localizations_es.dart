@@ -8493,4 +8493,125 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get voiceTipsDismiss => 'Entendido';
+
+  @override
+  String get voiceGuideTitle => 'Cómo hablar con el asistente';
+
+  @override
+  String get voiceGuideOpen => '¿Qué puedo decir?';
+
+  @override
+  String get voiceGuideMore => 'Todos los ejemplos';
+
+  @override
+  String get voiceGuideIntro =>
+      'El asistente se fija en ciertas palabras de tu frase; en los ejemplos están en negrita. Las palabras de en medio puedes decirlas como quieras. Toca el altavoz para oír un ejemplo.';
+
+  @override
+  String get voiceGuideHear => 'Escuchar';
+
+  @override
+  String get voiceGuideTry => 'Probar ahora';
+
+  @override
+  String get voiceGuideBasicsTitle => 'Lo primero';
+
+  @override
+  String get voiceGuideBasicShort =>
+      'Habla cerca del micrófono, con voz normal y frases cortas; se detiene solo cuando te callas.';
+
+  @override
+  String get voiceGuideBasicSave =>
+      'El asistente nunca guarda nada por su cuenta: rellena el formulario y lo abre, tú lo revisas y guardas.';
+
+  @override
+  String get voiceGuideInspectHow =>
+      'Di primero el número de la colmena y luego lo que viste. Lo que no digas lo revisas en el formulario.';
+
+  @override
+  String get voiceGuideInspectWords =>
+      'Entiende: reina (vista, no vista), huevos, número de cuadros con abejas, cría y miel, tranquila o agresiva, señales de enjambrazón, celdas reales, enfermedad; y lo que hiciste, como puse un alza, excluidor, reduje la piquera.';
+
+  @override
+  String get voiceGuideInspectNone =>
+      '«Colmena 7, no vi la reina, sin huevos, agresiva»';
+
+  @override
+  String get voiceGuideInspectCells =>
+      '«Colmena 3, celdas de enjambre, puse un alza»';
+
+  @override
+  String get voiceGuideFeedHow =>
+      'Di la colmena, el alimento y la cantidad por colmena. Si alimentaste todo el colmenar, di «todas las colmenas».';
+
+  @override
+  String get voiceGuideFeedAll => '«Medio kilo de torta a todas las colmenas»';
+
+  @override
+  String get voiceGuideRecordsTitle => 'Tratamiento, varroa, reina, cosecha';
+
+  @override
+  String get voiceGuideRecordsHow =>
+      'Di la colmena y lo que hiciste; los detalles como el producto o el conteo los eliges en el formulario.';
+
+  @override
+  String get voiceGuideVarroa => '«Conté varroa en la colmena 8»';
+
+  @override
+  String get voiceGuideQueen => '«Reina nueva en la colmena 4»';
+
+  @override
+  String get voiceGuideHarvest => '«Cosechamos la miel»';
+
+  @override
+  String get voiceGuideAddHiveHow => 'Di «colmena nueva» y luego su número.';
+
+  @override
+  String get voiceGuideTaskHow =>
+      'Di cuándo y qué hay que hacer, y di «recuérdame». Entiende días como hoy, mañana, viernes, en 3 días, la semana que viene.';
+
+  @override
+  String get voiceGuideTaskDay =>
+      '«Recuérdame el viernes revisar las colmenas»';
+
+  @override
+  String get voiceGuideQuestionTitle => 'Hacer una pregunta';
+
+  @override
+  String get voiceGuideQuestionHow =>
+      'Pregunta sin abrir tus registros; la respuesta aparece en pantalla y se lee en voz alta.';
+
+  @override
+  String get voiceGuideToday => '«¿Qué tengo hoy?»';
+
+  @override
+  String get voiceGuideCorrectTitle => 'Si se equivoca';
+
+  @override
+  String get voiceGuideCorrectHow =>
+      'Toca «Corregir» y di solo lo que estaba mal; para borrar un campo, di «borra».';
+
+  @override
+  String get voiceGuideCorrectFrames => '«No, 8 cuadros de abejas»';
+
+  @override
+  String get voiceGuideCorrectClear => '«Borra la reina»';
+
+  @override
+  String get voiceGuideCorrectHive => '«No, colmena 9»';
+
+  @override
+  String get voiceGuideManyTitle => 'Varias tareas';
+
+  @override
+  String get voiceGuideManyHow =>
+      'Dilas de una vez, separadas con «y luego»; el asistente las abre una tras otra.';
+
+  @override
+  String get voiceGuideMany =>
+      '«Alimentar la colmena 5 con un litro de jarabe y luego colmena nueva 15»';
+
+  @override
+  String get voiceGuideHandsFreeHow =>
+      'Activa «Manos libres» en el formulario de revisión: escucha solo en cada colmena. Di «siguiente» para guardar y pasar a la próxima colmena, «para» para apagarlo.';
 }

@@ -13438,6 +13438,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Got it'**
   String get voiceTipsDismiss;
+
+  /// No description provided for @voiceGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to talk to the assistant'**
+  String get voiceGuideTitle;
+
+  /// No description provided for @voiceGuideOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'What can I say?'**
+  String get voiceGuideOpen;
+
+  /// No description provided for @voiceGuideMore.
+  ///
+  /// In en, this message translates to:
+  /// **'All examples'**
+  String get voiceGuideMore;
+
+  /// No description provided for @voiceGuideIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant picks out certain words in what you say; they are in bold in the examples. Say the words in between however you like. Tap the speaker to hear an example.'**
+  String get voiceGuideIntro;
+
+  /// No description provided for @voiceGuideHear.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get voiceGuideHear;
+
+  /// No description provided for @voiceGuideTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it now'**
+  String get voiceGuideTry;
+
+  /// No description provided for @voiceGuideBasicsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First things first'**
+  String get voiceGuideBasicsTitle;
+
+  /// No description provided for @voiceGuideBasicShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak close to the mic, at a normal volume, in short sentences; it stops by itself when you pause.'**
+  String get voiceGuideBasicShort;
+
+  /// No description provided for @voiceGuideBasicSave.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant never saves anything on its own: it fills in the form and opens it, you check it and save.'**
+  String get voiceGuideBasicSave;
+
+  /// No description provided for @voiceGuideInspectHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Say the hive number first, then what you saw. Check anything you didn’t mention in the form.'**
+  String get voiceGuideInspectHow;
+
+  /// No description provided for @voiceGuideInspectWords.
+  ///
+  /// In en, this message translates to:
+  /// **'It understands: queen (seen, not seen), eggs, number of frames with bees, brood and honey, calm or aggressive, swarm signs, queen cells, disease; and what you did, like added a super, fitted an excluder, reduced the entrance.'**
+  String get voiceGuideInspectWords;
+
+  /// No description provided for @voiceGuideInspectNone.
+  ///
+  /// In en, this message translates to:
+  /// **'“Hive 7, no queen, no eggs, aggressive”'**
+  String get voiceGuideInspectNone;
+
+  /// No description provided for @voiceGuideInspectCells.
+  ///
+  /// In en, this message translates to:
+  /// **'“Hive 3, swarm cells, added a super”'**
+  String get voiceGuideInspectCells;
+
+  /// No description provided for @voiceGuideFeedHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Say the hive, the feed and the amount per hive. If you fed the whole apiary, say “all hives”.'**
+  String get voiceGuideFeedHow;
+
+  /// No description provided for @voiceGuideFeedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'“Half a kilo of cake for all hives”'**
+  String get voiceGuideFeedAll;
+
+  /// No description provided for @voiceGuideRecordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Treatment, mites, queen, harvest'**
+  String get voiceGuideRecordsTitle;
+
+  /// No description provided for @voiceGuideRecordsHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Say the hive and what you did; pick details like the product or the mite count in the form.'**
+  String get voiceGuideRecordsHow;
+
+  /// No description provided for @voiceGuideVarroa.
+  ///
+  /// In en, this message translates to:
+  /// **'“Mite count on hive 8”'**
+  String get voiceGuideVarroa;
+
+  /// No description provided for @voiceGuideQueen.
+  ///
+  /// In en, this message translates to:
+  /// **'“New queen in hive 4”'**
+  String get voiceGuideQueen;
+
+  /// No description provided for @voiceGuideHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'“Harvested the honey”'**
+  String get voiceGuideHarvest;
+
+  /// No description provided for @voiceGuideAddHiveHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Say “new hive”, then its number.'**
+  String get voiceGuideAddHiveHow;
+
+  /// No description provided for @voiceGuideTaskHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Say when and what needs doing, and say “remind me”. It understands days like today, tomorrow, Friday, in 3 days, next week.'**
+  String get voiceGuideTaskHow;
+
+  /// No description provided for @voiceGuideTaskDay.
+  ///
+  /// In en, this message translates to:
+  /// **'“Remind me on Friday to check the hives”'**
+  String get voiceGuideTaskDay;
+
+  /// No description provided for @voiceGuideQuestionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question'**
+  String get voiceGuideQuestionTitle;
+
+  /// No description provided for @voiceGuideQuestionHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask without opening your records; the answer is shown and read aloud.'**
+  String get voiceGuideQuestionHow;
+
+  /// No description provided for @voiceGuideToday.
+  ///
+  /// In en, this message translates to:
+  /// **'“What do I have today?”'**
+  String get voiceGuideToday;
+
+  /// No description provided for @voiceGuideCorrectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If it gets it wrong'**
+  String get voiceGuideCorrectTitle;
+
+  /// No description provided for @voiceGuideCorrectHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap “Correct” and say only what was wrong; to clear a field, say “clear”.'**
+  String get voiceGuideCorrectHow;
+
+  /// No description provided for @voiceGuideCorrectFrames.
+  ///
+  /// In en, this message translates to:
+  /// **'“No, 8 frames of bees”'**
+  String get voiceGuideCorrectFrames;
+
+  /// No description provided for @voiceGuideCorrectClear.
+  ///
+  /// In en, this message translates to:
+  /// **'“Clear the queen”'**
+  String get voiceGuideCorrectClear;
+
+  /// No description provided for @voiceGuideCorrectHive.
+  ///
+  /// In en, this message translates to:
+  /// **'“No, hive 9”'**
+  String get voiceGuideCorrectHive;
+
+  /// No description provided for @voiceGuideManyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Several jobs at once'**
+  String get voiceGuideManyTitle;
+
+  /// No description provided for @voiceGuideManyHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Say them in one go, separated by “and then”; the assistant opens them one by one.'**
+  String get voiceGuideManyHow;
+
+  /// No description provided for @voiceGuideMany.
+  ///
+  /// In en, this message translates to:
+  /// **'“Feed hive 5 one liter of syrup and then new hive 15”'**
+  String get voiceGuideMany;
+
+  /// No description provided for @voiceGuideHandsFreeHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on “Hands-free” in the inspection form: it listens on every hive by itself. Say “next” to save and move to the next hive, “stop” to turn it off.'**
+  String get voiceGuideHandsFreeHow;
 }
 
 class _AppLocalizationsDelegate

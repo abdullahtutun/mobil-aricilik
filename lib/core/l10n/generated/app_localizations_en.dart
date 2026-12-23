@@ -8438,4 +8438,122 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voiceTipsDismiss => 'Got it';
+
+  @override
+  String get voiceGuideTitle => 'How to talk to the assistant';
+
+  @override
+  String get voiceGuideOpen => 'What can I say?';
+
+  @override
+  String get voiceGuideMore => 'All examples';
+
+  @override
+  String get voiceGuideIntro =>
+      'The assistant picks out certain words in what you say; they are in bold in the examples. Say the words in between however you like. Tap the speaker to hear an example.';
+
+  @override
+  String get voiceGuideHear => 'Listen';
+
+  @override
+  String get voiceGuideTry => 'Try it now';
+
+  @override
+  String get voiceGuideBasicsTitle => 'First things first';
+
+  @override
+  String get voiceGuideBasicShort =>
+      'Speak close to the mic, at a normal volume, in short sentences; it stops by itself when you pause.';
+
+  @override
+  String get voiceGuideBasicSave =>
+      'The assistant never saves anything on its own: it fills in the form and opens it, you check it and save.';
+
+  @override
+  String get voiceGuideInspectHow =>
+      'Say the hive number first, then what you saw. Check anything you didn’t mention in the form.';
+
+  @override
+  String get voiceGuideInspectWords =>
+      'It understands: queen (seen, not seen), eggs, number of frames with bees, brood and honey, calm or aggressive, swarm signs, queen cells, disease; and what you did, like added a super, fitted an excluder, reduced the entrance.';
+
+  @override
+  String get voiceGuideInspectNone => '“Hive 7, no queen, no eggs, aggressive”';
+
+  @override
+  String get voiceGuideInspectCells => '“Hive 3, swarm cells, added a super”';
+
+  @override
+  String get voiceGuideFeedHow =>
+      'Say the hive, the feed and the amount per hive. If you fed the whole apiary, say “all hives”.';
+
+  @override
+  String get voiceGuideFeedAll => '“Half a kilo of cake for all hives”';
+
+  @override
+  String get voiceGuideRecordsTitle => 'Treatment, mites, queen, harvest';
+
+  @override
+  String get voiceGuideRecordsHow =>
+      'Say the hive and what you did; pick details like the product or the mite count in the form.';
+
+  @override
+  String get voiceGuideVarroa => '“Mite count on hive 8”';
+
+  @override
+  String get voiceGuideQueen => '“New queen in hive 4”';
+
+  @override
+  String get voiceGuideHarvest => '“Harvested the honey”';
+
+  @override
+  String get voiceGuideAddHiveHow => 'Say “new hive”, then its number.';
+
+  @override
+  String get voiceGuideTaskHow =>
+      'Say when and what needs doing, and say “remind me”. It understands days like today, tomorrow, Friday, in 3 days, next week.';
+
+  @override
+  String get voiceGuideTaskDay => '“Remind me on Friday to check the hives”';
+
+  @override
+  String get voiceGuideQuestionTitle => 'Ask a question';
+
+  @override
+  String get voiceGuideQuestionHow =>
+      'Ask without opening your records; the answer is shown and read aloud.';
+
+  @override
+  String get voiceGuideToday => '“What do I have today?”';
+
+  @override
+  String get voiceGuideCorrectTitle => 'If it gets it wrong';
+
+  @override
+  String get voiceGuideCorrectHow =>
+      'Tap “Correct” and say only what was wrong; to clear a field, say “clear”.';
+
+  @override
+  String get voiceGuideCorrectFrames => '“No, 8 frames of bees”';
+
+  @override
+  String get voiceGuideCorrectClear => '“Clear the queen”';
+
+  @override
+  String get voiceGuideCorrectHive => '“No, hive 9”';
+
+  @override
+  String get voiceGuideManyTitle => 'Several jobs at once';
+
+  @override
+  String get voiceGuideManyHow =>
+      'Say them in one go, separated by “and then”; the assistant opens them one by one.';
+
+  @override
+  String get voiceGuideMany =>
+      '“Feed hive 5 one liter of syrup and then new hive 15”';
+
+  @override
+  String get voiceGuideHandsFreeHow =>
+      'Turn on “Hands-free” in the inspection form: it listens on every hive by itself. Say “next” to save and move to the next hive, “stop” to turn it off.';
 }

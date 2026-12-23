@@ -8190,4 +8190,125 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get voiceTipsDismiss => 'Anladım';
+
+  @override
+  String get voiceGuideTitle => 'Asistana nasıl söylenir';
+
+  @override
+  String get voiceGuideOpen => 'Ne söyleyebilirim?';
+
+  @override
+  String get voiceGuideMore => 'Bütün örnekler';
+
+  @override
+  String get voiceGuideIntro =>
+      'Asistan cümlendeki belli sözcükleri yakalar; örneklerde koyu yazılanlar onlar. Aradaki sözcükleri kendi bildiğin gibi söyleyebilirsin. Hoparlöre dokunursan örneği sesli okur.';
+
+  @override
+  String get voiceGuideHear => 'Sesli dinle';
+
+  @override
+  String get voiceGuideTry => 'Şimdi dene';
+
+  @override
+  String get voiceGuideBasicsTitle => 'Önce bunlar';
+
+  @override
+  String get voiceGuideBasicShort =>
+      'Mikrofona yakın, normal sesle ve kısa cümlelerle konuş; susunca kendiliğinden durur.';
+
+  @override
+  String get voiceGuideBasicSave =>
+      'Asistan hiçbir şeyi kendi kaydetmez: formu doldurup açar, sen bakıp kaydedersin.';
+
+  @override
+  String get voiceGuideInspectHow =>
+      'Önce kovanın numarasını, sonra gördüklerini söyle. Söylemediğin alanlara formda bakarsın.';
+
+  @override
+  String get voiceGuideInspectWords =>
+      'Anladıkları: ana arı (var, yok), yumurta, arılı, yavrulu ve ballı çerçeve sayısı, sakin ya da sinirli, oğul belirtisi, ana memesi, hastalık; bal katı ekledim, ana ızgarası taktım, giriş daralttım gibi yaptıkların.';
+
+  @override
+  String get voiceGuideInspectNone =>
+      '“7 numara, ana yok, yumurta yok, sinirli”';
+
+  @override
+  String get voiceGuideInspectCells =>
+      '“Kovan 3, oğul memesi var, bal katı ekledim”';
+
+  @override
+  String get voiceGuideFeedHow =>
+      'Kovanı, yemi ve kovan başına miktarı söyle. Bütün arılığa verdiysen “bütün kovanlara” de.';
+
+  @override
+  String get voiceGuideFeedAll => '“Bütün kovanlara yarım kilo kek”';
+
+  @override
+  String get voiceGuideRecordsTitle => 'İlaç, varroa, ana arı, hasat';
+
+  @override
+  String get voiceGuideRecordsHow =>
+      'Kovanı ve yaptığın işi söyle; ilacın adı, sayılan akar gibi ayrıntıları formda seçersin.';
+
+  @override
+  String get voiceGuideVarroa => '“8 numarada varroa saydım”';
+
+  @override
+  String get voiceGuideQueen => '“4 numaraya yeni ana verdim”';
+
+  @override
+  String get voiceGuideHarvest => '“Bugün hasat yaptım”';
+
+  @override
+  String get voiceGuideAddHiveHow =>
+      '“Yeni kovan” de, ardından numarasını söyle.';
+
+  @override
+  String get voiceGuideTaskHow =>
+      'Ne zaman ne yapılacağını söyle ve “hatırlat” de. Bugün, yarın, cuma, 3 gün sonra, haftaya gibi günleri anlar.';
+
+  @override
+  String get voiceGuideTaskDay => '“Cuma günü kovanlara bakmayı hatırlat”';
+
+  @override
+  String get voiceGuideQuestionTitle => 'Soru sor';
+
+  @override
+  String get voiceGuideQuestionHow =>
+      'Deftere bakmadan sor; cevabı ekrana yazar ve sesli okur.';
+
+  @override
+  String get voiceGuideToday => '“Bugün ne işim var?”';
+
+  @override
+  String get voiceGuideCorrectTitle => 'Yanlış anlarsa';
+
+  @override
+  String get voiceGuideCorrectHow =>
+      '“Düzelt”e bas ve yalnız yanlış olanı yeniden söyle; bir alanı kaldırmak için “sil” de.';
+
+  @override
+  String get voiceGuideCorrectFrames => '“Hayır, 8 arılı çerçeve”';
+
+  @override
+  String get voiceGuideCorrectClear => '“Anayı sil”';
+
+  @override
+  String get voiceGuideCorrectHive => '“Hayır, kovan 9”';
+
+  @override
+  String get voiceGuideManyTitle => 'Birden çok iş';
+
+  @override
+  String get voiceGuideManyHow =>
+      'İşleri “bir de” ile ayırıp tek seferde söyle; asistan sırayla açar.';
+
+  @override
+  String get voiceGuideMany =>
+      '“5 numaraya 1 litre şurup, bir de yeni kovan 15”';
+
+  @override
+  String get voiceGuideHandsFreeHow =>
+      'Muayene formundaki “Eller serbest”i aç: her kovanda kendiliğinden dinler. “Sıradaki” deyince kaydedip sonraki kovana geçer, “dur” deyince kapanır.';
 }

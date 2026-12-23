@@ -182,6 +182,16 @@ abstract final class AppRoutes {
   static const voiceAssistantPath = '/voice';
   static const voiceApiaryParameter = 'apiary';
   static const voiceHiveParameter = 'hive';
+
+  /// "Asistana nasıl söylenir"; [fromAssistant] asistandan açıldı, "Şimdi
+  /// dene" ona döner.
+  static String voiceGuide({bool fromAssistant = false}) => _withQuery(
+    voiceGuidePath,
+    {if (fromAssistant) voiceGuideFromParameter: voiceGuideFromAssistant},
+  );
+  static const voiceGuidePath = '/voice-guide';
+  static const voiceGuideFromParameter = 'from';
+  static const voiceGuideFromAssistant = 'assistant';
   static String taskEdit(String id) => '/tasks/$id/edit';
 
   /// Bugün'deki "Dikkat isteyenler"in bir grubu; Bugün sekmesinin içinde.

@@ -113,6 +113,7 @@ import 'package:mobil_arici/features/today/domain/today_rules.dart';
 import 'package:mobil_arici/features/today/presentation/attention_screen.dart';
 import 'package:mobil_arici/features/today/presentation/today_screen.dart';
 import 'package:mobil_arici/features/voice/presentation/voice_assistant_sheet.dart';
+import 'package:mobil_arici/features/voice/presentation/voice_guide_screen.dart';
 import 'package:mobil_arici/features/voice/presentation/voice_misses_screen.dart';
 import 'package:mobil_arici/features/weather/presentation/apiary_weather_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -973,6 +974,15 @@ GoRouter router(Ref ref) {
             apiaryId: state.uri.queryParameters[AppRoutes.voiceApiaryParameter],
             hiveId: state.uri.queryParameters[AppRoutes.voiceHiveParameter],
           ),
+        ),
+      ),
+      // Asistanın da üstünde açılır; geri tuşu açıldığı yere döner.
+      GoRoute(
+        path: AppRoutes.voiceGuidePath,
+        builder: (context, state) => VoiceGuideScreen(
+          fromAssistant:
+              state.uri.queryParameters[AppRoutes.voiceGuideFromParameter] ==
+              AppRoutes.voiceGuideFromAssistant,
         ),
       ),
       // Kabuğun dışında: geri tuşu ikona dokunulan sekmeye döner.

@@ -8488,4 +8488,125 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get voiceTipsDismiss => 'Entendi';
+
+  @override
+  String get voiceGuideTitle => 'Como falar com o assistente';
+
+  @override
+  String get voiceGuideOpen => 'O que posso dizer?';
+
+  @override
+  String get voiceGuideMore => 'Todos os exemplos';
+
+  @override
+  String get voiceGuideIntro =>
+      'O assistente presta atenção a certas palavras da sua frase; nos exemplos elas estão em negrito. As palavras do meio você pode dizer como quiser. Toque no alto-falante para ouvir um exemplo.';
+
+  @override
+  String get voiceGuideHear => 'Ouvir';
+
+  @override
+  String get voiceGuideTry => 'Experimentar agora';
+
+  @override
+  String get voiceGuideBasicsTitle => 'Primeiro o básico';
+
+  @override
+  String get voiceGuideBasicShort =>
+      'Fale perto do microfone, em volume normal e em frases curtas; ele para sozinho quando você se cala.';
+
+  @override
+  String get voiceGuideBasicSave =>
+      'O assistente nunca salva nada sozinho: ele preenche o formulário e o abre, você confere e salva.';
+
+  @override
+  String get voiceGuideInspectHow =>
+      'Diga primeiro o número da colmeia e depois o que viu. O que você não disser, confira no formulário.';
+
+  @override
+  String get voiceGuideInspectWords =>
+      'Entende: rainha (vista, não vista), ovos, número de quadros com abelhas, cria e mel, calma ou agressiva, sinais de enxameação, realeiras, doença; e o que você fez, como coloquei melgueira, tela excluidora, reduzi o alvado.';
+
+  @override
+  String get voiceGuideInspectNone =>
+      '“Colmeia 7, não vi a rainha, sem ovos, agressiva”';
+
+  @override
+  String get voiceGuideInspectCells =>
+      '“Colmeia 3, realeiras de enxame, coloquei melgueira”';
+
+  @override
+  String get voiceGuideFeedHow =>
+      'Diga a colmeia, o alimento e a quantidade por colmeia. Se alimentou o apiário inteiro, diga “todas as colmeias”.';
+
+  @override
+  String get voiceGuideFeedAll =>
+      '“Meio quilo de pasta para todas as colmeias”';
+
+  @override
+  String get voiceGuideRecordsTitle => 'Tratamento, varroa, rainha, colheita';
+
+  @override
+  String get voiceGuideRecordsHow =>
+      'Diga a colmeia e o que fez; detalhes como o produto ou a contagem você escolhe no formulário.';
+
+  @override
+  String get voiceGuideVarroa => '“Contei varroa na colmeia 8”';
+
+  @override
+  String get voiceGuideQueen => '“Rainha nova na colmeia 4”';
+
+  @override
+  String get voiceGuideHarvest => '“Colhi o mel”';
+
+  @override
+  String get voiceGuideAddHiveHow => 'Diga “nova colmeia” e depois o número.';
+
+  @override
+  String get voiceGuideTaskHow =>
+      'Diga quando e o que fazer, e diga “lembre-me”. Entende dias como hoje, amanhã, sexta, daqui a 3 dias, semana que vem.';
+
+  @override
+  String get voiceGuideTaskDay => '“Lembre-me na sexta de revisar as colmeias”';
+
+  @override
+  String get voiceGuideQuestionTitle => 'Fazer uma pergunta';
+
+  @override
+  String get voiceGuideQuestionHow =>
+      'Pergunte sem abrir seus registros; a resposta aparece na tela e é lida em voz alta.';
+
+  @override
+  String get voiceGuideToday => '“O que tenho hoje?”';
+
+  @override
+  String get voiceGuideCorrectTitle => 'Se ele errar';
+
+  @override
+  String get voiceGuideCorrectHow =>
+      'Toque em “Corrigir” e diga só o que estava errado; para limpar um campo, diga “apague”.';
+
+  @override
+  String get voiceGuideCorrectFrames => '“Não, 8 quadros de abelhas”';
+
+  @override
+  String get voiceGuideCorrectClear => '“Apague a rainha”';
+
+  @override
+  String get voiceGuideCorrectHive => '“Não, colmeia 9”';
+
+  @override
+  String get voiceGuideManyTitle => 'Várias tarefas';
+
+  @override
+  String get voiceGuideManyHow =>
+      'Diga tudo de uma vez, separando com “e depois”; o assistente abre uma por uma.';
+
+  @override
+  String get voiceGuideMany =>
+      '“Alimentar a colmeia 5 com um litro de xarope e depois nova colmeia 15”';
+
+  @override
+  String get voiceGuideHandsFreeHow =>
+      'Ative “Mãos livres” no formulário de inspeção: ele ouve sozinho em cada colmeia. Diga “próxima” para salvar e passar para a próxima colmeia, “pare” para desligar.';
 }

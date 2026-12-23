@@ -8500,4 +8500,125 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get voiceTipsDismiss => 'Verstanden';
+
+  @override
+  String get voiceGuideTitle => 'So sprichst du mit dem Assistenten';
+
+  @override
+  String get voiceGuideOpen => 'Was kann ich sagen?';
+
+  @override
+  String get voiceGuideMore => 'Alle Beispiele';
+
+  @override
+  String get voiceGuideIntro =>
+      'Der Assistent achtet auf bestimmte Wörter in deinem Satz; in den Beispielen sind sie fett. Die Wörter dazwischen kannst du sagen, wie du willst. Tippe auf den Lautsprecher, um ein Beispiel zu hören.';
+
+  @override
+  String get voiceGuideHear => 'Anhören';
+
+  @override
+  String get voiceGuideTry => 'Jetzt ausprobieren';
+
+  @override
+  String get voiceGuideBasicsTitle => 'Das Wichtigste zuerst';
+
+  @override
+  String get voiceGuideBasicShort =>
+      'Sprich nah am Mikrofon, in normaler Lautstärke und in kurzen Sätzen; wenn du schweigst, hört er von selbst auf.';
+
+  @override
+  String get voiceGuideBasicSave =>
+      'Der Assistent speichert nie selbst: Er füllt das Formular aus und öffnet es, du prüfst und speicherst.';
+
+  @override
+  String get voiceGuideInspectHow =>
+      'Sag zuerst die Nummer der Beute, dann, was du gesehen hast. Was du nicht sagst, prüfst du im Formular.';
+
+  @override
+  String get voiceGuideInspectWords =>
+      'Er versteht: Königin (gesehen, nicht gesehen), Stifte, Zahl der Waben mit Bienen, Brut und Honig, ruhig oder aggressiv, Schwarmstimmung, Weiselzellen, Krankheit; und was du gemacht hast, etwa Honigraum aufgesetzt, Absperrgitter, Flugloch verkleinert.';
+
+  @override
+  String get voiceGuideInspectNone =>
+      '„Beute 7, keine Königin, keine Stifte, aggressiv“';
+
+  @override
+  String get voiceGuideInspectCells =>
+      '„Beute 3, Schwarmzellen, Honigraum aufgesetzt“';
+
+  @override
+  String get voiceGuideFeedHow =>
+      'Sag die Beute, das Futter und die Menge pro Volk. Hast du den ganzen Stand gefüttert, sag „alle Völker“.';
+
+  @override
+  String get voiceGuideFeedAll => '„Alle Völker mit 1 Kilo Futterteig füttern“';
+
+  @override
+  String get voiceGuideRecordsTitle => 'Behandlung, Varroa, Königin, Ernte';
+
+  @override
+  String get voiceGuideRecordsHow =>
+      'Sag die Beute und was du gemacht hast; Einzelheiten wie Mittel oder Milbenzahl wählst du im Formular.';
+
+  @override
+  String get voiceGuideVarroa => '„Beute 8 Varroa gezählt“';
+
+  @override
+  String get voiceGuideQueen => '„Beute 4 neue Königin zugesetzt“';
+
+  @override
+  String get voiceGuideHarvest => '„Honig geschleudert“';
+
+  @override
+  String get voiceGuideAddHiveHow => 'Sag „neue Beute“ und dann die Nummer.';
+
+  @override
+  String get voiceGuideTaskHow =>
+      'Sag, wann was zu tun ist, und sag „erinnere mich“. Er versteht Tage wie heute, morgen, Freitag, in 3 Tagen, nächste Woche.';
+
+  @override
+  String get voiceGuideTaskDay =>
+      '„Erinnere mich am Freitag, neue Rähmchen zu kaufen“';
+
+  @override
+  String get voiceGuideQuestionTitle => 'Eine Frage stellen';
+
+  @override
+  String get voiceGuideQuestionHow =>
+      'Frag, ohne in die Aufzeichnungen zu schauen; die Antwort steht auf dem Bildschirm und wird vorgelesen.';
+
+  @override
+  String get voiceGuideToday => '„Was steht heute an?“';
+
+  @override
+  String get voiceGuideCorrectTitle => 'Wenn er sich irrt';
+
+  @override
+  String get voiceGuideCorrectHow =>
+      'Tippe auf „Korrigieren“ und sag nur, was falsch war; um ein Feld zu leeren, sag „löschen“.';
+
+  @override
+  String get voiceGuideCorrectFrames => '„Nein, 8 Waben mit Bienen“';
+
+  @override
+  String get voiceGuideCorrectClear => '„Königin löschen“';
+
+  @override
+  String get voiceGuideCorrectHive => '„Nein, Beute 9“';
+
+  @override
+  String get voiceGuideManyTitle => 'Mehrere Aufgaben';
+
+  @override
+  String get voiceGuideManyHow =>
+      'Sag sie auf einmal, getrennt mit „und dann“; der Assistent öffnet sie nacheinander.';
+
+  @override
+  String get voiceGuideMany =>
+      '„Beute 5 einen Liter Sirup füttern und dann neue Beute 15“';
+
+  @override
+  String get voiceGuideHandsFreeHow =>
+      'Schalte im Durchsichtsformular „Freihändig“ ein: Er hört bei jedem Volk von selbst zu. „Weiter“ speichert und geht zur nächsten Beute, „Stopp“ schaltet ab.';
 }

@@ -8432,4 +8432,123 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get voiceTipsDismiss => 'समझ गया';
+
+  @override
+  String get voiceGuideTitle => 'सहायक से कैसे बोलें';
+
+  @override
+  String get voiceGuideOpen => 'मैं क्या बोल सकता हूँ?';
+
+  @override
+  String get voiceGuideMore => 'सभी उदाहरण';
+
+  @override
+  String get voiceGuideIntro =>
+      'सहायक आपके वाक्य से कुछ खास शब्द पकड़ता है; उदाहरणों में वे मोटे अक्षरों में हैं। बीच के शब्द आप अपने ढंग से बोल सकते हैं। उदाहरण सुनने के लिए स्पीकर दबाएँ।';
+
+  @override
+  String get voiceGuideHear => 'सुनें';
+
+  @override
+  String get voiceGuideTry => 'अभी आज़माएँ';
+
+  @override
+  String get voiceGuideBasicsTitle => 'पहले ये बातें';
+
+  @override
+  String get voiceGuideBasicShort =>
+      'माइक के पास, सामान्य आवाज़ में, छोटे वाक्यों में बोलें; चुप होते ही वह अपने आप रुक जाता है।';
+
+  @override
+  String get voiceGuideBasicSave =>
+      'सहायक खुद कुछ भी सहेजता नहीं: वह फ़ॉर्म भरकर खोलता है, आप देखकर सहेजते हैं।';
+
+  @override
+  String get voiceGuideInspectHow =>
+      'पहले छत्ते का नंबर, फिर जो देखा वह बोलें। जो नहीं बोला, उसे फ़ॉर्म में देख लें।';
+
+  @override
+  String get voiceGuideInspectWords =>
+      'यह समझता है: रानी (देखी, नहीं), अंडे, मधुमक्खी, ब्रूड और शहद वाले फ्रेम की गिनती, शांत या गुस्सैल, झुंड के संकेत, रानी कोष, बीमारी; और आपने क्या किया, जैसे सुपर लगाया, रानी जाली लगाई, द्वार छोटा किया।';
+
+  @override
+  String get voiceGuideInspectNone =>
+      '“छत्ता 7, रानी नहीं, अंडे नहीं, गुस्सैल”';
+
+  @override
+  String get voiceGuideInspectCells => '“छत्ता 3, झुंड कोष हैं, सुपर लगाया”';
+
+  @override
+  String get voiceGuideFeedHow =>
+      'छत्ता, भोजन और हर छत्ते की मात्रा बोलें। पूरे मधुवन को दिया हो तो “सभी छत्ते” कहें।';
+
+  @override
+  String get voiceGuideFeedAll => '“सभी छत्तों को आधा किलो कैंडी दें”';
+
+  @override
+  String get voiceGuideRecordsTitle => 'उपचार, वरोआ, रानी, शहद निकासी';
+
+  @override
+  String get voiceGuideRecordsHow =>
+      'छत्ता और किया गया काम बोलें; दवा का नाम या माइट की गिनती जैसी बातें फ़ॉर्म में चुनें।';
+
+  @override
+  String get voiceGuideVarroa => '“छत्ता 8 में वरोआ गिना”';
+
+  @override
+  String get voiceGuideQueen => '“छत्ता 4 में नई रानी डाली”';
+
+  @override
+  String get voiceGuideHarvest => '“शहद निकाला”';
+
+  @override
+  String get voiceGuideAddHiveHow => '“नया छत्ता” बोलें, फिर उसका नंबर।';
+
+  @override
+  String get voiceGuideTaskHow =>
+      'कब और क्या करना है, बोलें और “याद दिलाना” कहें। आज, कल, शुक्रवार, 3 दिन बाद, अगले हफ्ते जैसे दिन समझता है।';
+
+  @override
+  String get voiceGuideTaskDay => '“शुक्रवार को छत्ते देखने की याद दिलाना”';
+
+  @override
+  String get voiceGuideQuestionTitle => 'सवाल पूछें';
+
+  @override
+  String get voiceGuideQuestionHow =>
+      'रिकॉर्ड खोले बिना पूछें; जवाब स्क्रीन पर आता है और बोलकर सुनाया जाता है।';
+
+  @override
+  String get voiceGuideToday => '“आज क्या काम है?”';
+
+  @override
+  String get voiceGuideCorrectTitle => 'अगर गलत समझे';
+
+  @override
+  String get voiceGuideCorrectHow =>
+      '“सुधारें” दबाएँ और सिर्फ़ गलत बात दोबारा बोलें; कोई चीज़ हटानी हो तो “हटाओ” कहें।';
+
+  @override
+  String get voiceGuideCorrectFrames => '“नहीं, 8 फ्रेम मधुमक्खी”';
+
+  @override
+  String get voiceGuideCorrectClear => '“रानी हटाओ”';
+
+  @override
+  String get voiceGuideCorrectHive => '“नहीं, छत्ता 9”';
+
+  @override
+  String get voiceGuideManyTitle => 'एक साथ कई काम';
+
+  @override
+  String get voiceGuideManyHow =>
+      'सब एक बार में बोलें, “और फिर” से अलग करके; सहायक उन्हें एक-एक करके खोलता है।';
+
+  @override
+  String get voiceGuideMany =>
+      '“छत्ता 5 को एक लीटर चाशनी दें, और फिर नया छत्ता 15”';
+
+  @override
+  String get voiceGuideHandsFreeHow =>
+      'निरीक्षण फ़ॉर्म में “हैंड्स-फ़्री” चालू करें: हर छत्ते पर अपने आप सुनता है। “अगला” कहें तो सहेजकर अगले छत्ते पर, “रुको” कहें तो बंद।';
 }

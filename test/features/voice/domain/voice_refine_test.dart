@@ -193,6 +193,14 @@ void main() {
       );
     });
 
+    test('baştaki "kovan 8," sonraki işin kovanı olur', () {
+      final commands = many('kovan 8, varroa saydım');
+      expect(commands, hasLength(1));
+      final varroa = commands.single.command as RecordVoiceCommand;
+      expect(varroa.kind, VoiceRecordKind.varroa);
+      expect(varroa.hiveNumber, '8');
+    });
+
     test('"5. kovan" sıra sayısı bölünmez', () {
       expect(many('5. kovanı muayene ettim. ana var'), hasLength(1));
     });
@@ -286,15 +294,17 @@ void main() {
         tr,
         today: today,
       );
-      expect(
-        [
-          for (final w in words)
-            if (w.understood) w.word,
-        ],
-        containsAll(<String>['12', 'numarada', 'ana']),
-      );
+      expect([
+        for (final w in words)
+          if (w.understood) w.word,
+      ], containsAll(<String>['12', 'numarada', 'ana']));
       expect(words.first, (word: 'hayır', understood: false));
       expect(words.last.understood, isFalse);
+    });
+
+    test('olumsuzluk sözü de işaretli: "ana yok"', () {
+      final words = voiceUnderstoodWords('ana yok', tr, today: today);
+      expect(words.every((w) => w.understood), isTrue);
     });
   });
 }

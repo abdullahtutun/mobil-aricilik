@@ -8673,4 +8673,123 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get voiceTipsDismiss => 'Понятно';
+
+  @override
+  String get voiceGuideTitle => 'Как говорить с ассистентом';
+
+  @override
+  String get voiceGuideOpen => 'Что можно сказать?';
+
+  @override
+  String get voiceGuideMore => 'Все примеры';
+
+  @override
+  String get voiceGuideIntro =>
+      'Ассистент выхватывает из фразы определённые слова; в примерах они выделены жирным. Слова между ними говорите как привыкли. Нажмите на динамик, чтобы услышать пример.';
+
+  @override
+  String get voiceGuideHear => 'Прослушать';
+
+  @override
+  String get voiceGuideTry => 'Попробовать';
+
+  @override
+  String get voiceGuideBasicsTitle => 'Сначала главное';
+
+  @override
+  String get voiceGuideBasicShort =>
+      'Говорите близко к микрофону, обычным голосом и короткими фразами; когда замолчите, он остановится сам.';
+
+  @override
+  String get voiceGuideBasicSave =>
+      'Ассистент сам ничего не сохраняет: он заполняет форму и открывает её, а вы проверяете и сохраняете.';
+
+  @override
+  String get voiceGuideInspectHow =>
+      'Сначала назовите номер улья, потом что увидели. Что не сказали, проверьте в форме.';
+
+  @override
+  String get voiceGuideInspectWords =>
+      'Понимает: матка (видел, нет), яйца, число рамок с пчёлами, расплодом и мёдом, спокойные или злые, роевое состояние, маточники, болезнь; и что сделали: поставил магазин, разделительная решётка, сузил леток.';
+
+  @override
+  String get voiceGuideInspectNone => '«Улей 7, матки нет, яиц нет, злые»';
+
+  @override
+  String get voiceGuideInspectCells =>
+      '«Улей 3, роевые маточники, поставил магазин»';
+
+  @override
+  String get voiceGuideFeedHow =>
+      'Назовите улей, корм и количество на улей. Если кормили всю пасеку, скажите «всем ульям».';
+
+  @override
+  String get voiceGuideFeedAll => '«Всем ульям по 1 кило канди»';
+
+  @override
+  String get voiceGuideRecordsTitle => 'Обработка, варроа, матка, сбор мёда';
+
+  @override
+  String get voiceGuideRecordsHow =>
+      'Назовите улей и что сделали; подробности вроде препарата или числа клещей выберете в форме.';
+
+  @override
+  String get voiceGuideVarroa => '«Улей 8, посчитал клещей»';
+
+  @override
+  String get voiceGuideQueen => '«Улей 4, подсадил новую матку»';
+
+  @override
+  String get voiceGuideHarvest => '«Откачал мёд»';
+
+  @override
+  String get voiceGuideAddHiveHow => 'Скажите «новый улей» и затем его номер.';
+
+  @override
+  String get voiceGuideTaskHow =>
+      'Скажите, когда и что сделать, и добавьте «напомни». Понимает дни: сегодня, завтра, пятница, через 3 дня, на следующей неделе.';
+
+  @override
+  String get voiceGuideTaskDay => '«Напомни в пятницу осмотреть ульи»';
+
+  @override
+  String get voiceGuideQuestionTitle => 'Задать вопрос';
+
+  @override
+  String get voiceGuideQuestionHow =>
+      'Спросите, не открывая записи; ответ появится на экране и прозвучит вслух.';
+
+  @override
+  String get voiceGuideToday => '«Что у меня сегодня?»';
+
+  @override
+  String get voiceGuideCorrectTitle => 'Если он ошибся';
+
+  @override
+  String get voiceGuideCorrectHow =>
+      'Нажмите «Исправить» и скажите только то, что неверно; чтобы очистить поле, скажите «удали».';
+
+  @override
+  String get voiceGuideCorrectFrames => '«Нет, 8 рамок пчёл»';
+
+  @override
+  String get voiceGuideCorrectClear => '«Удали матку»';
+
+  @override
+  String get voiceGuideCorrectHive => '«Нет, улей 9»';
+
+  @override
+  String get voiceGuideManyTitle => 'Несколько дел';
+
+  @override
+  String get voiceGuideManyHow =>
+      'Скажите их за раз, разделяя словами «а потом»; ассистент откроет их по очереди.';
+
+  @override
+  String get voiceGuideMany =>
+      '«Подкормить улей 5 литром сиропа, а потом новый улей 15»';
+
+  @override
+  String get voiceGuideHandsFreeHow =>
+      'Включите «Без рук» в форме осмотра: он сам слушает на каждом улье. «Следующий» — сохранить и перейти к следующему улью, «стоп» — выключить.';
 }
