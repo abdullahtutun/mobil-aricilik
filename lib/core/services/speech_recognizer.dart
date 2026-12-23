@@ -116,11 +116,12 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
               : SpeechFailure.permissionDenied,
         );
       }
+      // Önceki oturum (ör. zaman aşımıyla biten) hâlâ açıksa kapat.
+      if (_speech.isListening) await _speech.cancel();
       final locale = await _localeFor(languageCode);
       if (locale == null) {
         return _fail(controller, SpeechFailure.unavailable);
       }
-      _restarts = 0;
       await _listen(controller, locale, phrases);
     } on Object {
       _fail(controller, SpeechFailure.failed);
@@ -130,23 +131,6 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
   String? _localeId;
   List<String> _phrases = const [];
 
-  /// Bu oturumun "dinliyorum" dediği an; hemen ardından gelen bitiş önceki
-  /// oturumdan kalmadır.
-  DateTime? _activeSince;
-
-  /// Önceki oturumdan kalan sinyal ya da reddedilen başlatma yüzünden
-  /// sessizce yeniden başlatma sayısı.
-  var _restarts = 0;
-  static const _maxRestarts = 2;
-
-  /// Gerçek "hiç konuşulmadı" bundan önce gelmez ([pauseFor]); daha erken
-  /// gelen bitiş önceki oturumdan kalmadır.
-  static const _staleWindow = Duration(milliseconds: 1500);
-
-  /// Önceki oturumun tanıyıcısı kapanıp geç sinyalleri düşsün diye
-  /// yeni oturumdan önce beklenen.
-  static const _settle = Duration(milliseconds: 300);
-
   Future<void> _listen(
     StreamController<SpeechTranscript> controller,
     String localeId,
@@ -155,13 +139,6 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
     _localeId = localeId;
     _phrases = phrases;
     _active = false;
-    _activeSince = null;
-    // Önceki oturum (ör. zaman aşımıyla biten) cihazda hâlâ açık olabilir;
-    // açıkken yeni dinleme sessizce reddedilir. Kapat ve geç sinyalleri
-    // bekle (kapatılmış oturumun hatalarını eklenti yutar).
-    await _speech.cancel();
-    await Future<void>.delayed(_settle);
-    if (!identical(_current, controller)) return;
     await _speech.listen(
       onResult: _onResult,
       listenOptions: SpeechListenOptions(
@@ -174,43 +151,25 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
         contextualPhrases: phrases,
       ),
     );
-    // Cihaz "dinliyorum" demediyse başlatmayı reddetti (önceki oturum
-    // kapanmamış); yeniden dener.
-    if (identical(_current, controller) && !_active) {
-      _restartOrFail(controller, SpeechFailure.failed);
-    }
   }
 
-  /// Oturum başlar başlamaz bittiyse (önceki oturumun geç sinyali ya da
-  /// reddedilen başlatma) sessizce yeniden dinler; değilse [failure].
-  void _restartOrFail(
-    StreamController<SpeechTranscript> controller,
-    SpeechFailure failure,
-  ) {
-    final since = _activeSince;
-    final early =
-        since == null || DateTime.now().difference(since) < _staleWindow;
-    final localeId = _localeId;
-    if (early &&
-        _lastText.trim().isEmpty &&
-        _restarts < _maxRestarts &&
-        localeId != null) {
-      _restarts++;
-      unawaited(
-        _listen(controller, localeId, _phrases).catchError((Object _) {
-          _fail(controller, SpeechFailure.failed);
-        }),
-      );
-      return;
-    }
-    _fail(controller, failure);
-  }
+  /// Cihazın tanıdığı yereller; bir kez sorulur. Android'de soru geçici bir
+  /// tanıyıcı açıp kapatır ve bu, eklentinin yeniden kullandığı tanıyıcının
+  /// bağlı olduğu servisi de kapatır: sonraki dinleme cihaza hiç ulaşmaz.
+  List<LocaleName> _locales = const [];
 
   /// Cihazın tanıdığı yerellerden [languageCode] dilinde olanı (`tr_TR`,
-  /// `tr-TR`); yoksa null.
+  /// `tr-TR`); yoksa null. Dil listede yoksa (paketi sonradan inmiş olabilir)
+  /// liste yeniden sorulur.
   Future<String?> _localeFor(String languageCode) async {
-    final locales = await _speech.locales();
-    for (final locale in locales) {
+    final known = _match(languageCode);
+    if (known != null) return known;
+    _locales = await _speech.locales();
+    return _match(languageCode);
+  }
+
+  String? _match(String languageCode) {
+    for (final locale in _locales) {
       final id = locale.localeId.toLowerCase().replaceAll('-', '_');
       if (id == languageCode || id.startsWith('${languageCode}_')) {
         return locale.localeId;
@@ -229,10 +188,7 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
 
   void _onStatus(String status) {
     if (status == SpeechToText.listeningStatus) {
-      if (_current != null && !_active) {
-        _active = true;
-        _activeSince = DateTime.now();
-      }
+      if (_current != null) _active = true;
       return;
     }
     // Bazı cihazlar son sonucu vermeden "done" der; o ana kadarki metin
@@ -241,7 +197,7 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
     final controller = _current;
     if (controller == null || controller.isClosed) return;
     if (_lastText.trim().isEmpty) {
-      _restartOrFail(controller, SpeechFailure.noMatch);
+      _fail(controller, SpeechFailure.noMatch);
     } else {
       controller.add((text: _lastText, isFinal: true));
       unawaited(_close());
@@ -252,8 +208,8 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
     final controller = _current;
     if (controller == null || controller.isClosed) return;
     final failure = speechFailureFor(error.errorMsg);
-    // Oturum başlamadan gelen hata önceki oturumdan kalmadır.
-    if (!_active) return;
+    // Önceki oturumdan kalan zaman aşımı.
+    if (failure == SpeechFailure.noMatch && !_active) return;
     // İnternetsiz tanıma bu dilde yoksa bir kez sistemin tanımasıyla.
     final localeId = _localeId;
     if (_onDevice && failure == SpeechFailure.unavailable && localeId != null) {
@@ -269,9 +225,6 @@ class DeviceSpeechRecognizer implements SpeechRecognizer {
       controller.add((text: _lastText, isFinal: true));
       unawaited(_close());
       return;
-    }
-    if (failure == SpeechFailure.noMatch || failure == SpeechFailure.failed) {
-      return _restartOrFail(controller, failure);
     }
     _fail(controller, failure);
   }
